@@ -17,7 +17,8 @@ TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
 import run_units
 
-# Does one step of a list for each call: "done", "finished", "blocked", "lie", "dirty", "error", "broken", "sleep".
+# Does one step of a list for each call: "done", "finished", "blocked", "lie", "dirty",
+# "error", "broken", "sleep", "unreviewed", "blocked_unreviewed".
 FAKE = """
 import json, pathlib, subprocess, sys, time
 sys.stdin.read()
@@ -26,7 +27,7 @@ step, *rest = steps.read_text().split()
 steps.write_text(" ".join(rest))
 if step == "sleep":
     time.sleep(60)
-if step in ("done", "finished", "blocked", "broken"):
+if step in ("done", "finished", "blocked", "broken", "unreviewed", "blocked_unreviewed"):
     with open("work.txt", "a") as work:
         work.write("BAD" if step == "broken" else "x")
     subprocess.run(["git", "add", "."], check=True)
@@ -37,10 +38,11 @@ if step == "branch":
     subprocess.run(["git", "checkout", "-qb", "elsewhere"], check=True)
 if step == "dirty":
     pathlib.Path("left.txt").touch()
-status = {"finished": "plan_finished", "blocked": "blocked"}.get(step, "unit_done")
-answer = {"status": status, "unit": "1", "note": "n"}
+status = {"finished": "plan_finished", "blocked": "blocked", "blocked_unreviewed": "blocked"}.get(step, "unit_done")
+answer = {"status": status, "unit": "1", "note": "n",
+          "review": "missing" if "unreviewed" in step else "not_asked"}
 print(json.dumps({"is_error": step == "error", "result": "rate limit", "subtype": "success",
-                  "total_cost_usd": 0.5, "structured_output": answer}))
+                  "total_cost_usd": 0.5, "session_id": "abc", "structured_output": answer}))
 """
 CHECK = f'"{sys.executable}" check.py'
 
@@ -103,6 +105,22 @@ class RunUnitsTest(unittest.TestCase):
                 self.assertEqual((code, left), (1, ["done"]))
                 self.assertIn(reason, text)
 
+    def test_stops_when_a_review_is_missing(self):
+        code, text, left = self.run_steps("unreviewed done")
+        self.assertEqual((code, left), (1, ["done"]))
+        self.assertIn("asks for a review", text)
+        code, text, left = self.run_steps("blocked_unreviewed done")
+        self.assertEqual((code, left), (3, ["done"]))
+        self.assertIn("asks for a review", text)
+
+    def test_keeps_a_log_that_git_does_not_see(self):
+        self.run_steps("done error")
+        log = Path(".git/run_units/a.log").read_text(encoding="utf-8")
+        for text in ("Session 2", "0.50 USD", "session abc", "Stopped. The session ended"):
+            self.assertIn(text, log)
+        status = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
+        self.assertEqual(status, "")
+
     def test_a_check_that_changes_files_stops_before_the_first_session(self):
         code, text, left = self.run_steps("done", "--check", "echo x> report.txt")
         self.assertEqual((code, left), (1, ["done"]))
@@ -148,12 +166,20 @@ class RunUnitsTest(unittest.TestCase):
 
 class CommandTest(unittest.TestCase):
     def test_reads_the_result_with_and_without_the_verbose_setting(self):
-        result = {"is_error": False, "total_cost_usd": 1, "structured_output": {"status": "blocked"}}
+        result = {"is_error": False, "total_cost_usd": 1, "session_id": "s",
+                  "structured_output": {"status": "blocked"}}
         for output in (result, [{"type": "system"}, result]):
-            self.assertEqual(run_units.read_answer(0, json.dumps(output)), ({"status": "blocked"}, 1))
+            self.assertEqual(run_units.read_answer(0, json.dumps(output)), ({"status": "blocked"}, 1, "s"))
         for output in ("", "[]", "no JSON"):
             with self.assertRaises(run_units.Stop):
                 run_units.read_answer(0, output)
+
+    def test_a_closed_terminal_does_not_lose_the_log(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log, closed = Path(folder) / "a.log", mock.Mock()
+            closed.write.side_effect = OSError
+            run_units.say("Stopped.", log, closed)
+            self.assertIn("Stopped.", log.read_text(encoding="utf-8"))
 
     def test_command_never_skips_permissions(self):
         options = mock.Mock(permission_mode="auto", turns=5, budget=1.0, model=None)

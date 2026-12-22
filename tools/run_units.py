@@ -4,6 +4,7 @@ This is the run shape session-chain with a script that starts the next unit.
 The script starts a session, waits, and then trusts only facts: a new commit
 on the same branch, no uncommitted change, and a check command that passes. It stops at the first
 problem and at every limit. It repairs nothing, and it never pushes.
+It cannot prove that a review took place, so it stops when the session says that a review is missing.
 
 Usage, from the root of the project:
   python run_units.py docs/runs/NAME --check "COMMAND" [--units N] [--minutes N]
@@ -11,6 +12,7 @@ Usage, from the root of the project:
 
 The folder must hold run-brief.md and state.md. Only the shell of the system
 runs COMMAND, so use one that works on every system that you use.
+Every message also goes to a log inside the Git folder, so it is never committed.
 
 Exit code: 0 plan finished, 1 stopped by a problem, 2 cannot start,
 3 a question waits for you, 4 limit reached.
@@ -31,26 +33,44 @@ ANSWER = {
     "properties": {
         "status": {"enum": ["unit_done", "plan_finished", "blocked"]},
         "unit": {"type": "string"},
+        "review": {"enum": ["done", "not_asked", "missing"]},
         "note": {"type": "string"},
     },
-    "required": ["status", "unit", "note"],
+    "required": ["status", "unit", "review", "note"],
 }
 PROMPT = """Read {folder}/run-brief.md, {folder}/state.md, the plan that they name, and the recent commits.
 Treat the notes as claims: look at the code before you build on them.
-Build exactly one unit: the next one that is ready. Respect the scope and the limits of the run brief.
-Run its check. Commit the unit. Then update {folder}/state.md and commit it too. Leave no uncommitted change.
+If a unit is in progress, finish it first, including a review that is still due. If not, take the next one that is ready.
+Build exactly one unit. Respect the scope and the limits of the run brief.
+Run its check. Commit the unit.
+If the run brief asks for an independent review of this unit, start a reviewer with a fresh context that changes nothing.
+Start it in the foreground and wait for its report: your answer ends the session, so answer only when no agent is running.
+Give it the request, the change and the check. Repair the errors that it proves, run the check again and commit.
+Until its review is finished, a unit stays "in progress" in the state file.
+Then update {folder}/state.md and commit it too. Leave no uncommitted change.
 Do not push. Do not start another unit.
 If a question blocks every unit that is left, write it in the state file with options, commit, and stop.
 At the end, answer with the status:
 - unit_done: you built one unit, its check passes, and other units are left;
-- plan_finished: no unit is left, after this one or already at the start;
-- blocked: no unit can go on without the user. Put the question in the note."""
+- plan_finished: no unit and no review is left, after this one or already at the start;
+- blocked: no unit can go on without the user. Put the question in the note.
+And with the review: done, not_asked, or missing if the run brief asks for one and it is not finished."""
 
 
 class Stop(Exception):
     def __init__(self, code, text):
         super().__init__(text)
         self.code = code
+
+
+def say(text, log, stream=None):
+    if log:
+        with open(log, "a", encoding="utf-8") as file:
+            file.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {text}\n")
+    try:
+        print(text, file=stream, flush=True)
+    except OSError:  # The terminal is closed. The log has the text.
+        pass
 
 
 def git(*arguments):
@@ -123,10 +143,11 @@ def read_answer(code, output):
         answer = result.get("structured_output")
     except (ValueError, AttributeError, IndexError):
         raise Stop(1, f"The session gave no readable result. Exit code: {code}") from None
+    cost, session = result.get("total_cost_usd") or 0, result.get("session_id")
     if result.get("is_error") or code or not isinstance(answer, dict):
         reason = result.get("result") or result.get("subtype")
-        raise Stop(1, f"The session ended with a problem: {reason}")
-    return answer, result.get("total_cost_usd") or 0
+        raise Stop(1, f"The session ended with a problem: {reason} · {cost:.2f} USD · session {session}")
+    return answer, cost, session
 
 
 def prepare(folder):
@@ -147,6 +168,10 @@ def run(options):
     if options.dry_run:
         print(json.dumps(command, indent=2), prompt, sep="\n\n")
         return
+    logs = Path(git("rev-parse", "--git-common-dir")) / "run_units"
+    logs.mkdir(parents=True, exist_ok=True)
+    options.log = logs / f"{Path(folder).name}.log"
+    say(f"Run {folder} · log: {options.log.as_posix()}", options.log)
     end = time.monotonic() + options.minutes * 60
     branch, cost, last = git("branch", "--show-current"), 0, 0
     check(options.check, end - time.monotonic())
@@ -154,22 +179,30 @@ def run(options):
         before, start = git("rev-parse", "HEAD"), time.monotonic()
         if end - start < last:
             raise Stop(4, "Too little time is left for a session as long as the last one.")
-        print(f"Session {number} of at most {options.units} started", flush=True)
-        answer, price = read_answer(*run_limited(command, end - start, prompt, capture=True))
+        say(f"Session {number} of at most {options.units} started", options.log)
+        answer, price, session = read_answer(*run_limited(command, end - start, prompt, capture=True))
         cost += price
         last = time.monotonic() - start
-        print(f"  {answer['status']}: {answer['unit']} · {last / 60:.1f} min · {price:.2f} USD, {cost:.2f} in total")
-        print(f"  {answer['note']}", flush=True)
+        say(
+            f"  {answer['status']}: {answer['unit']} · review: {answer['review']} · {last / 60:.1f} min"
+            f" · {price:.2f} USD, {cost:.2f} in total · session {session}",
+            options.log,
+        )
+        say(f"  {answer['note']}", options.log)
         if git("status", "--porcelain"):
             raise Stop(1, "The session left uncommitted changes.")
         new_commit = verify_history(branch, before)
+        missing = "The run brief asks for a review of this unit, and it is not finished."
         if answer["status"] == "blocked":
-            raise Stop(3, f"A question waits for you in {folder}/state.md")
+            note = f" {missing}" if answer["review"] == "missing" else ""
+            raise Stop(3, f"A question waits for you in {folder}/state.md.{note}")
         if answer["status"] == "unit_done" and not new_commit:
             raise Stop(1, "The session says that a unit is done, but there is no new commit.")
         check(options.check, end - time.monotonic())
+        if answer["review"] == "missing":
+            raise Stop(1, missing)
         if answer["status"] == "plan_finished":
-            print("No unit is left and the check passes. Next: the debrief, then your review.")
+            say("No unit is left and the check passes. Next: the debrief, then your review.", options.log)
             return
     raise Stop(4, "Limit of units reached.")
 
@@ -191,13 +224,18 @@ def main(arguments=None):
     parser.add_argument("--permission-mode", default="auto", choices=("auto", "dontAsk", "acceptEdits"))
     parser.add_argument("--dry-run", action="store_true", help="show the command and the prompt, start nothing")
     options = parser.parse_args(arguments)
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    options.log = None
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     try:
         run(options)
     except Stop as stop:
-        print(f"Stopped. {stop}", file=sys.stderr)
+        say(f"Stopped. {stop}", options.log, sys.stderr)
         return stop.code
+    except (KeyboardInterrupt, SystemExit):
+        say("Stopped from outside. Look at the uncommitted changes before you continue.", options.log, sys.stderr)
+        raise
     return 0
 
 
