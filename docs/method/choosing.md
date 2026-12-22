@@ -1,0 +1,81 @@
+# Choosing how to run a plan
+
+This page is for a developer or an agent with an approved plan. It ends with a choice written in a [run brief](../../templates/run-brief.md).
+
+## Who chooses
+
+- **By default, the user.** The agent presents two or three alternatives and recommends one.
+- **The agent, when the user delegates the choice** in the request. The agent then writes its choice and reason in the run brief and starts.
+- **Always the user,** even after a delegation, for two options: several agents writing at once, and work without a person watching.
+
+## 1. Collect the facts
+
+Read what the project can tell you. Ask the user only about facts that would change the choice.
+
+| Fact | Where to look | Why it matters |
+|---|---|---|
+| Is the plan ready? | [Plan readiness](plan-readiness.md) | A weak plan makes every shape fail |
+| Number and size of units, and their dependencies | The plan | Length and possible parallel work |
+| Files touched by each unit | The plan and the code | Conflicts |
+| Is there a check for each unit? How long does it take? | Tests, build, CI | Without a check, no unattended work |
+| Decisions still open | The plan, the user | Questions to settle first |
+| Damage a mistake could do | Data, security, public interfaces | Depth of review |
+| Will the user be present? For how long? | The user | Attended or unattended |
+| Limits on time, tokens or quota | The user | Which options are affordable |
+| What the harness can do | [Harness pages](../harnesses/README.md) | Some options may be missing |
+
+## 2. Remove what is not possible
+
+- No check that a command can run: **no unattended work**. Write the check first, or stay present.
+- No isolation from the computer, credentials and network: **no unattended work**.
+- Shared files, unstable interfaces or a weak common test suite: **no parallel writers**.
+- An open decision that changes the plan: **do not start** the units that depend on it.
+- A harness without a needed function: use the simpler shape.
+
+## 3. Pick the simplest shape that fits
+
+```mermaid
+flowchart TD
+    A{"Does the work fit<br/>in one context?"} -- yes --> S["single-session"]
+    A -- no --> B{"Are decisions between<br/>units frequent?"}
+    B -- no --> C["session-chain"]
+    B -- yes --> D["coordinated-workers<br/>one worker at a time"]
+```
+
+Then decide the options:
+
+| Option | Add it when | Page |
+|---|---|---|
+| Independent review of a unit | Other units build on it, or a mistake would be serious | [verification.md](verification.md) |
+| Parallel writers | All the conditions on the page hold | [parallel-work.md](parallel-work.md) |
+| Unattended work | The checklist on the page is complete | [unattended-runs.md](unattended-runs.md) |
+| Different models for different roles | There is a measured or clear reason | [models.md](models.md) |
+
+A plan can use more than one shape. For example, build the shared base in one session, then run the independent units as a chain.
+
+## 4. Present the alternatives
+
+Show two or three real alternatives, the recommended one first. For each one, give:
+
+- the shape and its options, in one sentence;
+- expected time, tokens and presence of the user, compared with the simplest alternative;
+- the main risk, and what happens if it appears;
+- why it is, or is not, the recommendation.
+
+**Be honest about estimates.** Use measures from earlier runs of the same project if they exist. If not, say "no data" and give only the direction, such as "more tokens than one session". Do not calculate a total score: the evidence does not support one.
+
+Example:
+
+> **Recommended: `session-chain`, one session per unit, you nearby.** Seven units follow each other and each has a test. Time: about the same as one long session. Tokens: probably lower after the third unit; no data for this project. Main risk: a hand-over that misses a decision, so each session ends with the state file.
+>
+> **Alternative: `coordinated-workers`.** You keep one conversation. More tokens. Better if you expect to change your mind between units.
+>
+> **Not advised: parallel writers.** Units 3 to 6 change the same two files.
+
+## 5. Write the run brief
+
+Fill in the [template](../../templates/run-brief.md): shape, options, limits, checks, scope, permissions and stop rules. State exactly what the agents may change. A clear scope is one of the cheapest protections against unwanted actions.
+
+## Evidence
+
+[Modern methods](../research/modern-methods.md), [parallel work](../research/parallel-work.md), [unattended runs](../research/unattended-runs.md). The order of the questions is a judgement. It follows the principle "start simple".

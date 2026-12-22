@@ -1,0 +1,212 @@
+# Claude Code
+
+**Last checked:** 2026-12-22, version 2.1.355.
+
+This page gives the commands, settings and limits for each part of [the method](../method/README.md). The facts come from the official documentation and were not tested here. Sources are in the research notes linked in each section. Defaults change often: compare your version with `claude --version`.
+
+## Basics
+
+| Topic | In Claude Code |
+|---|---|
+| Instruction file | `CLAUDE.md`. `AGENTS.md` is read directly only if there is no `CLAUDE.md`. To use both, put the line `@AGENTS.md` in `CLAUDE.md` |
+| Skills | `.claude/skills/<name>/SKILL.md` in the project, called with `/<name>` |
+| Subagents | Markdown files in `.claude/agents/`, with `name` and `description`. Useful optional fields: `tools`, `model`, `effort`, `maxTurns`, `isolation` |
+| Settings, strongest first | Managed, `--settings`, `.claude/settings.local.json`, `.claude/settings.json`, `~/.claude/settings.json` |
+| Environment variables | Outside that order: each one has its own rule |
+| Model and effort | `--model`, `--effort` |
+| Hooks | In the settings files. An interactive session runs them only after you trust the folder. On Windows they run in Git Bash, or in PowerShell if Git Bash is missing. The `shell` field chooses |
+
+More: [portability](../research/portability.md), [built-in mechanisms](../research/claude-code-mechanisms.md).
+
+## Context
+
+| Goal | Use |
+|---|---|
+| End a context | `/clear`, or a new session |
+| Compact with a focus | `/compact <what to keep>` |
+| Set when automatic compaction starts | `/autocompact`, `--autocompact` or `autoCompactWindow`, from 100,000 tokens. Current 1M models compact at about 367,000 by default |
+| Stop compaction of an idle session | `idleCompaction: false` |
+| See how full the context is | Status line |
+
+**After a compaction,** the main `CLAUDE.md`, rules without a path filter and auto memory are loaded again. Of each skill, only the first 5,000 tokens return, and older skills can disappear. So keep lasting rules in `CLAUDE.md`, not only in a skill.
+
+**Show the state again after each compaction.** A `SessionStart` hook with the matcher `compact` adds its output to the new context. Let it print the state file, because a fixed text becomes old:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PROJECT_DIR}/docs/state.md\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Change the path to that of your state file, and keep the output under 10,000 characters. Above that, Claude receives only a file path and a short preview.
+
+**An automatic hand-over has limits.** Ordinary hooks cannot clear a conversation, and they do not receive its current size while work goes on. The status line and mods (plugin code) can read the size, and a mod can also clear. One new `claude -p` for each unit gives a clean context with fewer parts.
+
+More: [built-in mechanisms](../research/claude-code-mechanisms.md#ending-a-context), [context boundary](../research/context-boundary.md).
+
+## Continuation
+
+| Starter of the next unit | Use | Watch out for |
+|---|---|---|
+| A person | `/clear`, then "Read the plan, the run brief and the state file, and continue" | |
+| Coordinator with workers | Subagents. The completion notice starts the next turn | Forks, see below |
+| Goal condition | `/goal <condition>`, up to 4,000 characters | The judge sees only the conversation. Ask Claude to show the check result, and add "or stop after 20 turns". While a subagent works, the judge waits, with a first check-in after 30 minutes |
+| Timer | `/loop`, at least 1 minute | Works only while the session is open and idle |
+| Outer script | One `claude -p` for each unit | See below |
+| Scripted workflow | Dynamic workflows, up to 16 agents at once | No questions to the user during a run |
+
+### Workers
+
+- A normal subagent starts without the conversation, but with `CLAUDE.md` and the Git status. The built-in Explore and Plan agents get neither, so write the needed rules in their brief.
+- A **fork** is different: it inherits the whole conversation, and Claude can start one on its own. This fills the context that a worker should keep clean. Add `"Agent(fork)"` to `permissions.deny` to stop forks.
+- By default, Claude cannot wait for a subagent in an interactive session. `CLAUDE_CODE_FORK_SUBAGENT=0` turns off fork mode and makes waiting possible.
+- Subagents can start others, up to three layers below the main conversation. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` allows one layer only.
+
+### A script with `claude -p`
+
+Example in Bash, for one unit:
+
+```shell
+claude -p "Read docs/plan.md, docs/run-brief.md and docs/state.md. Build the next ready unit, run its check, commit. Update the state file and commit it, then stop. If a question blocks the unit, record it in the state file and stop." \
+  --permission-mode auto --permission-prompts none \
+  --max-turns 80 --max-budget-usd 10 \
+  --output-format json < /dev/null > result.json
+```
+
+- The limits are examples. Choose your own.
+- **The script runs the check again** and reads the state file before it starts the next unit. Exit code 0 is not proof of finished work.
+- Read `is_error` in the result, not `subtype`, which can say `success` after a rate limit.
+- `< /dev/null` gives an empty input. Without it, `claude -p` can swallow the list that a shell loop is reading.
+- Background agents are stopped after 10 idle minutes. `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` removes this limit.
+- A command has 2 minutes by default. For a slow test suite, raise `BASH_DEFAULT_TIMEOUT_MS`. If not, the run can end before the tests do.
+- `--json-schema` returns a checked structure in `structured_output`.
+- Project hooks and MCP servers run even in a folder that you never trusted. `--bare` skips them, but also skips `CLAUDE.md`, skills and subagents, and needs an API key instead of the subscription login.
+
+More: [continuation](../research/continuation.md), [built-in mechanisms](../research/claude-code-mechanisms.md#continuing-the-work).
+
+## Verification
+
+| Level | Use | Watch out for |
+|---|---|---|
+| Script check at the end of a turn | `Stop` hook. Exit code 2 sends Claude back to work | It gives up after 8 blocks in a row without a tool call. A loop of edits has no limit, so add a counter. After 600 seconds a hook times out and does not block |
+| The same for a worker | `SubagentStop` hook | The same limits |
+| Independent review | A reviewer subagent with your own brief, or `/code-review` | Give it the plan. Ask for proven errors, not for style |
+
+**A read-only reviewer** has `tools: Read, Grep, Glob` in its definition. If it also has Bash to run checks, it can change files. Then compare `git status` before and after, or let a script run the checks and give the results to the reviewer.
+
+More: [verification](../research/verification.md), [built-in mechanisms](../research/claude-code-mechanisms.md#verifying).
+
+## Parallel work
+
+- `claude --worktree <name>` starts a session in its own worktree. `isolation: worktree` does the same for a subagent.
+- **New worktrees start from the default branch of the remote,** not from your work. For units that build on your branch, commit first and set:
+
+  ```json
+  { "worktree": { "baseRef": "head" } }
+  ```
+
+- Files ignored by Git, such as `.env`, are not copied, and you can lose them when the worktree is removed. A `.worktreeinclude` file lists those to copy.
+- A worktree separates files. Commands can still write outside it.
+- Background sessions can commit and push their branch without asking. If you do not want this, say in `CLAUDE.md` or in the task that you handle Git yourself, and block the push with a permission rule.
+- Agent teams are experimental and cannot be restored on resume. The method does not use them.
+
+More: [parallel work](../research/parallel-work.md), [built-in mechanisms](../research/claude-code-mechanisms.md#parallel-work).
+
+## Unattended runs
+
+Complete the [checklist](../method/unattended-runs.md#checklist-before-the-start) first.
+
+| Need | Use |
+|---|---|
+| No waiting for a person | `--permission-prompts none` with `-p`, or `permissions.denyInsteadOfPrompting` for all sessions |
+| Only approved tools | `--permission-mode dontAsk` with allow rules |
+| Automatic check of actions | `--permission-mode auto`. It lowers risk and does not replace a boundary |
+| Limits | `--max-turns` and `--max-budget-usd`, only with `-p`. Spending can pass the budget. There is no option for total time: use an outer timer |
+| Usage limit | An interactive session on a subscription waits and continues, up to three times in a row. If the computer slept while the limit was reset, a person may have to press Enter. For scripts, `CLAUDE_CODE_RETRY_WATCHDOG=1` keeps trying, and `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` limits the wait |
+
+- **Build the list of allowed commands from real use.** In an attended trial, "Yes, and don't ask again" saves the rule in `.claude/settings.local.json`. Review the list before the run.
+- **Deny wins over allow,** also when the allow rule is more exact. A deny rule can be avoided with another form of the same command, so protect the branch on the server too.
+- **On native Windows there is no sandbox for commands.** Use a container, a virtual machine, WSL2 with the sandbox runtime, or a cloud session. WSL2 alone can still reach the Windows drives.
+- **The sandbox can fail open.** Set `sandbox.failIfUnavailable` to `true` and `sandbox.allowUnsandboxedCommands` to `false`.
+- Answer the questions about folder trust and MCP servers before you leave.
+
+### Where the session runs
+
+| Place | Start | Needs | Watch out for |
+|---|---|---|---|
+| This computer, without a terminal | `claude --bg "<task>"`, then `claude agents` | The computer on. It continues after sleep, not after a shutdown | It can push its branch without asking |
+| Cloud | `claude --cloud "<task>"` | A Claude subscription and a pushed branch | Your personal `~/.claude/` files are not there. Files that are not pushed can be lost |
+| This computer, guided from a phone or browser | `claude remote-control` | The computer on, and a claude.ai login | It moves the screen, not the work |
+
+More: [unattended runs](../research/unattended-runs.md), [built-in mechanisms](../research/claude-code-mechanisms.md).
+
+## State and recovery
+
+| After | What to do |
+|---|---|
+| A closed or crashed session | `claude --continue`, or `claude --resume <id or name>`. Then check the files against the conversation |
+| A stopped worker | Ask Claude to resume it by name or ID, in the **same** session. After a restart, prefer the ID |
+| A restart of the computer | Background sessions stop. Open them again to continue |
+| An unwanted change | Git. `/rewind` misses files changed by shell commands and most changes by subagents |
+
+- Transcripts are deleted after 30 days by default. They are not a store for decisions.
+- Do not open one session in two terminals: messages can be lost.
+- With layers of coordinators, the report of a worker may not reach the middle one. Open bug reports describe this, and no clear fix was found. Follow [the rules for layers](../method/state-and-recovery.md#coordinators-in-layers).
+
+More: [state and recovery](../research/state-and-recovery.md).
+
+## Other models and providers
+
+**Roles.** Choose a model with `model` in the subagent file. `CLAUDE_CODE_SUBAGENT_MODEL` sets a default for subagents without a choice, except Explore and Plan.
+
+**Another provider** can be reached through a gateway, but Anthropic does not support models other than Claude. Keep the settings in one file for that launcher and start with `claude --settings <file>`. Never commit the credential.
+
+| Setting | Note |
+|---|---|
+| `ANTHROPIC_BASE_URL` **and** `ANTHROPIC_AUTH_TOKEN` | Always set both. With only the address, a saved claude.ai login stays the active credential for it |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL`, and the same for `SONNET`, `HAIKU`, `FABLE` | The model behind each short name. The `HAIKU` one also judges `/goal` |
+| `CLAUDE_CODE_MAX_CONTEXT_TOKENS` | The real window. An unknown model is assumed to have 1M tokens |
+| `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | Earlier compaction |
+
+Auto mode lists only Claude models. Do not plan an unattended run on it with another model. Prompt caching depends on the gateway.
+
+More: [model choice and gateways](../research/model-choice-and-gateways.md).
+
+## Measuring
+
+| Number | Where | Trap |
+|---|---|---|
+| Cost of a scripted run | `total_cost_usd` and `modelUsage` in the JSON result | They include subagents, but `usage` does not. A resumed session gives its whole total again: do not add the results |
+| Cost of an interactive session | `/usage` | The cache line covers only the main conversation |
+| Cost by model and agent, active time | OpenTelemetry export | `total_tokens` of a subagent event covers only its last request |
+| Live cost, time and share of limits | Status line | Token fields show the current context, not a sum. `/clear` resets the cost |
+
+- Amounts are estimates at list price, not the bill of a subscription.
+- The transcript format is internal and can change in each version. One answer can fill several lines with the same message ID, so count each ID once.
+- Usage counts half on eligible plans from 21 December 2026 to 3 January 2027. Do not compare shares of a limit across those dates.
+
+More: [measuring runs](../research/measuring-runs.md).
+
+## Combinations to avoid
+
+| Combination | Problem |
+|---|---|
+| `/goal` and `/clear` | The goal disappears |
+| Default worktrees and dependent units | The agent does not see the earlier units |
+| `claude -p` and long background agents | They are stopped after 10 idle minutes |
+| Subagents and `/rewind` as the way back | Many changes stay |
+| A fork as a worker | It starts with the whole conversation |
+| A slow test suite in a `Stop` hook | The hook times out and the turn ends |
+| A small compaction window and long instruction files | The context can be full again at once |

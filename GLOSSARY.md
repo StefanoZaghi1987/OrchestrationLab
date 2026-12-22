@@ -1,0 +1,50 @@
+# Glossary
+
+The words used in this repository, each with one meaning. Terms are in alphabetical order.
+
+| Term | Meaning |
+|---|---|
+| **Adapter** | A page that translates the general method into the commands and limits of one harness. |
+| **ADR** | Architecture decision record: a short file that keeps one decision that is hard to reverse, and its reasons. |
+| **Agent** | A language model that uses tools, such as file editing and a terminal, to reach a goal. |
+| **Attended run** | A run in which the user can answer questions while it works. |
+| **Check** | A command whose result shows if a unit works: tests, build, types, linter. |
+| **Compaction** | Replacing the earlier conversation with a summary to free space in the context. |
+| **Context** | Everything the model can see when it answers: instructions, conversation, files read, results of tools. |
+| **Context window** | The largest context that a model accepts, measured in tokens. |
+| **Coordinator** | An agent that holds the plan and gives units to workers. It does not write the code. |
+| **Debrief** | The report at the end of a run: results with proof, decisions, questions, measures, next step. |
+| **Explorer** | A read-only agent that finds files, reads them and returns a summary. |
+| **Fork** | In Claude Code, a subagent that inherits the whole conversation of its parent. |
+| **Fresh context** | A context that starts without the earlier conversation and knows only what it is given or reads. |
+| **Gate** | A point where work goes on only after an approval or a passed check. |
+| **Gateway** | A service between the harness and the model, which may offer models from another provider. |
+| **Goal condition** | A sentence that describes the end of the work. The harness keeps the agent working until a model judges that it is true. |
+| **Growth limit** | The number of units that an agent may add to a run without asking. |
+| **Hand-over** | Passing the work from one context to another, usually with a short note on disk. |
+| **Harness** | The program that runs the model, its tools and its permissions, such as Claude Code or Codex CLI. |
+| **Headless run** | A run started from a script, without an interactive window. |
+| **Hook** | A command that the harness runs at a fixed event, such as the end of a turn. |
+| **Independent review** | A review by an agent with a fresh context that did not write the code. |
+| **Integrator** | The one person or agent that merges the units of parallel writers and tests the result. |
+| **Middle coordinator** | A coordinator started by another coordinator, for one group of units. |
+| **Parallel limit** | The number of units divided by the longest chain of dependent units: the best possible gain from parallel work. |
+| **Plan** | The approved document that lists the units, their order, the files they touch and their checks. |
+| **Preflight** | The step before a run: read the plan, collect doubts and limits, present the alternatives. |
+| **Prompt cache** | A store that makes repeated reading of the same start of a context cheaper, for a limited time. |
+| **Run** | The execution of one plan, or of a part of it, from the preflight to the debrief. |
+| **Run brief** | The file that records the chosen run shape, the scope, the limits and the checks. |
+| **Run shape** | The way a run organises contexts and roles: `single-session`, `session-chain` or `coordinated-workers`. |
+| **Sandbox** | A boundary, enforced by the system, that limits what a process can read, write or reach on the network. |
+| **Semantic conflict** | Two changes that merge without an error but do not work together. |
+| **Session** | One conversation with the harness. It can be resumed, and it can contain several contexts after a compaction. |
+| **Skill** | A folder with a `SKILL.md` file that teaches an agent one job. |
+| **Specification** | The document that says what must be built and how it must behave. |
+| **State file** | A short file that says where the run is now. It is overwritten, not extended. |
+| **Subagent** | An agent started by another agent, with its own context. |
+| **Token** | The unit in which models measure text. A token is often a part of a word. |
+| **Unattended run** | A run in which nobody can answer while it works. |
+| **Unit** | One planned piece of work with its own check, small enough for one context. |
+| **Verified unit** | A unit whose check passed on a commit, with the result recorded. |
+| **Worker** | An agent that builds one unit and then ends. |
+| **Worktree** | A second working folder of the same Git repository, with its own branch. |

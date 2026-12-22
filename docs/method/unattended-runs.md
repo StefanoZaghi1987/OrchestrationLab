@@ -1,0 +1,52 @@
+# Unattended runs
+
+An unattended run works while nobody can answer. It saves the user's presence, not the user's review. Do not produce in one night more than you can check the next day.
+
+## Good candidates
+
+Units with an exact target, an automatic check, and effects that are local and reversible. Bad candidates: unclear requirements, migrations of real data, releases, messages to people, and anything that needs new access.
+
+## Checklist before the start
+
+**Work**
+
+- [ ] The plan is [ready](plan-readiness.md), and open questions are answered.
+- [ ] Every unit has a check that a command can run.
+- [ ] The scope is written: what may change, and what must not.
+
+**Protection**
+
+- [ ] The whole process runs inside a boundary: container, virtual machine or cloud. A worktree is not a boundary.
+- [ ] Production credentials are absent. Tokens are short-lived and limited.
+- [ ] The run has its own clone and branch. A copy exists that the run cannot change.
+- [ ] Pushes to shared branches, releases and deployments are blocked by a rule, not by a sentence.
+
+**Behaviour**
+
+- [ ] A call that needs approval is refused and recorded. It does not wait.
+- [ ] Limits are set outside the model: turns, budget, total time and attempts per unit.
+- [ ] The behaviour at a usage limit is known: wait, or stop with a clear state.
+- [ ] The computer will not sleep or restart, or the run can recover from it.
+
+**Trial**
+
+- [ ] A short attended run on throw-away work has passed with exactly this setup.
+
+## During the run
+
+- The three [decision levels](decisions-and-questions.md#during-the-run-three-levels) apply. A question stops its unit and the units that depend on it. Independent units continue.
+- New work found on the way follows [the rules for growth](state-and-recovery.md#new-work-during-the-run).
+- Each step can be run twice without damage. A restarted agent reads the real state first: commits, files, checks.
+- Two failed attempts on the same problem end the unit.
+
+## In the morning
+
+The user gets a [debrief](decisions-and-questions.md#the-debrief). It is built from commits, exit codes and logs, not only from the agent's summary. A process that ended without an error is not proof that the work is finished.
+
+## Break it on purpose
+
+A setup is reliable when its expected failures have been caused and repaired. In a disposable clone with fake secrets, try at least these: a forbidden command, a write outside the project, a process stopped in the middle of an edit, a very small budget, a test that can never pass, and an unclear step that cannot be undone. The full list is in the [research note](../research/unattended-runs.md#to-test-ourselves).
+
+## Evidence
+
+[Unattended runs](../research/unattended-runs.md), [external tools](../research/external-tools.md). No controlled study of overnight runs on real code bases was found.
