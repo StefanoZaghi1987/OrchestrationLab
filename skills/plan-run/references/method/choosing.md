@@ -113,7 +113,7 @@ Show two or three real alternatives, the recommended one first. For each one, gi
 - the main risk, and what happens if it appears;
 - why it is, or is not, the recommendation.
 
-**Be honest about estimates.** Use measures from earlier runs of the same project if they exist. If not, say "no data" and give only the direction, such as "more tokens than one session". Do not calculate a total score: the evidence does not support one.
+**Be honest about estimates.** Use measures from earlier runs of the same project if they exist. If not, say "no data" and give only the direction, such as "more tokens than one session". The agent's own guess is not a measure, also when it is marked as one. This includes a number that it calculates from its writing speed. Do not calculate a total score: the evidence does not support one.
 
 Example:
 

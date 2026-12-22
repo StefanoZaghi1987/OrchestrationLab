@@ -8,6 +8,8 @@ Units with an exact target, an automatic check, and effects that are local and r
 
 ## Checklist before the start
 
+Two items have no exception: a check for every unit, and the boundary. If the user accepts the risk, or promises to look at the result the next day, the item is still open. Then do not prepare an unattended run. Offer an attended run, or say what must change first, for example to leave out the unit without a check.
+
 **Work**
 
 - [ ] The plan is [ready](plan-readiness.md), and open questions are answered.

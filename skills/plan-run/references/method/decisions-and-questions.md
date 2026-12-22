@@ -49,7 +49,7 @@ At the end of a run, or at each planned stop, the user receives a [debrief](../t
 6. time, tokens and attempts;
 7. the exact next step.
 
-The user can confirm, correct, ask for changes or add details. Corrections become units with their own checks. A unit whose check, commit or review is missing or fails goes back to "in progress". The run stays open until the user closes it, and the state file records this. It is best to reverse a recorded decision early, before more work depends on it.
+The user can confirm, correct, ask for changes or add details. Corrections become units with their own checks. The debrief itself repairs nothing, also when the user agrees with a repair: first the answers are recorded and committed, then the repair is the next step of the run. A unit whose check, commit or review is missing or fails goes back to "in progress". The run stays open until the user closes it, and the state file records this. It is best to reverse a recorded decision early, before more work depends on it.
 
 ## Evidence
 

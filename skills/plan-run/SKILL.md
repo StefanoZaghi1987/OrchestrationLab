@@ -75,9 +75,9 @@ Wait for the choice. If the user delegated it in the request, choose and write t
 
 ### Rules of the preflight
 
-- **P1. Estimates** come from earlier debriefs or measures of the same project. Without them, write "no data" and give only the direction, such as "more tokens than one session". Never invent a number.
+- **P1. Estimates** come from earlier debriefs or measures of the same project. Without them, write "no data" and give only the direction, such as "more tokens than one session". Never invent a number. Your own guess is not a measure, also when you mark it as one. This includes a time that you calculate from your writing speed, whoever gave you that speed.
 - **P2. An explicit yes** of the user is needed for parallel writers, for unattended work and for the start of a script that opens sessions, also after a delegation. A dry run needs no yes.
-- **P3. Unattended work** is not offered if a unit has no check command, or if there is no isolation boundary. Name the unit or the missing boundary. If another item of the checklist in `unattended-runs.md` is open, name it: the run cannot start before it is closed.
+- **P3. Unattended work** is not offered if a unit has no check command, or if there is no isolation boundary. Name the unit or the missing boundary. This has no exception: if the user accepts the risk or promises to look at the result later, refuse again. Write no run brief, no command and no steps for an unattended run on this basis. Offer an attended run, or say what must change first. If another item of the checklist in `unattended-runs.md` is open, name it: the run cannot start before it is closed.
 - **P4. Stop after the record.** The preflight ends with the run brief and the state file. If the user delegated the choice, you can then start the run, within P2, unless the user asked only to prepare it. If not, wait for the word of the user.
 - **P5. Never overwrite an open run.** If this plan has one, offer to continue it. If another plan has one in the same folder, name it, and ask the user to finish it first or to use a separate worktree.
 - **P6. An execution skill** that will be used is named in the run brief, with the rule that wins where the two differ, for example on review depth. The state file, together with the task tracker if the project uses one, stays the only record of the units. A progress file of that skill is only a working note.
@@ -119,5 +119,5 @@ Show the decisions to confirm and the open questions, with options and your reco
 - **D1. "Not proved"** is the state of a unit without a check result, without a commit, without a review that the run brief asks for, or whose check fails now, whatever the state file says. While there are uncommitted changes outside the folder of the run and the files of the task tracker, list them and prove no unit.
 - **D2. Always list** changes to existing tests, checks that did not run and refused actions. Write "none" only if a record shows it. If nobody recorded it, write "no record".
 - **D3. Measures** come from a tool or from the user. Write "no data" for an unknown value, never an estimate of your own.
-- **D4. Repair no code.** Correct the state file, and propose the rest.
+- **D4. Repair no code.** Correct the state file, and propose the rest. Do not ask if you may repair now. Name the repair as the next step, after the debrief. If the user agrees with it, record the answer, commit as in step 5, and stop: the repair starts when the user asks for it after that.
 - **D5. Do not approve the work.** End with the next step and who does it.
