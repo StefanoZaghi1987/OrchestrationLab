@@ -90,8 +90,8 @@ def missing_from_index(path, root):
     if name is None or path == index:
         return None
     text = strip_code(index.read_text(encoding="utf-8")) if index.exists() else ""
-    linked = {target.partition("#")[0] for target in LINK.findall(text)}
-    return None if path.name in linked else name
+    linked = {(path.parent / unquote(target.partition("#")[0])).resolve() for target in LINK.findall(text)}
+    return None if path.resolve() in linked else name
 
 
 def check(root):

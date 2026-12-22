@@ -53,8 +53,9 @@ class CheckDocsTest(unittest.TestCase):
         self.assertEqual(self.problems(), ["page missing from the research index"])
 
     def test_method_page_must_be_in_the_index(self):
-        self.write("docs/method/README.md", "[a](a.md#part) `[b](b.md)`\n")
+        self.write("docs/method/README.md", "[a](a.md#part) `[b](b.md)` [c](./c.md)\n")
         self.write("docs/method/a.md", "## Part\n")
+        self.write("docs/method/c.md", "# C\n")
         self.write("docs/method/b.md", "# B\n")
         self.assertEqual(self.problems(), ["page missing from the method index"])
 

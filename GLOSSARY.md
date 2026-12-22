@@ -8,6 +8,7 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **ADR** | Architecture decision record: a short file that keeps one decision that is hard to reverse, and its reasons. |
 | **Agent** | A language model that uses tools, such as file editing and a terminal, to reach a goal. |
 | **Attended run** | A run in which the user can answer questions while it works. |
+| **Boundary** | What keeps a run away from the rest of the computer, credentials and network: a container, a virtual machine or a cloud environment. A worktree is not a boundary. |
 | **Check** | A command whose result shows if a unit works: tests, build, types, linter. |
 | **Compaction** | Replacing the earlier conversation with a summary to free space in the context. |
 | **Context** | Everything the model can see when it answers: instructions, conversation, files read, results of tools. |
@@ -53,7 +54,7 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **Unit brief** | The file or message that tells a worker what to build, what it may change and how it is checked. |
 | **Unit report** | The file in which a worker records its result, checks, decisions and questions. |
 | **Usage limit** | The most that a subscription or provider lets you use in a period. When it is reached, work waits or stops. |
-| **Verified unit** | A unit whose check passed on a commit, with the result recorded. |
+| **Verified unit** | A unit whose check passed on a commit, with the result recorded. If the run brief asks for a review of the unit, that review is finished too. |
 | **Worker** | An agent that builds one unit and then ends. |
 | **Worktree** | A second working folder of the same Git repository, with its own branch. |
 | **Writer** | An agent that changes files in the project. Most runs have one writer at a time. |

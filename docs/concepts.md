@@ -63,7 +63,7 @@ When a context is large, there are three options:
 
 - **Continue:** keep everything. Nothing is lost, and each request stays expensive.
 - **Compact:** the harness replaces the old conversation with a summary. The task usually survives. Many rules and details do not.
-- **Restart:** open an empty context, and let the agent read the files that it needs. This is cheap and clean, but only what is on disk survives.
+- **Restart:** open an empty context, and let the agent read the files that it needs. Each later request is cheaper, but the new session must first read the project again. Only what is on disk survives.
 
 The best moment for a restart is after a finished and verified piece of work. [Context](method/context.md) explains the choice.
 
@@ -86,7 +86,7 @@ The method uses few files, each with one job:
 
 A **unit** is one step of the plan, small enough for one context and with its own **check**: a command that shows if it works, such as a test.
 
-An agent can say "done" and be wrong. So the result of the check decides, not the agent. A unit that passed its check on a commit is a **verified unit**. It is the unit of progress in this project, and also the unit of cost.
+An agent can say "done" and be wrong. So the result of the check decides, not the agent. A unit that passed its check on a commit, and its review if one was asked for, is a **verified unit**. It is the unit of progress in this project, and also the unit of cost.
 
 ```mermaid
 flowchart LR
@@ -147,7 +147,7 @@ In an **attended run** you can answer while the agent works. In an **unattended 
 
 - doubts must be settled, because nobody will answer a question;
 - permissions must be decided, because a request for approval would stop the work;
-- the agent must work inside a real boundary, because nobody will stop a mistake.
+- the agent must work inside a real boundary, such as a container or a virtual machine, because nobody will stop a mistake.
 
 An unattended run saves your presence, not your review. See [unattended runs](method/unattended-runs.md).
 

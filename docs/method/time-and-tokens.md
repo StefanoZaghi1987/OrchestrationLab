@@ -46,7 +46,7 @@ Repairs, new starts and reviews cost both time and tokens. Begin there.
 
 - **More agents by default.** Each one reads the project again. In the largest comparison found, the average run became slower.
 - **A cheap model that needs many repairs.** Count the cost of a verified unit, not the price of a token.
-- **Very small units.** Each new start has a fixed price. In one study, splitting one task into steps about doubled the cost and did not improve the result.
+- **Very small units.** Each new session must read the project first. Also, in one small pilot, giving one task in several steps about doubled the cost, with no stable change in success.
 - **Fewer tokens as the only target.** Reading from the cache is cheap and writing is not. In one test, a tool that made command output 38% shorter raised the bill by about 7%.
 - **Skipping the check.** It moves the cost to a later unit, where it is higher.
 

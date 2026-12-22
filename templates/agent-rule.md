@@ -5,7 +5,7 @@ Copy the text in the block into the instruction file of your project, such as `A
 ```markdown
 ## Running an approved plan
 
-Before you carry out an approved plan with more than one unit, or a new milestone of it:
+Before you carry out an approved plan with more than two units, or a new milestone of it:
 
 1. Read `<path to OrchestrationLab>/docs/method/choosing.md` and follow it.
 2. Ask your open questions in one group, before the work starts.

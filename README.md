@@ -90,7 +90,7 @@ Independent review, parallel writers and unattended work are options that you ca
 - **More agents are not faster by default.** In the largest comparison found, parallel agents made the average run slower in 14 of 15 cases.
 - **"Done" needs proof.** In a sample of 435 work reports by agents, 37% had at least one false or unsupported claim.
 - **Summaries lose rules.** When a long conversation is compacted, the task usually survives, but many instructions on how to work do not.
-- **Nobody has tested the most common case.** No study was found on long, approved plans in a large existing code base.
+- **The main case is still open.** No study was found on long, approved plans in a large existing code base.
 
 Sources, limits and disagreements are in the [research notes](docs/research/README.md).
 

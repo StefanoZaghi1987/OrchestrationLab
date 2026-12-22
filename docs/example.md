@@ -74,10 +74,10 @@ The agent fills in the [template](../templates/run-brief.md). The most important
 
 - **Run shape:** `session-chain`. **Chosen by:** user. **Next unit started by:** the user.
 - **Presence:** attended.
-- **May change:** `reminders/`, `pages/preferences.py`, `tests/`, one new migration.
+- **May change:** `reminders/`, `pages/preferences.py`, `tests/`, `docs/`, one new migration.
 - **Must not change:** the loan rules and the existing tests.
 - **Never without the user:** send a real email, run the migration on real data, push.
-- **Review:** independent for unit 4, because it sends messages to people. The others have a script check, and the final review.
+- **Review:** independent for unit 4, because it sends messages to people. Units 1, 2, 3 and 5 also have units that build on them, so the rule asks for a review there too. The user accepts an exception, and the run brief says why: they are small, easy to undo and fully covered by their checks. They get a script check and the final review.
 - **Limits:** two repair attempts for the same problem, at most two added units.
 
 "Never send a real email" is also a technical limit: the test settings have no address of a mail server.
@@ -131,7 +131,7 @@ The user confirms 8:00 and starts the final review. The run is finished, but the
 
 ## What this example shows
 
-- **The question before the start** was cheap. During unit 1, it would have stopped the run.
+- **The question before the start** was cheap. During unit 1, it would have stopped that unit and all the units that depend on it.
 - **The check found the first error, and the review found another one.** Each had its own job.
 - **The state file made the pause harmless.** The next session needed no story about the past.
 - **The report says what was not checked,** so the user knows where to look.

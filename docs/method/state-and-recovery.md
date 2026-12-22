@@ -63,7 +63,7 @@ flowchart TD
     E -- passes --> F["Review changes, commit,<br/>do the due review, mark done"]
     E -- fails --> G["Continue from the changes,<br/>or set them aside and start again"]
     F --> H
-    G --> H
+    G --> E
 ```
 
 1. Read the plan, the run brief and the state file. Then look at the recent commits, the uncommitted changes and the worktrees.

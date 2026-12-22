@@ -18,7 +18,9 @@ A token number is only an alarm. No study supports one fixed limit for a coordin
 
 ```mermaid
 flowchart TD
-    A{"Is the current unit<br/>finished and verified?"} -- no --> B{"Is there room<br/>to finish it?"}
+    A{"Is the current unit<br/>finished and verified?"} -- no --> W{"Was the path<br/>wrong?"}
+    W -- yes --> X["Note what failed, then restart<br/>from the last verified commit"]
+    W -- no --> B{"Is there room<br/>to finish it?"}
     B -- yes --> C["Continue to the end of the unit"]
     B -- no --> D["Write down decisions and attempts,<br/>then compact"]
     A -- yes --> E["Commit and update<br/>the state file"]
