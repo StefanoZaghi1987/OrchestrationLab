@@ -16,6 +16,7 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | Files to copy into a project | `templates/` |
 | Terms | `GLOSSARY.md` |
 | Next steps | `docs/roadmap.md` |
+| Plans of work in progress, deleted at the end | `docs/plans/` |
 
 Each fact has one home. Link to it instead of copying it.
 
