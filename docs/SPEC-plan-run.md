@@ -1,6 +1,6 @@
 # Specification: the skill `plan-run`
 
-**Status:** draft, waiting for the approval of the maintainer. Nothing described here is built.
+**Status:** approved. The skill is not built yet.
 
 ## Objective
 
@@ -35,7 +35,7 @@ The skill does not build units. After the preflight, the run follows the run bri
 | 5. Ask | Asks the open questions in one group, following [the rules for questions](method/decisions-and-questions.md#before-the-run) |
 | 6. Present | Shows two or three alternatives, the recommended one first, with time, tokens, presence of the user and main risk. Shows one if only one is possible |
 | 7. Choose | Waits for the user. If the user delegated the choice in the request, chooses and writes the reason |
-| 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Shows both paths and the exact way to start |
+| 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Both go into `docs/runs/<name>/` of the project, in Git, unless the project has another rule. Before the first run, the skill says that everyone who can read the repository can read these files. Shows both paths and the exact way to start |
 
 Rules:
 
@@ -55,7 +55,7 @@ Rules:
 |---|---|
 | 1. Collect | Reads the state file, unit reports, commits since the start commit in the run brief, and uncommitted changes |
 | 2. Prove | Runs the check of each unit marked "done" again, and the full check if the run brief names one. Looks for the commit and the recorded result of each unit |
-| 3. Report | Writes the [debrief](../templates/debrief.md) |
+| 3. Report | Writes the [debrief](../templates/debrief.md) in the folder of the run |
 | 4. Ask | Shows decisions to confirm and open questions, with options |
 | 5. Record | Writes the answers in the state file. Turns each correction into a proposed unit with its own check |
 
@@ -141,11 +141,3 @@ Each case runs three times. All three must match the expected result and respect
 4. The maintainer has used both modes on one real plan and approved the result.
 
 Better quality, time or cost is not a condition here. The trials in the [roadmap](roadmap.md) measure it.
-
-## Open questions
-
-| Question | Options, recommended first | Effect |
-|---|---|---|
-| When the user has chosen an alternative, should the agent start at once? | **No: it shows how to start and waits.** · Yes, for `single-session` only | "No" lets the user read the run brief first. "Yes" saves one message |
-| Where do run files go in a project? | **`docs/runs/<name>/`, in Git.** · A folder ignored by Git | In Git they survive a new clone, and they are visible to everyone who can read the repository |
-| Is the name `plan-run` right? | **Keep it.** · `choose-run-shape` | The second says more about the preflight, but hides the debrief |

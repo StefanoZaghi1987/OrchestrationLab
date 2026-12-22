@@ -41,7 +41,7 @@ More: [portability](../research/portability.md), [built-in mechanisms](../resear
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PROJECT_DIR}/docs/state.md\""
+            "command": "cat \"${CLAUDE_PROJECT_DIR}/docs/runs/reports/state.md\""
           }
         ]
       }
@@ -76,10 +76,10 @@ More: [built-in mechanisms](../research/claude-code-mechanisms.md#ending-a-conte
 
 ### A script with `claude -p`
 
-Example in Bash, for one unit:
+Example in Bash, for one unit of a run with the name `reports`:
 
 ```shell
-claude -p "Read docs/plan.md, docs/run-brief.md and docs/state.md. Build the next ready unit, run its check, commit. Update the state file and commit it, then stop. If a question blocks the unit, record it in the state file and stop." \
+claude -p "Read docs/plan.md, docs/runs/reports/run-brief.md and docs/runs/reports/state.md. Build the next ready unit, run its check, commit. Update the state file and commit it, then stop. If a question blocks the unit, record it in the state file and stop." \
   --permission-mode auto --permission-prompts none \
   --max-turns 80 --max-budget-usd 10 \
   --output-format json < /dev/null > result.json
