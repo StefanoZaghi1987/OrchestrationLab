@@ -35,7 +35,9 @@ python tools/check_docs.py
 python -m unittest discover tests
 ```
 
-The first command checks links, citations, indexes and local paths. Both also run on every pull request, on Windows and Linux.
+The first command checks links, citations, indexes and local paths. Both also run on every pull request, on Windows, Linux and macOS.
+
+After a change in `docs/method/`, `docs/harnesses/`, `templates/` or a copied script, run `python tools/build_skill.py`. It updates the copies in `skills/plan-run/`. A test fails if they are old.
 
 ## Licence
 

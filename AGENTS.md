@@ -18,6 +18,7 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | Decisions that are hard to reverse | `docs/decisions/` |
 | Files to copy into a project | `templates/` |
 | Specifications of the tools and skills built here | `docs/specs/` |
+| The skill `plan-run`, to install in a project | `skills/plan-run/` |
 | Scripts, and their tests. How to use them is on the harness page | `tools/`, `tests/` |
 | Limits of the scripts, and how to report a security problem | `SECURITY.md` |
 | Terms | `GLOSSARY.md` |
@@ -25,6 +26,8 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | Plans of work in progress, deleted at the end | `docs/plans/` |
 
 Each fact has one home. Link to it instead of copying it.
+
+The only exception is `skills/plan-run/`, which must work alone. Everything in it is a generated copy, except `SKILL.md`. Never edit a copy. After a change in `docs/method/`, `docs/harnesses/`, `templates/` or a copied script, run `python tools/build_skill.py`.
 
 ## Rules for content
 
@@ -43,7 +46,7 @@ Each fact has one home. Link to it instead of copying it.
 
 ## Before you finish
 
-Run both commands. They need Python 3.9 or later and no packages. The scripts must work on Windows and Linux: CI tests both.
+Run both commands. They need Python 3.9 or later and no packages. The scripts must work on Windows, Linux and macOS: CI tests all three.
 
 ```shell
 python tools/check_docs.py

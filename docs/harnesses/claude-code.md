@@ -196,6 +196,8 @@ claude -p "Read docs/plan.md, docs/runs/reports/run-brief.md and docs/runs/repor
 - Background agents are stopped after 10 idle minutes. `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` removes this limit.
 - A command has 2 minutes by default. For a slow test suite, raise `BASH_DEFAULT_TIMEOUT_MS`. If not, the run can end before the tests do.
 - `--json-schema` returns a checked structure in `structured_output`.
+- **`--max-budget-usd` limits one call, not the session.** After `--resume`, the count starts again. To limit the whole session, give each call the limit minus the last `total_cost_usd`. Tested in version 2.1.356.
+- **`--setting-sources project` does not leave out every personal file.** If the project is inside your home folder, `~/.claude/rules/` is still loaded. A project outside it, or the setting `claudeMdExcludes`, prevents this. Tested on Windows, version 2.1.356.
 - Project hooks and MCP servers run even in a folder that you never trusted. `--bare` skips them, but also skips `CLAUDE.md`, skills and subagents, and needs an API key instead of the subscription login.
 
 More: [continuation](../research/continuation.md), [built-in mechanisms](../research/claude-code-mechanisms.md#continuing-the-work).
