@@ -6,6 +6,8 @@ Date: <date> · Run brief: <path> · Last verified commit: <hash>
 
 **Why the run ended:** <plan finished | question | limit | failure | stopped by the user>
 
+**Where the work is:** <local only, pushed to ..., or merged into ...>
+
 ## Units
 
 | Unit | State | Proof |
@@ -35,9 +37,9 @@ Write a list, "none" or "no record" in each line.
 
 ## Measures
 
-Units planned and verified: <n of n> · Time to verified: <wall time> · Your time: <minutes> · Tokens or cost: <value and source> · Repairs: <number>
+Units planned and verified: <n of n> · Time to verified: <wall time> · Your time: <minutes, from the user, or "no data"> · Tokens or cost: <value, source and time of the measure> · Repairs: <number>
 
-Model, effort, harness version: <values> · Defects found later: <fill in after about three weeks, with severity>
+Model, effort, harness version: <values, or "no data"> · Defects found later: <fill in after about three weeks, with severity>
 
 ## Next step
 

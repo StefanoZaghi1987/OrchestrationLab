@@ -11,6 +11,8 @@ Checks are where quality is won. An error that is found after a unit costs one r
 | 3. Independent review | One reviewer with a fresh context | By risk: see below |
 | 4. Final review | The whole change, then the decision of a person | At the end of the run |
 
+**Run the full check once for each unit, as the last step before "done".** During the unit, before a review and after a repair, the check of the unit is enough. If the full check fails, repair and run it again. If it stays slow after [a split](#when-the-check-is-slow), the run brief may place it after a small group of units, and at the end of the run. An error can then reach the other units of the group.
+
 The agent's own passing tests are weak proof, because an agent often tests what it wrote and not what was asked. Where you can, write the acceptance check before the run.
 
 ## When to add an independent review
@@ -35,27 +37,37 @@ Treat a review as a list of findings to prove, not as a pass or a fail. Models o
 
 ## When to stop
 
-1. One review, one repair with all accepted findings, then run the scripts again.
+1. One review, one repair with all accepted findings, then run the check of the unit again. A repair is a new commit. If the project wants one commit for each unit, the repair may amend it, but only in the session that made it, if it is the last commit, not pushed, and no report or second review needs it. A worker never amends.
 2. A second round only for a failure that can be reproduced, or after a large repair. Review what changed and the parts that refer to it.
 3. Stop when a round finds no proven defect.
 4. After two failed repairs of the same problem, stop. Change the approach or ask the user.
 
 ```mermaid
 flowchart TD
-    A["Scripts pass"] --> B{"Review asked for<br/>this unit?"}
-    B -- no --> Z["Unit is verified"]
+    A["The check of<br/>the unit passes"] --> B{"Review asked for<br/>this unit?"}
+    B -- no --> F["Full check, once"]
+    F -- passes --> Z["Unit is verified"]
+    F -- fails --> E
     B -- yes --> C["One independent review"]
     C --> D{"Proven errors?"}
-    D -- no --> Z
-    D -- yes --> E["One repair with all accepted<br/>findings, then the scripts"]
+    D -- no --> F
+    D -- yes --> E["One repair with all proven<br/>errors, then the check of the unit"]
     E -- "failed twice" --> S["Stop: new approach,<br/>or ask the user"]
-    E -- "scripts pass" --> G{"Large repair, or a failure<br/>that can be reproduced?"}
-    G -- no --> Z
+    E -- "check passes" --> G{"Large repair, or a failure<br/>that can be reproduced?"}
+    G -- no --> F
     G -- yes --> H["Second review: changes, and<br/>the parts that refer to them"]
     H --> D
 ```
 
 For more coverage, use two reviewers at the same time and one combined repair, instead of more rounds. Keep the last version that passed its checks.
+
+## When the check is slow
+
+- Split it into parts that do not depend on each other, and run them at the same time. The number of tests must be the same as in the unsplit check.
+- Keep the order of the tests inside a file. If a part fails, run it again unsplit before you judge the code. If it passes then, correct the split.
+- If one system is much faster, build the unit there, and run the check in the run brief before you mark it done. See [several systems](several-systems.md).
+
+This advice comes from one job and is a judgement.
 
 ## Protect the checks
 

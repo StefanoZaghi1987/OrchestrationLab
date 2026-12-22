@@ -29,7 +29,7 @@ The priorities are always the same: quality first, then time, then tokens.
 | know when a session is too long | [`context_alarm.py`](#tools) | A trial in a long session |
 | get a report that you can check | [Debrief template](templates/debrief.md) | `/plan-run debrief`, which runs the checks again |
 | leave a run alone at night | [A checklist](docs/method/unattended-runs.md). You must supply the isolated environment | A tested environment, after the first real jobs |
-| know that all this saves time and tokens | No proof yet, only [evidence from others](docs/research/README.md) | A first real job, before the skill is built. Then more jobs, with measures |
+| know that all this saves time and tokens | No proof yet, only [evidence from others](docs/research/README.md) | More real jobs, with measures |
 
 The [roadmap](docs/roadmap.md) has the order and the open questions.
 

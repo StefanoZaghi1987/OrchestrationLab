@@ -1,11 +1,11 @@
 # Roadmap
 
-The research and the first version of the method are written. The method has not been tested on real work. This page lists what comes next, what must still be proved, and what will not be built now.
+The research and the first version of the method are written. The method has been used on one real job, and no trial has compared ways of working yet. This page lists what comes next, what must still be proved, and what will not be built now.
 
 ## Next steps
 
-1. **A first real job with the tools of today,** attended, with three to five units. It uses the pages, the templates and, if the units are exact, `run_units.py`. It shows what is unclear or missing before the skill fixes it in its text. Its problems are corrected in the method, the templates and the specification. One job proves nothing about time or tokens.
-2. **The skill `plan-run`,** built from its [specification](specs/plan-run.md), which waits for approval together with its [plan](plans/plan-run.md). It prepares the choice before a run, presents the results after it, and contains the scripts for the run.
+1. **Done: a first real job with the tools of today,** attended, with four units in one session. It used the pages and the templates. Its problems are corrected in the method, the templates and the specification. One job proves nothing about time or tokens.
+2. **The skill `plan-run`,** built from its [specification](specs/plan-run.md), which is approved together with its [plan](plans/plan-run.md). It prepares the choice before a run, presents the results after it, and contains the scripts for the run.
 3. **The link from ClaudeHarness.** Its documentation does not name this project yet. The link is added when the skill can be imported there.
 4. **Two to four more real jobs,** with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences. A real comparison of two ways of working needs the 6 to 10 jobs of that page.
 5. **A tested environment for unattended runs.** On native Windows, Claude Code has no sandbox for commands, so [the checklist](method/unattended-runs.md#checklist-before-the-start) cannot be completed without a container, a virtual machine, WSL2 with a sandbox, or a cloud session. The step ends with one short recipe, tried with failures caused on purpose.
@@ -13,7 +13,7 @@ The research and the first version of the method are written. The method has not
 
 ```mermaid
 flowchart LR
-    S1["1 First real job<br/>find the problems<br/>early"] --> S2["2 Skill<br/>choose and report<br/>with one command"]
+    S1["1 First real job<br/>done"] --> S2["2 Skill<br/>choose and report<br/>with one command"]
     S2 --> S3["3 Link<br/>use it from<br/>ClaudeHarness"]
     S3 --> S4["4 More jobs<br/>first measures of<br/>time and tokens"]
     S4 --> S5["5 Environment<br/>leave a run alone<br/>safely"]

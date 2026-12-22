@@ -1,6 +1,6 @@
 # The method
 
-This is a method for running an approved implementation plan with AI coding agents. It is based on [research](../research/README.md) and has not yet been tested in trials on real work. The [roadmap](../roadmap.md) says what comes next.
+This is a method for running an approved implementation plan with AI coding agents. It is based on [research](../research/README.md) and has been used on one real job. No trial has compared ways of working yet. The [roadmap](../roadmap.md) says what comes next.
 
 ## Five principles
 

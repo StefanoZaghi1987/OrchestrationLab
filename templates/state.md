@@ -10,7 +10,7 @@ This file says where the run is **now**. Overwrite it. Git keeps the history. If
 
 ## Units
 
-States: not started, in progress, blocked, failed, done. "Done" needs a check result.
+States: not started, in progress, blocked, failed, done. "Done" needs a check result. If a task tracker holds the units, name it here and remove the table. Keep only what the tracker cannot hold.
 
 | Unit | State | Check result, commit, and review if asked | Worker: ID, branch, folder |
 |---|---|---|---|

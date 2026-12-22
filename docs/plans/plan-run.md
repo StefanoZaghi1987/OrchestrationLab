@@ -1,6 +1,6 @@
 # Plan: build the skill `plan-run`
 
-**Status:** waiting for the first real job, then for the approval of the maintainer. **Specification:** [docs/specs/plan-run.md](../specs/plan-run.md). This file is deleted when the work is finished.
+**Status:** approved, not started. **Specification:** [docs/specs/plan-run.md](../specs/plan-run.md). This file is deleted when the work is finished.
 
 **Goal:** a skill that works from a copy of its folder alone and passes the trial cases of the specification.
 
@@ -60,7 +60,7 @@ Tests: both kinds of link, with and without anchor; a link inside a code block; 
 - For each repetition, the script copies the project to a new temporary folder, starts a Git repository, and copies only `skills/plan-run/` into it, as `.claude/skills/plan-run/`. The first commit contains the skill, so the project has no uncommitted change. Then it starts a fresh headless session with limits on turns and cost.
 - Settings: the project's own files and the skill only, so that the personal configuration of the user does not change the result. The options come from [the test before unit 1](#before-unit-1-test-of-the-trial-method).
 - Permissions: a mode that refuses what is not allowed, with a short list: writes inside the temporary project, its check commands, Git reads, a new branch, commits, the version query of `python3`, `python` and `py -3`, and `run_units.py --dry-run` with each of the three. Permission checks are never bypassed, because this runs on the computer of the maintainer.
-- It saves the answer, the changed files and the cost in a folder outside the repository. A fresh reviewer may prepare the comparison with `expected.md`. A person decides: passed, failed, or not valid because of the kit.
+- It saves the answer, the files that the session read, the changed files and the cost in a folder outside the repository. A fresh reviewer may prepare the comparison with `expected.md`. A person decides: passed, failed, or not valid because of the kit.
 - It asks for confirmation before the first paid session, unless `--yes` is given. `--dry-run` prints the commands and starts nothing.
 
 Tests start no session: they check the cases, the prepared project with its history and hashes, that `git status` is empty, and the command.

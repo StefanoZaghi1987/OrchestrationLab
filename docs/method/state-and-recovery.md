@@ -22,14 +22,14 @@ Write a fact in one place, and point to it from the others. Copies drift apart, 
 Three rules follow:
 
 - **The state file says where the run is now.** It is overwritten and stays short. The history is in Git. You do not need a separate log.
-- **A task tracker replaces the unit table.** If the project uses one, keep the state of the units there, and leave the table out of the state file.
+- **A task tracker replaces the unit table.** If the project uses one, keep the state of the units there, and leave the table out of the state file. If the tracker has no place for a state or a check result, keep only that missing part in the state file, with the ID of the unit.
 - **The conversation and its transcript are not a home.** They may help an investigation, but no fact may exist only there.
 
 ## When to write
 
-1. **Before a unit starts:** mark it "in progress", with its starting commit. With workers, add who has it: agent ID, branch and folder.
+1. **Before a unit starts:** mark it "in progress", with its starting commit. With workers, add who has it: agent ID, branch and folder. This change of the state file may stay uncommitted until the unit is done or the session stops.
 2. **When a decision or a question appears, or an action is refused:** at once, not at the end.
-3. **After the check passes:** commit the unit. If the run brief asks for an independent review, the unit stays "in progress" until the review and its repairs are finished. Then mark it "done" with the check result and the commit, and commit the state file in a small commit of its own.
+3. **After the check passes:** commit the unit. If the run brief asks for an independent review, the unit stays "in progress" until the review and its repairs are finished. Then run the full check, if the run brief places it here, and mark the unit "done" with the check result and the commit, and commit the state file in a small commit of its own.
 4. **Before a pause or a planned stop:** failed attempts, warnings and the exact next step.
 
 Use five states: not started, in progress, blocked, failed, done. "Done" always has a check result. "Blocked" means that the unit waits for an answer or for another unit. "Failed" means that its repair attempts are used up.

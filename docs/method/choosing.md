@@ -8,6 +8,14 @@ This page is for a developer or an agent with an approved plan. It ends with a c
 - **The agent, when the user delegates the choice** in the request. The agent then writes its choice and reason in the run brief and starts.
 - **Always the user,** even after a delegation, for three things: several agents writing at once, work without a person watching, and the start of a script that opens sessions.
 
+## The short path for a simple plan
+
+Use it when all of these are true: the plan is [ready](plan-readiness.md), it has more than two units, it fits one context, each unit has a check that a command can run, the user stays nearby, and one agent writes.
+
+Collect the facts of step 1, but open a linked page only if a fact is not clear. Skip step 2 and the choice of shape in step 3. Still decide the review of each unit with [the rules](verification.md#when-to-add-an-independent-review). In step 4, recommend `single-session` and show one alternative. Then do steps 5 and 6. During the run, open another page only when you need it, for example [verification](verification.md) before a review.
+
+If one condition is not sure, or stops being true, use the full path.
+
 ## 1. Collect the facts
 
 Read what the project can tell you. Ask the user only about facts that would change the choice.
@@ -17,7 +25,7 @@ Read what the project can tell you. Ask the user only about facts that would cha
 | Is the plan ready? | [Plan readiness](plan-readiness.md) | A weak plan makes every shape fail |
 | Number and size of units, and their dependencies | The plan | Length and possible parallel work |
 | Files touched by each unit | The plan and the code | Conflicts |
-| Is there a check for each unit? How long does it take? | Tests, build, CI | Without a check, no unattended work |
+| Is there a check for each unit? How long does it take on each system of the run? | Tests, build, CI | Without a check, no unattended work |
 | Decisions still open | The plan, the user | Questions to settle first |
 | Damage a mistake could do | Data, security, public interfaces | Depth of review |
 | Will the user be present? For how long? | The user | Attended or unattended |
@@ -144,4 +152,4 @@ To continue after a pause, use the same words. The state file says where the run
 
 ## Evidence
 
-[Modern methods](../research/modern-methods.md), [parallel work](../research/parallel-work.md), [unattended runs](../research/unattended-runs.md). The order of the questions is a judgement. It follows the principle "start simple". The advice on presence and on milestones is also a judgement.
+[Modern methods](../research/modern-methods.md), [parallel work](../research/parallel-work.md), [unattended runs](../research/unattended-runs.md). The order of the questions is a judgement. It follows the principle "start simple". The advice on presence, on milestones and on the short path is also a judgement.

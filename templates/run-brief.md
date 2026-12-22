@@ -32,7 +32,7 @@ Date: <date> · Plan: <path> · Branch: <branch> · Start commit: <hash> · Harn
 |---|---|---|---|
 | <id and name> | <ids> | `<command>` | <script only, independent, or with final review> |
 
-Full check at the end: `<command>`
+Full check: `<command>` · When: <last step of each unit | after units ..., and at the end>
 
 ## Limits
 

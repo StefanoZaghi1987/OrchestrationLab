@@ -9,6 +9,7 @@ A weak plan makes every run shape fail. But review can also cost more than it gi
 - [ ] For each unit: the behaviour to reach, the files it touches, and a check that a command can run.
 - [ ] Exact interfaces between units: names, types, formats, errors.
 - [ ] A link from each requirement to a unit and to its check.
+- [ ] General rules that hold for every unit, or that name their exceptions.
 - [ ] No open decision that could change a unit. Open points are listed as questions.
 
 **Detail interfaces and checks, not code.** Vague interfaces cause conflicts between units. Code written in a plan is a second copy that nobody runs.

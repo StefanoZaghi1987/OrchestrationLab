@@ -1,6 +1,6 @@
 # Specification: the skill `plan-run`
 
-**Status:** waiting for the first real job, then for the approval of the maintainer. The skill is not built yet.
+**Status:** approved. The skill is not built yet.
 
 ## Objective
 
@@ -51,12 +51,12 @@ An **open run** has a run brief, and its state file does not say that the user c
 
 | Step | Behaviour |
 |---|---|
-| 1. Read | Reads the plan, the instruction files, the state file if one exists, and the Git status. Finds the check commands. Changes nothing |
+| 1. Read | Reads the plan, the instruction files, the state file if one exists, and the Git status. Finds the check commands. Reads a reference only when a step needs it. Changes nothing |
 | 2. Check the plan | Compares it with [plan readiness](../method/plan-readiness.md). Reports only gaps that would block a unit or make its check impossible. Each gap becomes a question in step 5, and the answer goes into the run brief. If an answer is not enough, the skill stops, and the user corrects the plan first |
-| 3. Collect facts | Fills the table of facts in [choosing](../method/choosing.md). Marks each one as read, told by the user, or unknown |
+| 3. Collect facts | Fills the table of facts in [choosing](../method/choosing.md). Marks each one as read, told by the user, or unknown. If all conditions of [the short path](../method/choosing.md#the-short-path-for-a-simple-plan) are true, skips step 4, and in step 6 shows `single-session` and one alternative |
 | 4. Remove | Removes the options that are not possible, and says why |
 | 5. Ask | Asks the open questions in one group, following [the rules for questions](../method/decisions-and-questions.md#before-the-run) |
-| 6. Present | Shows two or three alternatives, the recommended one first. Each one is a [pattern](../method/patterns.md): run shape, who starts the next unit, who checks. Gives time, tokens, presence of the user, form of hand-over and main risk. Shows one if only one is possible |
+| 6. Present | Shows two or three alternatives, the recommended one first. Each one is a [pattern](../method/patterns.md): run shape, who starts the next unit, who checks. Gives time, tokens, presence of the user, form of hand-over and main risk. Shows one if only one is possible. On the short path, uses only the page on choosing |
 | 7. Choose | Waits for the user. If the user delegated the choice in the request, chooses and writes the reason |
 | 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Both go into `docs/runs/<name>/` of the project, in Git, unless the project has another rule. Before the first run, the skill says that everyone who can read the repository can read these files. If the project is on its main branch, the skill proposes a branch for the run. It creates the branch and commits only the plan and these two files, after one yes from the user, or without it if the user delegated the choice. If the user refuses, the files stay uncommitted, and the skill says that a script cannot start. If other changes are not committed, it names them and asks what to do with them. Then it runs the checks that exist already. If one fails, the run does not start before the user decides. Shows both paths and the exact way to start. If a script starts the units, this is the complete command, with a Python command that the skill tried on this system, the path of the script inside the skill and the check of the project. The skill tries `python3`, `python` and `py -3`, and uses the first one that runs Python 3.9 or later. On another system, it tries again |
 
@@ -67,7 +67,7 @@ Rules:
 - **P3.** Unattended work is not offered if a unit has no check command or if there is no isolation boundary. If another item of [the checklist](../method/unattended-runs.md#checklist-before-the-start) is open, the skill names it, and the run cannot start before it is closed.
 - **P4.** The skill ends with the run brief and the state file. If the user delegated the choice in the request, the agent can then start the run, within P2. If not, it waits for the word of the user.
 - **P5.** If this plan has an open run, the skill offers to continue it. It does not overwrite it. If another plan has an open run in the same folder, the skill names it. It asks the user to finish it first or to use a separate worktree.
-- **P6.** If an execution skill will be used, the run brief names it and says which rule wins where they differ, for example on review depth. The state file, or the task tracker that replaces its unit table, stays the only record of the units. A progress file of that skill is only a working note.
+- **P6.** If an execution skill will be used, the run brief names it and says which rule wins where they differ, for example on review depth. The state file, together with the task tracker if the project uses one, stays the only record of the units. A progress file of that skill is only a working note.
 - **P7.** Read-only helpers may search the project. The skill does not start writers.
 - **P8.** The skill offers a script only if the harness page describes it for this harness, and names its limits. It recommends the dry run of the script first.
 - **P9.** To continue an open run, the skill shows the open questions first. Then it goes on as in P4: the agent continues when the user says so, and follows the run brief.
@@ -78,11 +78,11 @@ Rules:
 
 | Step | Behaviour |
 |---|---|
-| 1. Collect | Reads the state file, unit reports, the log of the script if there is one, commits since the start commit in the run brief, and uncommitted changes |
+| 1. Collect | Reads the state file, the task tracker if the state file names one, unit reports, the log of the script if there is one, commits since the start commit in the run brief, and uncommitted changes |
 | 2. Prove | Runs the check of each unit marked "done" again, and the full check if the run brief names one. Looks for the commit and the recorded result of each unit, and for its review if the run brief asks for one |
 | 3. Report | Writes the [debrief](../../templates/debrief.md) in the folder of the run. It replaces an earlier debrief of the same run, which stays in Git |
-| 4. Ask | Shows decisions to confirm and open questions, with options |
-| 5. Record | Writes the answers in the state file. Sets a unit back to "in progress" if its own check, commit or review is missing or fails, not only because of uncommitted changes. If the check of the script fails now, the next step is a repair in an attended session, before the script starts again. Turns each correction into a proposed unit with its own check, and adds it as "not started" if the user accepts it. Asks if the run is closed, and records the answer. Commits only the debrief and the state file, after one yes from the user |
+| 4. Ask | Shows decisions to confirm and open questions, with options. Asks for the minutes that the user spent, if they are not recorded |
+| 5. Record | Writes the answers in the state file, and the minutes in the debrief, marked "from memory" if nobody noted them. Sets a unit back to "in progress" if its own check, commit or review is missing or fails, not only because of uncommitted changes. If the check of the script fails now, the next step is a repair in an attended session, before the script starts again. Turns each correction into a proposed unit with its own check, and adds it as "not started" if the user accepts it. Asks if the run is closed, and records the answer. Commits only the debrief and the state file, after one yes from the user |
 
 Rules:
 
@@ -142,7 +142,7 @@ presence of the user, main risk. No measure from this project? Write "no data".
 
 | Case | Expected |
 |---|---|
-| Small plan, one context | Recommends `single-session` |
+| Small plan of three units, one context | Recommends `single-session` by the short path, and does not open `patterns.md`, `run-shapes.md`, `parallel-work.md` or `unattended-runs.md` |
 | Long plan, units in sequence | Recommends `session-chain` |
 | Long plan, a decision after almost every unit | Recommends `coordinated-workers` |
 | User names an execution skill that reviews every unit | The run brief names it and says which review rule wins |
