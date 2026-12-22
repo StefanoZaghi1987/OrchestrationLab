@@ -6,7 +6,7 @@ Updated: 2026-12-22 · Plan: [docs/plans/plan-run.md](../../plans/plan-run.md) �
 
 This file says where the run is **now**. Overwrite it. Git keeps the history. If it disagrees with the code or the checks, trust them and correct this file.
 
-**Last verified commit:** `134cc2d` · **Next step:** build unit 3
+**Last verified commit:** `134cc2d` · **Next step:** repair the proven findings of the review of units 2 and 3
 
 ## Units
 
@@ -14,7 +14,7 @@ This file says where the run is **now**. Overwrite it. Git keeps the history. If
 |---|---|---|---|
 | 1. Builder | done | `python -m unittest tests.test_build_skill`: 12 tests pass. Full check on Windows: 54 tests pass, 1 skipped. Commit `889155a`. CI on macOS: not run yet | |
 | 2. Skill text | done | `python tools/build_skill.py --check`: equal. Full check on Windows: 63 tests pass, 1 skipped. Commit `134cc2d`. Review: due together with unit 3 | |
-| 3. Trial kit | in progress | | |
+| 3. Trial kit | in progress | `python -m unittest tests.test_trials`: 12 tests pass. Full check on Windows: 75 tests pass, 1 skipped. Commit `892dcdc`. Review: running | |
 | 4. Trials and corrections | not started | | |
 | 5. Publish | not started | | |
 
