@@ -1,0 +1,36 @@
+name: Report from real use
+description: You ran a plan with one of the run shapes. Failures are as useful as successes
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out names of people, companies and private projects, code that is not public, and secrets.
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Run shape
+      options:
+        - single-session
+        - session-chain
+        - coordinated-workers
+        - more than one, or another
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Kind of work
+      description: Size, number of units, new or existing code, attended or unattended
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What went well, and what failed
+    validations:
+      required: true
+  - type: textarea
+    id: measures
+    attributes:
+      label: Measures, if you have them
+      description: Units planned and verified, time, tokens or cost, repairs, your minutes, harness and model. Write "no data" for the others.

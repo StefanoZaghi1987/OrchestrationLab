@@ -1,0 +1,25 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Local agent settings
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local data of agent plugins
+.claude/data/
