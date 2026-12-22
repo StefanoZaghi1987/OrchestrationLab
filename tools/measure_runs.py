@@ -5,9 +5,10 @@ conversation, and it changes nothing. The transcript format is internal to
 Claude Code and can change: when a record does not look as expected, the tool
 stops instead of giving a wrong number.
 
-Usage: python tools/measure_runs.py FOLDER [--session ID] [--since T] [--until T] [--json]
+Usage: python tools/measure_runs.py FOLDER... [--session ID] [--since T] [--until T] [--json]
 
-FOLDER is the folder of one project in ~/.claude/projects.
+FOLDER is the folder of one project in ~/.claude/projects. Give several folders
+when the same project was used from several systems, such as Windows and WSL.
 Exit code: 0 when done, 1 when nothing was found, 2 when the format is unknown.
 """
 
@@ -96,10 +97,10 @@ def active(times):
     return sum(b - a for a, b in zip(times, times[1:]) if b - a <= PAUSE)
 
 
-def find_files(folder, sessions):
+def find_files(folders, sessions):
     """Return (path, role) pairs. Main sessions come first."""
     found = []
-    for path in sorted(Path(folder).rglob("*.jsonl")):
+    for folder, path in ((folder, path) for folder in folders for path in sorted(Path(folder).rglob("*.jsonl"))):
         parts = path.relative_to(folder).parts
         if len(parts) == 1:
             role, session = "main", path.stem
@@ -112,8 +113,8 @@ def find_files(folder, sessions):
     return sorted(found, key=lambda item: item[1] != "main")
 
 
-def measure(folder, sessions=(), since=None, until=None):
-    files = find_files(folder, sessions)
+def measure(folders, sessions=(), since=None, until=None):
+    files = find_files(folders, sessions)
     jobs = [(str(path), since, until) for path, _, _ in files]
     if len(jobs) < 20:
         results = [read_file(job) for job in jobs]
@@ -191,16 +192,19 @@ def show(result):
 
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Count tokens and time of past Claude Code runs.")
-    parser.add_argument("folder", type=Path, help="folder of one project in ~/.claude/projects")
+    parser.add_argument("folders", type=Path, nargs="+", metavar="folder", help="folder of a project in ~/.claude/projects")
     parser.add_argument("--session", action="append", default=[], help="start of a session ID; can be repeated")
     parser.add_argument("--since", type=moment, help="first time to count, for example 2026-01-31T09:00")
     parser.add_argument("--until", type=moment, help="end of the period; fix it to get the same result twice")
     parser.add_argument("--json", action="store_true", help="print JSON")
     options = parser.parse_args(arguments)
+    for folder in options.folders:
+        if not folder.is_dir():
+            parser.error(f"not a folder: {folder}")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
-        result = measure(options.folder, options.session, options.since, options.until)
+        result = measure(options.folders, options.session, options.since, options.until)
     except UnknownFormat as error:
         print(f"Unknown transcript format, nothing was counted. {error}", file=sys.stderr)
         return 2

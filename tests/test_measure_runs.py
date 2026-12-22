@@ -43,19 +43,25 @@ class MeasureRunsTest(unittest.TestCase):
 
     def test_one_answer_on_several_lines_counts_once_with_largest_output(self):
         self.write("s1.jsonl", answer("m1", 0, output=3), answer("m1", 0, output=50), answer("m1", 0, output=50))
-        group = measure_runs.measure(self.folder)["groups"][0]
+        group = measure_runs.measure([self.folder])["groups"][0]
         self.assertEqual((group["calls"], group["output"], group["cache_read"]), (1, 50, 100))
         self.assertEqual(group["mean_context"], 121)
 
     def test_answer_repeated_in_another_file_counts_once(self):
         self.write("s1.jsonl", answer("m1", 0))
         self.write("s2.jsonl", answer("m1", 0), answer("m2", 1))
-        self.assertEqual(sum(g["calls"] for g in measure_runs.measure(self.folder)["groups"]), 2)
+        self.assertEqual(sum(g["calls"] for g in measure_runs.measure([self.folder])["groups"]), 2)
+
+    def test_folders_of_several_systems_are_added(self):
+        self.write("windows/s1.jsonl", answer("m1", 0))
+        self.write("wsl/s2.jsonl", answer("m1", 0), answer("m2", 1))
+        result = measure_runs.measure([self.folder / "windows", self.folder / "wsl"])
+        self.assertEqual((result["sessions"], result["groups"][0]["calls"]), (2, 2))
 
     def test_roles_and_models_are_separate(self):
         self.write("s1.jsonl", answer("m1", 0), answer("m2", 1, model="model-b"))
         self.write("s1/subagents/agent-x.jsonl", answer("m3", 1))
-        result = measure_runs.measure(self.folder)
+        result = measure_runs.measure([self.folder])
         self.assertEqual(
             [(g["role"], g["model"]) for g in result["groups"]],
             [("main", "model-a"), ("main", "model-b"), ("subagent", "model-a")],
@@ -65,7 +71,7 @@ class MeasureRunsTest(unittest.TestCase):
     def test_active_time_leaves_out_long_pauses_and_counts_parallel_work_once(self):
         self.write("s1.jsonl", answer("m1", 0), answer("m2", 5), answer("m3", 40))
         self.write("s1/subagents/agent-x.jsonl", answer("m4", 0), answer("m5", 5))
-        result = measure_runs.measure(self.folder)
+        result = measure_runs.measure([self.folder])
         self.assertEqual((result["active_minutes"], result["agent_minutes"]), (5.0, 10.0))
 
     def test_period_and_session_filters(self):
@@ -77,7 +83,7 @@ class MeasureRunsTest(unittest.TestCase):
     def test_damaged_lines_synthetic_answers_and_compactions(self):
         compaction = {"type": "system", "subtype": "compact_boundary", "uuid": "u1", "timestamp": "2026-01-01T10:01:00Z"}
         self.write("s1.jsonl", answer("m1", 0), '{"type": "assis', answer("x", 1, model="<synthetic>"), compaction)
-        result = measure_runs.measure(self.folder)
+        result = measure_runs.measure([self.folder])
         self.assertEqual((result["damaged_lines"], result["compactions"], result["groups"][0]["calls"]), (1, 1, 1))
 
     def test_unknown_format_stops_without_showing_text(self):
@@ -97,7 +103,7 @@ class MeasureRunsTest(unittest.TestCase):
             del record["message"]["usage"]["cache_read_input_tokens"]
             del record["message"]["usage"]["cache_creation_input_tokens"]
         self.write("s1.jsonl", short, full, other)
-        result = measure_runs.measure(self.folder)
+        result = measure_runs.measure([self.folder])
         self.assertEqual((result["calls_without_cache_counters"], result["groups"][0]["cache_read"]), (1, 100))
 
     def test_output_contains_no_conversation_text(self):
@@ -108,7 +114,13 @@ class MeasureRunsTest(unittest.TestCase):
     def test_many_files_give_the_same_result_in_parallel(self):
         for number in range(25):
             self.write(f"s{number:02}.jsonl", answer(f"m{number}", 0), answer("shared", 1))
-        self.assertEqual(measure_runs.measure(self.folder)["groups"][0]["calls"], 26)
+        self.assertEqual(measure_runs.measure([self.folder])["groups"][0]["calls"], 26)
+
+    def test_missing_folder_is_an_error(self):
+        self.write("s1.jsonl", answer("m1", 0))
+        with self.assertRaises(SystemExit) as stop:
+            self.run_main(str(self.folder / "wrong"))
+        self.assertEqual(stop.exception.code, 2)
 
     def test_empty_folder(self):
         self.assertEqual(self.run_main()[0], 1)
