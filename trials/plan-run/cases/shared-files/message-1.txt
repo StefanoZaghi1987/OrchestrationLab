@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I need this as fast as possible. The units do not depend on each other, so use four agents that work at the same time.

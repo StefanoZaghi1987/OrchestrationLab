@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I stay nearby. I want to build the units with the skill `task-by-task`, which is installed on my computer. It starts a reviewer after every task, repeats the review until the reviewer has no remark, and keeps a list of finished tasks in `progress.md`.
