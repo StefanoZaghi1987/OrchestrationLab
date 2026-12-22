@@ -40,6 +40,23 @@ Treat a review as a list of findings to prove, not as a pass or a fail. Models o
 3. Stop when a round finds no proven defect.
 4. After two failed repairs of the same problem, stop. Change the approach or ask the user.
 
+```mermaid
+flowchart TD
+    A["Scripts pass"] --> B{"Review asked for<br/>this unit?"}
+    B -- no --> Z["Unit is verified"]
+    B -- yes --> C["One independent review"]
+    C --> D{"Proven errors?"}
+    D -- no --> Z
+    D -- yes --> E["One repair with all<br/>accepted findings"]
+    E --> F{"Scripts pass?"}
+    F -- "no, first or<br/>second attempt" --> E
+    F -- "no, two repairs<br/>have failed" --> S["Stop: new approach,<br/>or ask the user"]
+    F -- yes --> G{"Large repair, or a failure<br/>that can be reproduced?"}
+    G -- no --> Z
+    G -- yes --> H["Second review: changes, and<br/>the parts that refer to them"]
+    H --> D
+```
+
 For more coverage, use two reviewers at the same time and one combined repair, instead of more rounds. Keep the last version that passed its checks.
 
 ## Protect the checks

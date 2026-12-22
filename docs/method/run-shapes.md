@@ -12,6 +12,13 @@ A run shape says how contexts and roles are organised during a run. Three shapes
 
 One agent carries out the plan, runs the checks and commits after each unit. Read-only helpers may search the code for it.
 
+```mermaid
+flowchart LR
+    subgraph S["One context"]
+        U1["Unit 1<br/>check, commit"] --> U2["Unit 2<br/>check, commit"] --> U3["Unit 3<br/>check, commit"]
+    end
+```
+
 - **Good for:** a small plan, tightly connected changes, or a user who wants to steer.
 - **Cost:** each request reads the whole context again. Cost grows as the session grows.
 - **Main risk:** a long session is compacted, and rules that exist only in the conversation are lost.
@@ -20,6 +27,19 @@ One agent carries out the plan, runs the checks and commits after each unit. Rea
 ## `session-chain`
 
 Each unit starts in a clean context. The new session reads the plan, the run brief, the state file and the recent commits, runs the check again, and builds the next unit.
+
+```mermaid
+sequenceDiagram
+    participant S1 as Session 1
+    participant D as Files and Git
+    participant S2 as Session 2
+    S1->>D: Unit 1: code, commit, state file
+    Note over S1: The context ends
+    S2->>D: Reads plan, run brief, state, commits
+    S2->>S2: Runs the last check again
+    S2->>D: Unit 2: code, commit, state file
+    Note over S2: The context ends
+```
 
 - **Good for:** long plans with units in sequence, and unattended work.
 - **Cost:** each start must read the project again. Notes on disk make this much cheaper.
@@ -31,6 +51,24 @@ Fresh sessions recover quickly, but studies rarely show a better final result th
 ## `coordinated-workers`
 
 A coordinator holds the plan and the decisions. A fresh worker builds each unit and returns a short report. The coordinator does not write code, and it does not read full diffs or logs.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant C as Coordinator
+    participant W as Worker for one unit
+    participant D as Files and Git
+    loop For each unit
+        C->>W: Unit brief
+        W->>D: Code, commit, unit report
+        W-->>C: Summary
+        C->>D: Checks the result, updates the state
+        opt A decision is needed
+            C->>U: Question with options
+            U-->>C: Answer
+        end
+    end
+```
 
 - **Good for:** units that need a decision between them, and long plans where the user wants one place to talk to.
 - **Cost:** a context for each worker, plus the coordinator. Studies often find two to four times the cost of one agent when subagents are used freely.

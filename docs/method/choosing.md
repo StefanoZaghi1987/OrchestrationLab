@@ -36,11 +36,20 @@ Read what the project can tell you. Ask the user only about facts that would cha
 
 ```mermaid
 flowchart TD
-    A{"Does the work fit<br/>in one context?"} -- yes --> S["single-session"]
+    P{"Is the plan ready?"} -- no --> Q["Repair the plan<br/>or ask the user"]
+    Q --> P
+    P -- yes --> A{"Does the work fit<br/>in one context?"}
+    A -- yes --> S["single-session"]
     A -- no --> B{"Are decisions between<br/>units frequent?"}
     B -- no --> C["session-chain"]
     B -- yes --> D["coordinated-workers<br/>one worker at a time"]
+    S --> O["Decide the options:<br/>review, presence,<br/>parallel writers, models"]
+    C --> O
+    D --> O
+    O --> R["Present the alternatives"]
 ```
+
+To see if the work fits in one context, look at earlier runs of the project. Without a measure, count what the agent must read and change, and treat the answer as uncertain. If you are not sure, `session-chain` is safer: it does not depend on the guess.
 
 Then decide the options:
 
@@ -48,10 +57,40 @@ Then decide the options:
 |---|---|---|
 | Independent review of a unit | Other units build on it, or a mistake would be serious | [verification.md](verification.md) |
 | Parallel writers | All the conditions on the page hold | [parallel-work.md](parallel-work.md) |
-| Unattended work | The checklist on the page is complete | [unattended-runs.md](unattended-runs.md) |
+| Unattended work | It [fits the situation](#stay-near-or-leave), and the checklist on the page is complete | [unattended-runs.md](unattended-runs.md) |
 | Different models for different roles | There is a measured or clear reason | [models.md](models.md) |
 
 A plan can use more than one shape. For example, build the shared base in one session, then run the independent units as a chain.
+
+### Stay near, or leave
+
+First check that unattended work is [possible](#2-remove-what-is-not-possible). Then compare:
+
+| Situation | Better choice |
+|---|---|
+| Units are exact, each has a check, and mistakes can be undone | Unattended is a good option |
+| You have little time during the run, but time to review after it | Unattended, with fewer units than you can review |
+| You expect to change your mind, or the design is still open | Attended |
+| It is the first run with this project, tool or setup | Attended. Use it to test the setup |
+| Security, real data or a public interface is involved | Attended for those units |
+| You do not know the technology well | See below |
+
+**Little knowledge of the technology** is a common reason to leave: your presence would add little. But it also makes the review at the end harder, and that review is what an unattended run depends on. So move the effort to the start. Agree on acceptance checks that you can understand, write down the behaviour that you expect, add an independent review, and ask for a debrief that explains each decision in plain words. If you cannot say how you would notice a wrong result, stay near or make the run smaller.
+
+There is also a middle way: be present for the first unit and for the risky ones, and leave during the others. Plan the stops in the run brief.
+
+### One choice for each milestone
+
+A long project should not have one choice for its whole life. Treat each [milestone](../../GLOSSARY.md) as a run of its own: a new preflight, a new run brief, a new debrief.
+
+Choose again when:
+
+- a milestone ends;
+- the kind of work changes, for example from a shared base to many independent screens;
+- the debrief shows many questions, repairs or lost details;
+- the user will be more, or less, available than before.
+
+If nothing changed, a quick confirmation is enough: "same shape as the last milestone, for the same reason". For a small task with one or two units, do not use this process. Do the work in one session and run the check.
 
 ## 4. Present the alternatives
 
@@ -78,4 +117,4 @@ Fill in the [template](../../templates/run-brief.md): shape, options, limits, ch
 
 ## Evidence
 
-[Modern methods](../research/modern-methods.md), [parallel work](../research/parallel-work.md), [unattended runs](../research/unattended-runs.md). The order of the questions is a judgement. It follows the principle "start simple".
+[Modern methods](../research/modern-methods.md), [parallel work](../research/parallel-work.md), [unattended runs](../research/unattended-runs.md). The order of the questions is a judgement. It follows the principle "start simple". The advice on presence and on milestones is also a judgement.

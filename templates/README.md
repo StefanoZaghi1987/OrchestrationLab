@@ -10,6 +10,8 @@ Copy the files you need into the project where the run happens. Keep the files o
 | [state.md](state.md) | The session that owns the run | Before and after each unit, and when a decision or question appears; the file is overwritten |
 | [debrief.md](debrief.md) | Agent | At the end of the run, or at a planned stop |
 
+One more file is not for a single run: [agent-rule.md](agent-rule.md) is a short text for the instruction file of your project. It tells every session to choose a run shape before it starts a plan.
+
 A single session needs the run brief, the state file (or your task tracker) and the debrief. The unit files are for runs with workers.
 
 The reasons behind them are in [the method](../docs/method/README.md).

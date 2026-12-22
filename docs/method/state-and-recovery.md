@@ -34,9 +34,37 @@ Three rules follow:
 
 Use five states: not started, in progress, blocked, failed, done. "Done" always has a check result. "Blocked" means that the unit waits for an answer or for another unit. "Failed" means that its repair attempts are used up.
 
+```mermaid
+stateDiagram-v2
+    state "not started" as N
+    state "in progress" as P
+    [*] --> N
+    N --> P: a worker or session starts it
+    P --> done: check passed, committed, review finished if asked
+    P --> blocked: needs an answer or another unit
+    blocked --> P: answer received, or the other unit is done
+    P --> failed: repair attempts are used up
+    failed --> P: new approach agreed
+    done --> [*]
+```
+
 A worker writes its report to a file **before** it sends its final message. If the message is lost, the work is not.
 
 ## Continue after an interruption
+
+```mermaid
+flowchart TD
+    A["Read plan, run brief, state file,<br/>commits and uncommitted changes"] --> B{"Is a worker<br/>still running?"}
+    B -- yes --> C["Wait for it.<br/>Start no second writer"]
+    C --> A
+    B -- no --> D{"Is a unit<br/>in progress?"}
+    D -- no --> H["Next ready unit"]
+    D -- yes --> E["Run its check"]
+    E -- passes --> F["Review changes, commit,<br/>do the due review, mark done"]
+    E -- fails --> G["Continue from the changes,<br/>or set them aside and start again"]
+    F --> H
+    G --> H
+```
 
 1. Read the plan, the run brief and the state file. Then look at the recent commits, the uncommitted changes and the worktrees.
 2. Look for workers that are still running. Never start a second writer on the same unit.

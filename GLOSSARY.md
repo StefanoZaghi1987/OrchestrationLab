@@ -14,6 +14,7 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **Context window** | The largest context that a model accepts, measured in tokens. |
 | **Coordinator** | An agent that holds the plan and gives units to workers. It does not write the code. |
 | **Debrief** | The report at the end of a run: results with proof, decisions, questions, measures, next step. |
+| **Effort** | A setting that says how much a model may think before it answers. More effort uses more time and tokens. |
 | **Explorer** | A read-only agent that finds files, reads them and returns a summary. |
 | **Fork** | In Claude Code, a subagent that inherits the whole conversation of its parent. |
 | **Fresh context** | A context that starts without the earlier conversation and knows only what it is given or reads. |
@@ -28,10 +29,13 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **Independent review** | A review by an agent with a fresh context that did not write the code. |
 | **Integrator** | The one person or agent that merges the units of parallel writers and tests the result. |
 | **Middle coordinator** | A coordinator started by another coordinator, for one group of units. |
+| **Milestone** | A part of a project with a result that can be used or judged alone. It contains one or more units, and it is a good size for one run. |
+| **Orchestration** | How agents are organised: how many work, what each one knows, who starts the next step and who checks the result. |
 | **Parallel limit** | The number of units divided by the longest chain of dependent units: the best possible gain from parallel work. |
 | **Plan** | The approved document that lists the units, their order, the files they touch and their checks. |
 | **Preflight** | The step before a run: read the plan, collect doubts and limits, present the alternatives. |
 | **Prompt cache** | A store that makes repeated reading of the same start of a context cheaper, for a limited time. |
+| **Reviewer** | An agent or person that looks for errors in the work of another and does not change it. |
 | **Run** | The execution of one plan, or of a part of it, from the preflight to the debrief. |
 | **Run brief** | The file that records the chosen run shape, the scope, the limits and the checks. |
 | **Run shape** | The way a run organises contexts and roles: `single-session`, `session-chain` or `coordinated-workers`. |
@@ -43,8 +47,13 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **State file** | A short file that says where the run is now. It is overwritten, not extended. |
 | **Subagent** | An agent started by another agent, with its own context. |
 | **Token** | The unit in which models measure text. A token is often a part of a word. |
+| **Transcript** | The log of a conversation that the harness saves on disk. |
 | **Unattended run** | A run in which nobody can answer while it works. |
 | **Unit** | One planned piece of work with its own check, small enough for one context. |
+| **Unit brief** | The file or message that tells a worker what to build, what it may change and how it is checked. |
+| **Unit report** | The file in which a worker records its result, checks, decisions and questions. |
+| **Usage limit** | The most that a subscription or provider lets you use in a period. When it is reached, work waits or stops. |
 | **Verified unit** | A unit whose check passed on a commit, with the result recorded. |
 | **Worker** | An agent that builds one unit and then ends. |
 | **Worktree** | A second working folder of the same Git repository, with its own branch. |
+| **Writer** | An agent that changes files in the project. Most runs have one writer at a time. |

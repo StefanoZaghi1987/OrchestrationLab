@@ -57,6 +57,7 @@ flowchart LR
 | [state-and-recovery.md](state-and-recovery.md) | know where each fact lives, and recover from an interruption |
 | [verification.md](verification.md) | decide who checks what, and when to stop |
 | [parallel-work.md](parallel-work.md) | decide if several agents may write at once |
+| [time-and-tokens.md](time-and-tokens.md) | make a run faster or cheaper without losing quality |
 | [unattended-runs.md](unattended-runs.md) | prepare a run without a person watching |
 | [decisions-and-questions.md](decisions-and-questions.md) | handle choices and doubts before, during and after a run |
 | [models.md](models.md) | give roles different models, or use another provider |

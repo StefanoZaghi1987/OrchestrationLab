@@ -23,6 +23,25 @@ Offer them only if **all** of these are true:
 8. **A person has time** to review the results when they arrive.
 9. **The cost is accepted:** often two to four times the tokens.
 
+### How to find the best possible gain
+
+An arrow means "is needed by". This plan has six units:
+
+```mermaid
+flowchart LR
+    U1["Unit 1<br/>shared types"] --> U2["Unit 2"]
+    U1 --> U3["Unit 3"]
+    U1 --> U4["Unit 4"]
+    U2 --> U5["Unit 5"]
+    U5 --> U6["Unit 6<br/>integration"]
+    U3 --> U6
+    U4 --> U6
+```
+
+The longest chain is 1 → 2 → 5 → 6, so it has four units. Six divided by four is 1.5. Even with perfect work and free merges, parallel writers could make this plan at most 1.5 times faster. That is below 2, so one writer is the better choice.
+
+### How many writers
+
 Start with two writers. More than four rarely helps on one code base.
 
 Do not start units that lie behind an open [gate](../../GLOSSARY.md). If the approval changes something, all their work is lost.
@@ -41,17 +60,9 @@ Split only if this is clearly shorter than one writer. A useful mixed plan is: s
 
 Two changes can merge without a conflict and still break each other, for example when one changes a function that the other calls. Always test the combination.
 
-## Faster without more writers
+## Try this first
 
-These have less risk than more writers, so try them first. The list is a judgement:
-
-- settle open questions before the run;
-- keep contexts short and notes good, so that each start is quick;
-- run fast checks during a unit and the full suite at its end;
-- review by risk and not by habit;
-- in later rounds, review what changed and the parts that refer to it;
-- let scripts do repeated steps;
-- let independent units continue when one is blocked by a question.
+Other steps save time with less risk than more writers. Try them first: [saving time and tokens](time-and-tokens.md).
 
 ## Evidence
 

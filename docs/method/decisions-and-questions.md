@@ -20,6 +20,15 @@ It does not ask what it can find in the project, or what has an obvious default.
 | **Decide and record** | Several answers are reasonable, the effect is wider, but it can be undone. *Example: a date format used in several reports* | Chooses what fits the plan best, writes the decision, its reason and what would change if it is wrong, and continues |
 | **Stop and ask** | The choice changes the plan, a public interface or stored data, needs new access, or cannot be undone | Stops this unit, writes the question with options, and continues only with independent units |
 
+```mermaid
+flowchart TD
+    A["A choice appears"] --> B{"Changes the plan, a public interface<br/>or stored data, needs new access,<br/>or cannot be undone?"}
+    B -- yes --> S["Stop this unit and ask.<br/>Continue with independent units"]
+    B -- no --> C{"Several reasonable answers,<br/>with a wider effect?"}
+    C -- yes --> R["Decide and record"]
+    C -- no --> D["Decide"]
+```
+
 If a level is unclear, use the higher one. A user who is present can answer at once, but the question and the answer are still written down.
 
 ## Where they are written

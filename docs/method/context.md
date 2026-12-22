@@ -16,6 +16,17 @@ A token number is only an alarm. No study supports one fixed limit for a coordin
 | **Restart** from files | The unit is done, the subject changes, the path was wrong, or a long pause is coming | The new session must read the project again |
 | **Compact** | You are in the middle of a unit and cannot stop cleanly | Details are lost, mostly rules and limits |
 
+```mermaid
+flowchart TD
+    A{"Is the current unit<br/>finished and verified?"} -- no --> B{"Is there room<br/>to finish it?"}
+    B -- yes --> C["Continue to the end of the unit"]
+    B -- no --> D["Write down decisions and attempts,<br/>then compact"]
+    A -- yes --> E["Commit and update<br/>the state file"]
+    E --> F{"Same files, little work left,<br/>and no long pause?"}
+    F -- yes --> G["Continue"]
+    F -- no --> H["Restart from the files"]
+```
+
 These options are for a planned end. After a crash or a stop in the middle of a unit, other rules apply: see [restart or resume](state-and-recovery.md#restart-or-resume-the-old-conversation).
 
 The price also depends on the **prompt cache**, which makes repeated reading cheap for a limited time. After a long pause the cache has expired, and continuing costs much more. So write the state **before** a pause, not after it. A worked example with prices is in the [research note](../research/context-boundary.md).
