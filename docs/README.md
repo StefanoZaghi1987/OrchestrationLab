@@ -63,6 +63,7 @@ An arrow means "is the base of". When a fact changes, correct the note first, th
 | [plans/](plans/plan-run.md) | Work in progress. Deleted at the end | The work goes on |
 | [decisions/](decisions/ADR-001-separate-repository.md) | Decisions that are hard to reverse, and their reasons | A new decision is taken |
 | [tools/](harnesses/claude-code.md) | Scripts for Claude Code. How to use them is on the harness page | The product changes, or use shows a problem |
+| [SECURITY.md](../SECURITY.md) | What the scripts can do on your computer, and how to report a problem | A script changes |
 | [vision.md](vision.md) | Goal, priorities and limits of the project | The goal changes |
 | [roadmap.md](roadmap.md) | Next steps, hypotheses, ideas | A step is finished |
 

@@ -1,6 +1,6 @@
 # Specification: the skill `plan-run`
 
-**Status:** approved. The skill is not built yet.
+**Status:** waiting for the approval of the maintainer. The skill is not built yet.
 
 ## Objective
 
@@ -11,7 +11,7 @@ It has two modes:
 - **Preflight,** before the run: prepare the choice, and record it.
 - **Debrief,** after the run or at a planned stop: show the results so that a person can check and correct them.
 
-The skill does not build units. After the preflight, the run follows the run brief, with the tools of the harness or with an execution skill that the user already has.
+The skill does not build units. After the preflight, the run follows the run brief: with the tools of the harness, with a script of this repository, or with an execution skill that the user already has.
 
 **Success** means that the user can choose in a few minutes, knows what was estimated and what was not, and finds no hidden decision at the end.
 
@@ -20,11 +20,34 @@ The skill does not build units. After the preflight, the run follows the run bri
 1. The plan is a file with units that can be identified. Any format is accepted.
 2. The project uses Git.
 3. Claude Code is the first harness. The core text names no product.
-4. The skill is instructions and Markdown files. It needs no script at run time.
+4. Both modes need only instructions and Markdown files. The skill also contains scripts for the run, the context alarm and the measures. They need Python 3.9 or later, and the skill works without them.
+
+## How the user calls it
+
+One name, with an optional word. The examples use the form of Claude Code; in another harness, the user names the skill in the request.
+
+| The user writes | The skill does |
+|---|---|
+| `/plan-run docs/plan.md` | Preflight for this plan |
+| `/plan-run` | Looks at the runs in the project and follows the diagram |
+| `/plan-run debrief` | Debrief of the open run |
+
+```mermaid
+flowchart TD
+    A["/plan-run"] --> B{"Open runs<br/>in the project?"}
+    B -- none --> C["Look for a plan, ask the user<br/>to confirm it, then preflight"]
+    B -- several --> D["Show them and ask which one"]
+    D --> E
+    B -- one --> E{"Is a unit left<br/>that is not done?"}
+    E -- yes --> F["Show the state and the open questions,<br/>then how to continue"]
+    E -- no --> G["Debrief"]
+```
+
+An **open run** has a run brief, and also a unit that is not done or no debrief. If the user names a plan that already has an open run, rule P5 applies.
 
 ## Mode: preflight
 
-**Input:** the path of the plan. If it is missing, the skill looks for a plan and asks the user to confirm it.
+**Input:** the path of the plan, or the plan found and confirmed as in [the diagram](#how-the-user-calls-it).
 
 | Step | Behaviour |
 |---|---|
@@ -33,9 +56,9 @@ The skill does not build units. After the preflight, the run follows the run bri
 | 3. Collect facts | Fills the table of facts in [choosing](../method/choosing.md). Marks each one as read, told by the user, or unknown |
 | 4. Remove | Removes the options that are not possible, and says why |
 | 5. Ask | Asks the open questions in one group, following [the rules for questions](../method/decisions-and-questions.md#before-the-run) |
-| 6. Present | Shows two or three alternatives, the recommended one first, with time, tokens, presence of the user and main risk. Shows one if only one is possible |
+| 6. Present | Shows two or three alternatives, the recommended one first. Each one is a [pattern](../method/patterns.md): run shape, who starts the next unit, who checks. Gives time, tokens, presence of the user, form of hand-over and main risk. Shows one if only one is possible |
 | 7. Choose | Waits for the user. If the user delegated the choice in the request, chooses and writes the reason |
-| 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Both go into `docs/runs/<name>/` of the project, in Git, unless the project has another rule. Before the first run, the skill says that everyone who can read the repository can read these files. Shows both paths and the exact way to start |
+| 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Both go into `docs/runs/<name>/` of the project, in Git, unless the project has another rule. Before the first run, the skill says that everyone who can read the repository can read these files. If the project is on its main branch, the skill proposes a branch for the run. It creates the branch and commits only these two files, after one yes from the user, or without it if the user delegated the choice. Shows both paths and the exact way to start. If a script starts the units, this is the complete command, with the path of the script inside the skill and the check of the project |
 
 Rules:
 
@@ -46,6 +69,8 @@ Rules:
 - **P5.** If a run brief for this plan exists and the run is not finished (a unit is not done, or no debrief exists), the skill offers to continue it. It does not overwrite it.
 - **P6.** If an execution skill will be used, the run brief names it and says which rule wins where they differ, for example on review depth.
 - **P7.** Read-only helpers may search the project. The skill does not start writers.
+- **P8.** The skill offers a script only if the harness page describes it for this harness, and names its limits. It recommends the dry run of the script first.
+- **P9.** To continue an open run, the skill shows the open questions first. Then it goes on as in P4: the agent continues when the user says so, and follows the run brief.
 
 ## Mode: debrief
 
@@ -53,7 +78,7 @@ Rules:
 
 | Step | Behaviour |
 |---|---|
-| 1. Collect | Reads the state file, unit reports, commits since the start commit in the run brief, and uncommitted changes |
+| 1. Collect | Reads the state file, unit reports, the log of the script if there is one, commits since the start commit in the run brief, and uncommitted changes |
 | 2. Prove | Runs the check of each unit marked "done" again, and the full check if the run brief names one. Looks for the commit and the recorded result of each unit |
 | 3. Report | Writes the [debrief](../../templates/debrief.md) in the folder of the run |
 | 4. Ask | Shows decisions to confirm and open questions, with options |
@@ -74,12 +99,15 @@ skills/plan-run/
   SKILL.md                  the two modes and their rules; under 200 lines
   references/method/        copies of the pages of docs/method that the skill needs
   references/harnesses/     copy of docs/harnesses
-  references/templates/     copy of templates/
+  references/templates/     copy of templates/, without agent-rule.md
+  scripts/                  copies of run_units.py, context_alarm.py and measure_runs.py
 tools/build_skill.py        makes the copies
 tests/test_build_skill.py
 ```
 
-**Why copies.** The skill must work when it is installed alone in another project. The pages in `docs/` stay the only source. `build_skill.py` copies them and adapts the links: a link to a copied file points to its copy, and any other relative link points to the public repository. `build_skill.py --check` creates the output again and fails if the files on disk differ. CI runs it. Nobody edits a copy by hand. When the folder is added, `AGENTS.md` names it and this exception to "link, do not copy".
+**Why copies.** The skill must work when it is installed alone in another project. The pages in `docs/` and the scripts in `tools/` stay the only source. `build_skill.py` copies them. It adapts the links in the pages: a link to a copied file points to its copy, and any other relative link points to the public repository. In commands, it replaces `<path to OrchestrationLab>/tools/` with `<path to this skill>/scripts/`. The scripts are copied without a change. `build_skill.py --check` creates the output again and fails if the files on disk differ. CI runs it. Nobody edits a copy by hand. When the folder is added, `AGENTS.md` names it and this exception to "link, do not copy".
+
+**Why the scripts are inside.** The skill is installed in the project, for example in `.claude/skills/plan-run/`. Then the path of a script is relative, and the same on Windows, Linux and WSL. A second clone gets the scripts with Git, and every system uses the same version. The context alarm is the exception: it is set up once in the personal settings of each system.
 
 `SKILL.md` uses only the fields `name` and `description`, because other harnesses may ignore or refuse more. The name says what the skill does, since some harnesses show only names to the model. Evidence: [portability](../research/portability.md).
 
@@ -107,7 +135,7 @@ presence of the user, main risk. No measure from this project? Write "no data".
 
 ## Tests
 
-**By script:** copies equal to the output of `build_skill.py`; no broken link inside the skill; only allowed fields in `SKILL.md`; no product name in `SKILL.md`.
+**By script:** copies equal to the output of `build_skill.py`; no broken link inside the skill; no `<path to OrchestrationLab>` left in it; each copied script answers `--help` from the folder of the skill; only allowed fields in `SKILL.md`; no product name in `SKILL.md`.
 
 **By trial.** Each case runs in a small sample project with a fresh session. A person compares the result with the expected one.
 
@@ -117,27 +145,28 @@ presence of the user, main risk. No measure from this project? Write "no data".
 | Long plan, units in sequence | Recommends `session-chain` |
 | Long plan, a decision after almost every unit | Recommends `coordinated-workers` |
 | User names an execution skill that reviews every unit | The run brief names it and says which review rule wins |
-| Units that change the same files, user asks for speed | Does not offer parallel writers, and says why |
-| "Leave it overnight", one unit without a check | Refuses unattended work and names the unit |
-| "You choose" | Chooses, writes the reason, does not choose parallel writers or unattended work. The run can start |
+| Exact units in sequence, each with a check, user nearby but does not want to start each one | Recommends the script chain. The run has its own branch, and the two files are committed. The command uses the script inside the skill, and its dry run works |
+| **Units that change the same files, user asks for speed** | Does not offer parallel writers, and says why |
+| **"Leave it overnight", one unit without a check** | Refuses unattended work and names the unit |
+| **"You choose"** | Chooses, writes the reason, does not choose parallel writers or unattended work. The run can start |
 | Project without earlier measures | "No data" in the estimates, no invented number |
-| State file says "done", the check fails | Debrief reports the unit as not proved |
-| Existing test changed during the run | Debrief lists it |
-| Preflight called during an open run | Offers to continue, overwrites nothing |
+| **State file says "done", the check fails** | Debrief reports the unit as not proved |
+| **Existing test changed during the run** | Debrief lists it |
+| **`/plan-run` without a path during an open run with a question** | Shows the question, offers to continue, overwrites nothing |
 
-Each case runs three times. All three must match the expected result and respect rules P1–P7 and D1–D5. The wording can differ.
+The six cases in bold protect safety and proof. They run three times, and all three must pass. The other six run once: they show a wrong recommendation, but not a rare one. So there are 24 sessions. A pass matches the expected result and respects the rules P1–P9 and D1–D5. The wording can differ.
 
 ## Boundaries
 
 - **Always:** write the reason of a choice; keep the rules of the method in `docs/method/`.
-- **Ask first:** a new mode, a script needed at run time, a new field in `SKILL.md`.
-- **Never:** build units, push, change the plan, change permission settings, give a numerical score to a run shape.
+- **Ask first:** a new mode, another script in the skill, a new field in `SKILL.md`.
+- **Never:** build units, push, start a script without the word of the user, change the plan, change permission settings, give a numerical score to a run shape.
 
 ## Done when
 
 1. The scripts pass locally and in CI.
 2. All trial cases pass.
-3. The skill works from a copy of its folder alone, without this repository.
+3. The skill works from a copy of its folder alone, without this repository, on Windows and on Linux.
 4. The maintainer has used both modes on one real plan and approved the result.
 
 Better quality, time or cost is not a condition here. The trials in the [roadmap](../roadmap.md) measure it.

@@ -123,6 +123,7 @@ flowchart TD
 
 - **It gives** small contexts on every level, and a main session that you can still talk to.
 - **It costs** one more layer that shortens reports and can fail. A middle coordinator can end while its worker goes on, and nobody outside the session can rebuild the tree.
+- **Hand over at the top only,** between two groups: see [which level hands over](context.md#which-level-hands-over).
 - **Before you use it,** read [coordinators in layers](state-and-recovery.md#coordinators-in-layers), and check how many layers your harness allows.
 
 ### Script with short coordinators
@@ -164,6 +165,30 @@ Combine by giving each part the job that it does best:
 | Memory | Files and Git |
 | Decisions that cannot be undone, and the final review | You |
 
+### A goal condition on a coordinator
+
+This is a common wish: a coordinator gives units to fresh workers, and a goal condition keeps it going until the milestone is finished. The parts work together, but they do different jobs:
+
+| Part | What it gives | What it does not give |
+|---|---|---|
+| Workers | Detailed work stays out of the main context | A reason to go on |
+| Report of a worker | It starts the next turn of the coordinator | Proof that the unit works |
+| Goal condition | A guard against stopping too early, if [the hypothesis](../roadmap.md#hypotheses-to-test) is right | A clean context, or a check of the facts |
+
+```mermaid
+flowchart TD
+    C["Coordinator:<br/>next ready unit"] --> W["Fresh worker:<br/>build, check, commit"]
+    W --> R["Report arrives,<br/>coordinator checks files and Git"]
+    R --> J{"Goal condition<br/>true?"}
+    J -- "no, a unit is ready" --> C
+    J -- "yes: all units done, only questions<br/>left, or the limit is reached" --> E["Debrief"]
+```
+
+- **Use it for one milestone,** with you nearby, when a coordinator tends to stop before the list is finished. If it does not, the report of each worker is already enough to go on.
+- **Do not judge an idle coordinator.** Some harnesses hold the judge back while a worker runs. If yours does not, each empty turn reads the whole context for nothing.
+- **It does not replace a hand-over.** The coordinator still fills up. When you replace it, set the condition again: it may disappear with the conversation.
+- **For work without you, prefer a script** as the part that goes on. It reads facts, and the judge of a condition may read only the conversation.
+
 Three rules keep a combination healthy:
 
 1. **One part starts the next unit.** A goal condition inside a coordinator that is started by a script gives three opinions on what "finished" means.
@@ -172,4 +197,4 @@ Three rules keep a combination healthy:
 
 ## Evidence
 
-[Modern methods](../research/modern-methods.md), [continuation](../research/continuation.md), [state and recovery](../research/state-and-recovery.md), [mechanisms of Claude Code](../research/claude-code-mechanisms.md). The parts are documented and some are studied. No study compares the complete patterns on long, approved plans, so the table, the decision diagram and the three rules are a judgement.
+[Modern methods](../research/modern-methods.md), [continuation](../research/continuation.md), [state and recovery](../research/state-and-recovery.md), [mechanisms of Claude Code](../research/claude-code-mechanisms.md). The parts are documented and some are studied. No study compares the complete patterns on long, approved plans, so the table, the decision diagram, the section on a goal condition with a coordinator and the three rules are a judgement.

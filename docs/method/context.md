@@ -90,8 +90,25 @@ flowchart TD
 
 **A full restart by threshold** is attractive, but it adds parts that can fail: it must not cut a unit in two, lose a message or restart forever. It also saves little if the state is already on disk, and it does not repair a missing one. No comparison with the end of a unit was found, so it stays a [hypothesis](../roadmap.md#hypotheses-to-test).
 
+### Which level hands over
+
+With several agents, not every context needs a hand-over. The rule: **only a context that lives longer than one unit or group hands over, and each one saves only what it owns.**
+
+| Context | Hand-over | What must be on disk |
+|---|---|---|
+| Single session | Yes, at a verified unit | State file |
+| Worker | No. It ends with its unit | Unit report and commit |
+| One coordinator | Yes, at a verified unit, when no worker is running | State file |
+| Middle coordinator | No. It ends with its group. If it fills up earlier, the groups are too large | Reports of its workers |
+| Main session above coordinators | Yes, between two groups | State file |
+| Script | No. It has no context | Its log |
+
+Do not pass a hand-over down from the main session to the layers below. An order such as "hand over now" can stop a worker in the middle of a change. Let the running group finish, then replace the top. If the state file is up to date, the new session needs only a pointer to it, so a long text written by a full context is not necessary.
+
+### In your harness
+
 What your harness offers for each level is on its [page](../harnesses/README.md). For Claude Code, see [hand-over](../harnesses/claude-code.md#hand-over).
 
 ## Evidence
 
-[Context boundary](../research/context-boundary.md), [continuation](../research/continuation.md).
+[Context boundary](../research/context-boundary.md), [continuation](../research/continuation.md), [state and recovery](../research/state-and-recovery.md). The table of levels is a judgement.

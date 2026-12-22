@@ -16,9 +16,22 @@ OrchestrationLab helps you, or your agent, to make that choice. It contains:
 
 The priorities are always the same: quality first, then time, then tokens.
 
-> **Status: early.** The research and the first version of the method are ready. The method has not been tested in trials yet, the tools were tried only on small examples, and the skill that will apply it does not exist yet. See the [roadmap](docs/roadmap.md).
+> **Status: early.** You can use the method, the templates and the tools today, with you nearby. They were tried only on small examples, not on real work.
 
-**Contents:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [Patterns](#patterns-loops-scripts-and-coordinators) · [Hand-over](#when-the-context-is-full) · [Tools](#tools) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
+**Contents:** [Today and next](#what-works-today-and-what-comes-next) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [Patterns](#patterns-loops-scripts-and-coordinators) · [Hand-over](#when-the-context-is-full) · [Tools](#tools) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
+
+## What works today, and what comes next
+
+| You want to… | Today | Next |
+|---|---|---|
+| choose how to run a plan | Your agent reads [one page](docs/method/choosing.md) and shows you alternatives | One command, `/plan-run`: the [skill](docs/specs/plan-run.md) is specified, not built |
+| build the units one after the other, without starting each one | [`run_units.py`](#tools), with you nearby | The same script inside the skill |
+| know when a session is too long | [`context_alarm.py`](#tools) | A trial in a long session |
+| get a report that you can check | [Debrief template](templates/debrief.md) | `/plan-run debrief`, which runs the checks again |
+| leave a run alone at night | [A checklist](docs/method/unattended-runs.md). You must supply the isolated environment | A tested environment |
+| know that all this saves time and tokens | No proof yet, only [evidence from others](docs/research/README.md) | Trials on real jobs |
+
+The [roadmap](docs/roadmap.md) has the order and the open questions.
 
 ## Quick start
 
@@ -121,7 +134,7 @@ Python scripts for Claude Code, without packages. They never push, and they neve
 
 | Tool | Use it to | Start |
 |---|---|---|
-| [`run_units.py`](docs/harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy) | build the units of a plan one after the other, each in a new session, with a check after each | In your project: `python <path to OrchestrationLab>/tools/run_units.py docs/runs/NAME --check "COMMAND"` |
+| [`run_units.py`](docs/harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy) | build the units of a plan one after the other, each in a new session, with a check after each and a log | In your project: `python <path to OrchestrationLab>/tools/run_units.py docs/runs/NAME --check "COMMAND"` |
 | [`context_alarm.py`](docs/harnesses/claude-code.md#the-context-alarm) | tell Claude to finish its unit and save the state when the context becomes large | Status line and hook |
 | [`measure_runs.py`](docs/harnesses/claude-code.md#measuring) | count tokens and time of past sessions | `python tools/measure_runs.py FOLDER` |
 
@@ -167,7 +180,7 @@ The [documentation index](docs/README.md) lists every part and shows how they de
 
 **Does it work on Windows and Linux?** Yes. The tests run on both, and we tried them in WSL too. If you use Windows and WSL on one computer, read [several systems](docs/method/several-systems.md): one clone for each system avoids most problems.
 
-**Can it run alone during the night?** The parts exist: [a checklist](docs/method/unattended-runs.md) and a script that starts one session for each unit. The script is new, so use it with you nearby first. It is not a security boundary.
+**Can it run alone during the night?** The parts exist: [a checklist](docs/method/unattended-runs.md) and a script that starts one session for each unit. The script is new, so use it with you nearby first. It is not a security boundary: you need a container, a virtual machine or a cloud session around it, also on Windows. See [security](SECURITY.md).
 
 **Which way is the best?** None is the best for every job. The usual starting point is one writer, a check after every unit and state on disk.
 

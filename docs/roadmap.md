@@ -4,10 +4,21 @@ The research and the first version of the method are written. The method has not
 
 ## Next steps
 
-1. **The skill `plan-run`,** built from its approved [specification](specs/plan-run.md). It prepares the choice before a run and presents the results after it.
+1. **The skill `plan-run`,** built from its [specification](specs/plan-run.md), which waits for approval together with its [plan](plans/plan-run.md). It prepares the choice before a run, presents the results after it, and contains the scripts for the run.
 2. **The link from ClaudeHarness.** Its documentation does not name this project yet. The link is added when the skill can be imported there.
-3. **Trials on three to five real jobs,** with one attended use of `run_units.py` among them, and with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
-4. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
+3. **A tested environment for unattended runs.** On native Windows, Claude Code has no sandbox for commands, so [the checklist](method/unattended-runs.md#checklist-before-the-start) cannot be completed without a container, a virtual machine, WSL2 with a sandbox, or a cloud session. The step ends with one short recipe, tried with failures caused on purpose.
+4. **Trials on three to five real jobs,** with one attended use of `run_units.py` among them, and with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
+5. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
+
+```mermaid
+flowchart LR
+    S1["1 Skill<br/>choose and report<br/>with one command"] --> S2["2 Link<br/>use it from<br/>ClaudeHarness"]
+    S2 --> S3["3 Environment<br/>leave a run alone<br/>safely"]
+    S3 --> S4["4 Trials<br/>know if it saves<br/>time and tokens"]
+    S4 --> S5["5 Review module<br/>shorter preparation<br/>of plans"]
+```
+
+The attended trials do not depend on step 3 and can start before it. The order of steps 3 to 5 is a judgement, and the trials can change it.
 
 If the trials show that only one small skill is worth keeping, the project moves into ClaudeHarness ([ADR-001](decisions/ADR-001-separate-repository.md)).
 
@@ -18,6 +29,7 @@ These ideas are plausible, not proved. No page of the method may present them as
 | Hypothesis | What would support it |
 |---|---|
 | A chain driven by a script gives the same quality as nested coordinators, with fewer failures | Similar jobs run both ways: verified units, repairs, lost reports |
+| A goal condition on a coordinator prevents early stops, without more cost | Runs that stopped before the list was finished, and cost, with and without the condition |
 | Nested coordinators save tokens on very long plans | Cost of the whole tree of agents per verified unit. One uncontrolled run suggested it |
 | A coordinator is worth its cost only when decisions between units are frequent | Number of decisions per run, next to cost and human time |
 | One worker can build a small group of similar units better than one worker for each | Cost and repairs per verified unit |

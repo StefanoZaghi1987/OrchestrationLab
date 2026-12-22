@@ -19,6 +19,7 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | Files to copy into a project | `templates/` |
 | Specifications of the tools and skills built here | `docs/specs/` |
 | Scripts, and their tests. How to use them is on the harness page | `tools/`, `tests/` |
+| Limits of the scripts, and how to report a security problem | `SECURITY.md` |
 | Terms | `GLOSSARY.md` |
 | Next steps | `docs/roadmap.md` |
 | Plans of work in progress, deleted at the end | `docs/plans/` |

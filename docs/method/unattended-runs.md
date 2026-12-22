@@ -42,7 +42,7 @@ Units with an exact target, an automatic check, and effects that are local and r
 
 ## In the morning
 
-The user gets a [debrief](decisions-and-questions.md#the-debrief). It is built from commits, exit codes and logs, not only from the agent's summary. A process that ended without an error is not proof that the work is finished.
+The user gets a [debrief](decisions-and-questions.md#the-debrief). It is built from commits, exit codes and the log of the script, not only from the agent's summary. A process that ended without an error is not proof that the work is finished.
 
 ## Break it on purpose
 

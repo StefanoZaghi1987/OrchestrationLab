@@ -9,6 +9,8 @@ Corrections, better sources and reports from real use are welcome. Open an issue
 - **A report from real use.** Say which run shape you used, on what kind of work, what went well and what failed. Leave out private details. Failures are as useful as successes.
 - **An adapter for another harness.** Follow the structure of [the Claude Code page](docs/harnesses/claude-code.md).
 
+A security problem does not belong in a public issue with its details: see [SECURITY.md](SECURITY.md).
+
 ## Writing rules
 
 The rules for content are in [AGENTS.md](AGENTS.md). They apply to people and agents.

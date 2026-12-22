@@ -144,23 +144,25 @@ python <path to OrchestrationLab>/tools/run_units.py docs/runs/reports --check "
 The folder must hold a `run-brief.md` and a `state.md` from the [templates](../../templates/README.md). For each unit, the script:
 
 1. starts a new `claude -p` that builds the next ready unit, commits, and updates the state file;
-2. verifies the facts: the same branch, no earlier commit removed, a new commit, no uncommitted change, and your check command passes;
+2. verifies the facts: the same branch, no earlier commit removed, a new commit, no uncommitted change, and your check command passes. If the run brief asks for an independent review of the unit, the session starts a reviewer and must report that the review is done;
 3. goes on, or stops with a reason.
 
 | It stops when | Exit code |
 |---|---|
 | No unit is left and the check passes | 0 |
-| The session failed, left changes, made no commit, left the branch or removed commits; or the check fails or changes files | 1 |
+| The session failed, left changes, made no commit, left the branch or removed commits; the check fails or changes files; or a review is missing | 1 |
 | It cannot start: a missing file, uncommitted changes, or the branch `main` or `master` | 2 |
-| Every unit that is left waits for your answer | 3 |
+| Every unit that is left waits for your answer. The message also says if a review is missing | 3 |
 | The limit of sessions or time is reached | 4 |
 
 - `--dry-run` shows the command and the prompt, and starts nothing. Begin with it.
 - `--budget` and `--turns` limit each session. `--units` and `--minutes` limit the whole run. The defaults are 10 USD, 100 turns, 3 sessions and 120 minutes.
 - If you stop it with Ctrl+C or close a Linux terminal, it also ends the running session. After a hard kill, look for a `claude` process that is still running.
+- **It keeps a log** of times, costs, session IDs and the reason of the stop, in `.git/run_units/<name of the run>.log` of the main repository, also when the run works in a worktree. The path is shown at the start. Git never commits it. The debrief can use it.
+- It cannot prove a review. It knows only what the session says, and the state file must show the result.
 - It never skips the permission checks and never retries. After a stop, look at the state file and Git, then start it again.
 - It is not a [boundary](../../GLOSSARY.md). Stay near, or complete the [checklist](../method/unattended-runs.md#checklist-before-the-start) first.
-- **Tested:** a plan with two tiny units on Windows, version 2.1.355, with a Haiku model. It was not tested on real work.
+- **Tested:** on Windows, version 2.1.355, with a Haiku model: a plan with two tiny units, and a unit whose review was still due. In the second case, the check passed, and the reviewer found the error that we had hidden. In WSL, only the tests without a model were run to the end. It was not tested on real work.
 
 ### Your own script with `claude -p`
 
@@ -297,7 +299,7 @@ More: [model choice and gateways](../research/model-choice-and-gateways.md).
 - [`measure_runs.py`](../../tools/measure_runs.py) counts tokens by role and model, active time and compactions of past sessions. It reads transcripts, so it stops if their format has changed:
 
   ```shell
-  python tools/measure_runs.py ~/.claude/projects/<project folder> --since 2026-01-31T09:00 --until 2026-01-31T18:00
+  python <path to OrchestrationLab>/tools/measure_runs.py ~/.claude/projects/<project folder> --since 2026-01-31T09:00 --until 2026-01-31T18:00
   ```
 
   If you used the project from Windows and from WSL, give both folders. From WSL, the Windows one is under `/mnt/c/Users/<name>/.claude/projects/`.
