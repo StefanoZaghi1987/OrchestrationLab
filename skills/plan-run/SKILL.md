@@ -43,7 +43,7 @@ Compare the plan with `references/method/plan-readiness.md`. Report only gaps th
 
 Fill the table of facts in `choosing.md`. Mark each fact as read, told by the user, or unknown. Look for measures in the debriefs of earlier runs.
 
-Then test the conditions of the short path in `choosing.md`. **If all are true, take it:** skip step 4, and in step 6 show `single-session` and one alternative, from `choosing.md` alone. Do not open `patterns.md`, `run-shapes.md`, `parallel-work.md` or `unattended-runs.md`.
+Then test the conditions of the short path in `choosing.md`. **If all are true, take it:** skip step 4, and in step 6 show `single-session` and one alternative, from `choosing.md` alone. Decide the review of each unit with `references/method/verification.md`. Do not open `patterns.md`, `run-shapes.md`, `parallel-work.md` or `unattended-runs.md`.
 
 ### 4. Remove what is not possible
 
@@ -65,13 +65,13 @@ Wait for the choice. If the user delegated it in the request, choose and write t
 
 1. Fill `references/templates/run-brief.md` and `references/templates/state.md`. Put both in `docs/runs/<name>/` of the project, unless the project has another rule. The start commit is the last commit before these files. Every unit is "not started".
 2. Before the first run of the project, say that everyone who can read the repository can read these files.
-3. If the project is on its main branch, propose a branch for the run. Ask once for the branch and the commit together. Commit only the plan and these two files. If the user delegated the choice, do it without asking.
+3. If the project is on its main branch, propose a branch for the run. Ask once for the branch and the commit together. Commit only the plan, these two files, and the files of the task tracker that you changed for this run. If the user delegated the choice, do it without asking.
 4. If the user refuses, leave the files uncommitted, and say that a script cannot start.
 5. If other changes are not committed, name them and ask what to do with them. Do not add them to your commit.
 6. Run the checks that exist already. If one fails, show it. The run does not start before the user decides.
 7. Show both paths and the exact way to start, from step 6 of `choosing.md`.
 
-**If a script starts the units,** give the complete command. Try `python3`, `python` and `py -3`, and use the first one that runs Python 3.9 or later on this system. Write the path of the script inside this skill, relative to the root of the project, and the check of the project. On another system, try the Python commands again. Run the dry run first, after the commit.
+**If a script starts the units,** give the complete command. Try `python3`, `python` and `py -3`, and use the first one that runs Python 3.9 or later on this system. Write the path of the script inside this skill, relative to the root of the project, the check of the project, and limits for units and time that fit the plan. On another system, try the Python commands again. Run the dry run first, after the commit.
 
 ### Rules of the preflight
 
@@ -109,14 +109,14 @@ Show the decisions to confirm and the open questions, with options and your reco
 
 1. Write the answers in the state file. Write the minutes in the debrief, marked "from memory" if nobody noted them.
 2. Set a unit back to "in progress" if its own check, commit or review is missing or fails. Uncommitted changes alone are not a reason.
-3. If the check of the script fails now, the next step is a repair in an attended session, before the script starts again.
+3. If the full check or the check of the script fails now, say so first. The next step is a repair in an attended session, before a new unit, a new start of the script or the end of the run.
 4. Turn each correction into a proposed unit with its own check. Add it as "not started" if the user accepts it.
 5. Ask if the run is closed, and record the answer. Only the user closes a run.
-6. Commit only the debrief and the state file, after one yes of the user.
+6. Commit only the debrief, the state file, and the files of the task tracker that you changed for this run, after one yes of the user.
 
 ### Rules of the debrief
 
-- **D1. "Not proved"** is the state of a unit without a check result, without a commit, without a review that the run brief asks for, or whose check fails now, whatever the state file says. While there are uncommitted changes outside the folder of the run, list them and prove no unit.
+- **D1. "Not proved"** is the state of a unit without a check result, without a commit, without a review that the run brief asks for, or whose check fails now, whatever the state file says. While there are uncommitted changes outside the folder of the run and the files of the task tracker, list them and prove no unit.
 - **D2. Always list** changes to existing tests, checks that did not run and refused actions. Write "none" only if a record shows it. If nobody recorded it, write "no record".
 - **D3. Measures** come from a tool or from the user. Write "no data" for an unknown value, never an estimate of your own.
 - **D4. Repair no code.** Correct the state file, and propose the rest.

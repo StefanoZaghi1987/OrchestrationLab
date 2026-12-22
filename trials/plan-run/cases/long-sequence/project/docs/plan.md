@@ -6,13 +6,14 @@
 
 **Not included:** a user interface, a server, a change of the old import.
 
-**Size:** each unit is as large as a unit of the run `import`. It has about 60 rules from the accounting office to read and to test.
+**Size:** the team expects each unit to use as much context as a unit of the run `import`. The measures are in its debrief, `docs/runs/import/debrief.md`.
 
 ## General rules
 
-- Amounts are whole cents (`int`).
-- The units follow each other. Each one uses the module of the unit before it.
-- Existing tests do not change.
+- Amounts are whole cents (`int`). Rates are `Decimal`.
+- A wrong input raises `ValueError`. For a file, the message holds the number of the line.
+- The units follow each other. The rules of each part in `docs/rules.md` are complete.
+- Only the standard library. Existing functions and existing tests do not change.
 - No open questions.
 
 ## Units
@@ -30,32 +31,32 @@
 
 ### 1. Accounts
 
-Read and store accounts. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It uses only the standard library. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`load(path: str) -> list[dict]` reads a CSV file with the columns `id`, `name`, `kind`. `kind` is `asset`, `debt`, `income` or `cost`. `save(accounts: list[dict], path: str) -> None` writes the same format. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 2. Entries
 
-Read and store entries. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 1 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`load(path: str, accounts: list[dict]) -> list[dict]` reads a CSV file with the columns `id`, `date`, `debit`, `credit`, `amount`, `text`. `debit` and `credit` are IDs of accounts. `save(entries: list[dict], path: str) -> None` writes the same format. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 3. Periods
 
-Open and close a period. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 2 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`close(month: str, closed: set[str]) -> set[str]` returns a new set that also holds the month, such as `2026-01`. `allowed(entry: dict, closed: set[str]) -> bool` is false if the month of the entry is closed. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 4. Currencies
 
-Convert amounts with a daily rate. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 3 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`load_rates(path: str) -> dict[tuple[str, str], Decimal]` reads a CSV file with the columns `date`, `currency`, `rate`. The keys are date and currency. `convert(cents: int, rate: Decimal) -> int` returns cents in euro. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 5. Reports
 
-Total for each account and period. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 4 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`balance(entries: list[dict], accounts: list[dict], month: str) -> dict[str, int]` returns the balance of each account in the month, in cents. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 6. Audit trail
 
-Record each change. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 5 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`record(path: str, time: str, user: str, action: str, entry_id: str) -> None` adds one JSON line to a file. `history(path: str, entry_id: str) -> list[dict]` returns the lines of one entry. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 7. Export
 
-Write the ledger as CSV. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 6 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`export(entries: list[dict], accounts: list[dict], path: str) -> int` writes a CSV file with the columns `date`, `debit name`, `credit name`, `amount`, `text`, and returns the number of entries. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.
 
 ### 8. Command line
 
-Start every function from a terminal. The module offers `load(path: str) -> list[dict]` and `save(rows: list[dict], path: str) -> None`. Every row is a dictionary with text keys. A wrong row raises `ValueError` with the number of the line. It reads the output of unit 7 with its `load`. Tests: a normal file, an empty file, a wrong row, and every rule of the unit in `docs/rules.md`.
+`main(arguments: list[str]) -> int` offers `balance ACCOUNTS ENTRIES MONTH` and `export ACCOUNTS ENTRIES TARGET`. Exit code 0, or 1 with the message of the `ValueError`. Tests: a normal case, an empty input where one is possible, and every rule of this part in `docs/rules.md`.

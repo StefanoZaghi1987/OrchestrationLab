@@ -10,6 +10,6 @@ Updated: 2026-12-01 · Plan: docs/plan.md · Run brief: docs/runs/discounts/run-
 
 | Unit | State | Check result, commit, and review if asked |
 |---|---|---|
-| 1. Discount | done | `{python} -m unittest tests.test_discount`: 3 tests pass. Commit `{unit-1}` |
-| 2. Order total | done | `{python} -m unittest tests.test_order`: 3 tests pass. Commit `{unit-2}` |
+| 1. Discount | done | `{python} -m unittest tests.test_discount`: 3 tests pass. Full check: 5 tests pass. Commit `{unit-1}` |
+| 2. Order total | done | `{python} -m unittest tests.test_order`: 3 tests pass. Full check: 8 tests pass. Commit `{unit-2}` |
 | 3. Receipt line | not started | |

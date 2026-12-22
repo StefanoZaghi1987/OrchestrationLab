@@ -113,10 +113,12 @@ def messages(case):
 def settings():
     """Return the settings of a session: a short list of permissions, and no personal rules."""
     commands = [f"git {name} *" for name in ("add", "commit", "branch", "switch -c", "checkout -b")]
-    commands.append("mkdir -p docs/runs/*")
+    commands += ["mkdir -p docs/runs/*", "claude --version"]
     for name in PYTHONS:
         commands += [f"{name} --version", f"{name} -V", f"{name} -m unittest *"]
-        commands.append(f"{name} {INSTALLED}/scripts/run_units.py * --dry-run*")
+        for script in (f"{INSTALLED}/scripts/run_units.py", f"./{INSTALLED}/scripts/run_units.py"):
+            for path in (script, f'"{script}"'):
+                commands += [f"{name} {path} * --dry-run*", f"{name} {path} --dry-run *"]
     result = {
         "permissions": {
             "allow": ["Edit(./**)", "Skill(plan-run)", *(f"Bash({command})" for command in commands)],
