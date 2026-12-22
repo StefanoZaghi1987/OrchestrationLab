@@ -1,8 +1,8 @@
 """Check the Markdown files of this repository.
 
 Finds broken relative links and anchors, citations without a source (and the
-reverse) in research notes, notes missing from the research index, and local
-user paths. Uses only the standard library.
+reverse) in research notes, pages missing from the index of their folder, and
+local user paths. Uses only the standard library.
 
 Usage: python tools/check_docs.py [root]
 Exit code: 0 when no problem is found, 1 otherwise.
@@ -20,6 +20,7 @@ FENCE = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 CITATION = re.compile(r"\bS\d+\b")
 SOURCE_ROW = re.compile(r"^\|\s*(S\d+)\s*\|", re.M)
+INDEXED = {"docs/research": "research", "docs/method": "method"}
 LOCAL_PATH = re.compile(r"[A-Za-z]:\\Users\\\w|/(?:c/Users|Users|home)/\w", re.I)
 
 
@@ -82,22 +83,32 @@ def check_citations(text):
         yield f"source never cited: {mark}"
 
 
+def missing_from_index(path, root):
+    """Return the name of the index that should list this page but does not."""
+    name = INDEXED.get(path.parent.relative_to(root).as_posix())
+    index = path.parent / "README.md"
+    if name is None or path == index:
+        return None
+    text = strip_code(index.read_text(encoding="utf-8")) if index.exists() else ""
+    linked = {target.partition("#")[0] for target in LINK.findall(text)}
+    return None if path.name in linked else name
+
+
 def check(root):
     """Return a list of (file, problem) pairs."""
     root = Path(root)
     research = root / "docs" / "research"
-    index = research / "README.md"
-    index_text = index.read_text(encoding="utf-8") if index.exists() else ""
     problems = []
     for path in markdown_files(root):
         text = path.read_text(encoding="utf-8")
         found = list(check_links(path, text, root))
         if LOCAL_PATH.search(text):
             found.append("local user path")
-        if path.parent == research and path != index:
+        if path.parent == research and path.name != "README.md":
             found.extend(check_citations(text))
-            if f"({path.name})" not in index_text:
-                found.append("note missing from the research index")
+        index = missing_from_index(path, root)
+        if index:
+            found.append(f"page missing from the {index} index")
         problems.extend((path.relative_to(root).as_posix(), item) for item in found)
     return problems
 

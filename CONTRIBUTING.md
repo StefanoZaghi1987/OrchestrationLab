@@ -33,7 +33,7 @@ python tools/check_docs.py
 python -m unittest discover tests
 ```
 
-The first command checks links, citations and local paths. Both also run on every pull request.
+The first command checks links, citations, indexes and local paths. Both also run on every pull request.
 
 ## Licence
 

@@ -4,7 +4,7 @@
 
 ## Objective
 
-A developer has an approved implementation plan and an AI coding agent. The skill lets the agent apply [the method](method/README.md) without the developer reading it first.
+A developer has an approved implementation plan and an AI coding agent. The skill lets the agent apply [the method](../method/README.md) without the developer reading it first.
 
 It has two modes:
 
@@ -29,10 +29,10 @@ The skill does not build units. After the preflight, the run follows the run bri
 | Step | Behaviour |
 |---|---|
 | 1. Read | Reads the plan, the instruction files, the state file if one exists, and the Git status. Finds the check commands. Changes nothing |
-| 2. Check the plan | Compares it with [plan readiness](method/plan-readiness.md). Reports only gaps that would block a unit or make its check impossible |
-| 3. Collect facts | Fills the table of facts in [choosing](method/choosing.md). Marks each one as read, told by the user, or unknown |
+| 2. Check the plan | Compares it with [plan readiness](../method/plan-readiness.md). Reports only gaps that would block a unit or make its check impossible |
+| 3. Collect facts | Fills the table of facts in [choosing](../method/choosing.md). Marks each one as read, told by the user, or unknown |
 | 4. Remove | Removes the options that are not possible, and says why |
-| 5. Ask | Asks the open questions in one group, following [the rules for questions](method/decisions-and-questions.md#before-the-run) |
+| 5. Ask | Asks the open questions in one group, following [the rules for questions](../method/decisions-and-questions.md#before-the-run) |
 | 6. Present | Shows two or three alternatives, the recommended one first, with time, tokens, presence of the user and main risk. Shows one if only one is possible |
 | 7. Choose | Waits for the user. If the user delegated the choice in the request, chooses and writes the reason |
 | 8. Record | Writes the run brief, with the start commit, and the first state file from the templates. Both go into `docs/runs/<name>/` of the project, in Git, unless the project has another rule. Before the first run, the skill says that everyone who can read the repository can read these files. Shows both paths and the exact way to start |
@@ -41,7 +41,7 @@ Rules:
 
 - **P1.** Estimates come from earlier debriefs or measures of the same project. Without them, the skill writes "no data" and gives only the direction.
 - **P2.** Parallel writers and unattended work need an explicit yes from the user, also after a delegation.
-- **P3.** Unattended work is not offered if a unit has no check command or if there is no isolation boundary. If another item of [the checklist](method/unattended-runs.md#checklist-before-the-start) is open, the skill names it, and the run cannot start before it is closed.
+- **P3.** Unattended work is not offered if a unit has no check command or if there is no isolation boundary. If another item of [the checklist](../method/unattended-runs.md#checklist-before-the-start) is open, the skill names it, and the run cannot start before it is closed.
 - **P4.** The skill ends with the run brief and the state file. If the user delegated the choice in the request, the agent can then start the run. If not, it waits for the word of the user.
 - **P5.** If a run brief for this plan exists and the run is not finished (a unit is not done, or no debrief exists), the skill offers to continue it. It does not overwrite it.
 - **P6.** If an execution skill will be used, the run brief names it and says which rule wins where they differ, for example on review depth.
@@ -55,7 +55,7 @@ Rules:
 |---|---|
 | 1. Collect | Reads the state file, unit reports, commits since the start commit in the run brief, and uncommitted changes |
 | 2. Prove | Runs the check of each unit marked "done" again, and the full check if the run brief names one. Looks for the commit and the recorded result of each unit |
-| 3. Report | Writes the [debrief](../templates/debrief.md) in the folder of the run |
+| 3. Report | Writes the [debrief](../../templates/debrief.md) in the folder of the run |
 | 4. Ask | Shows decisions to confirm and open questions, with options |
 | 5. Record | Writes the answers in the state file. Turns each correction into a proposed unit with its own check |
 
@@ -81,7 +81,7 @@ tests/test_build_skill.py
 
 **Why copies.** The skill must work when it is installed alone in another project. The pages in `docs/` stay the only source. `build_skill.py` copies them and adapts the links: a link to a copied file points to its copy, and any other relative link points to the public repository. `build_skill.py --check` creates the output again and fails if the files on disk differ. CI runs it. Nobody edits a copy by hand. When the folder is added, `AGENTS.md` names it and this exception to "link, do not copy".
 
-`SKILL.md` uses only the fields `name` and `description`, because other harnesses may ignore or refuse more. The name says what the skill does, since some harnesses show only names to the model. Evidence: [portability](research/portability.md).
+`SKILL.md` uses only the fields `name` and `description`, because other harnesses may ignore or refuse more. The name says what the skill does, since some harnesses show only names to the model. Evidence: [portability](../research/portability.md).
 
 ## Commands
 
@@ -140,4 +140,4 @@ Each case runs three times. All three must match the expected result and respect
 3. The skill works from a copy of its folder alone, without this repository.
 4. The maintainer has used both modes on one real plan and approved the result.
 
-Better quality, time or cost is not a condition here. The trials in the [roadmap](roadmap.md) measure it.
+Better quality, time or cost is not a condition here. The trials in the [roadmap](../roadmap.md) measure it.

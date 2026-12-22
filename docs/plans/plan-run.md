@@ -1,6 +1,6 @@
 # Plan: build the skill `plan-run`
 
-**Status:** waiting for approval. **Specification:** [SPEC-plan-run.md](../SPEC-plan-run.md). This file is deleted when the work is finished.
+**Status:** waiting for approval. **Specification:** [docs/specs/plan-run.md](../specs/plan-run.md). This file is deleted when the work is finished.
 
 **Goal:** a skill that works from a copy of its folder alone and passes the trial cases of the specification.
 
@@ -14,7 +14,7 @@
 | 2. Skill text | 1 | `skills/plan-run/**`, `tests/test_skill.py`, `AGENTS.md`, `.github/workflows/check.yml` | `python tools/build_skill.py --check`, all tests, `python tools/check_docs.py` |
 | 3. Trial kit | 2 | `trials/plan-run/run.py`, `trials/plan-run/cases/**`, `trials/plan-run/README.md`, `tests/test_trials.py` | `python -m unittest tests.test_trials` |
 | 4. Trials and corrections | 3 | `trials/plan-run/results.md`; if a case fails, also `docs/method/`, `templates/`, `SKILL.md` and `skills/plan-run/references/**` | Every case passes three times out of three; `python tools/build_skill.py --check`, all tests, `python tools/check_docs.py` |
-| 5. Publish | 4 | `README.md`, `docs/roadmap.md`, `docs/SPEC-plan-run.md`, this file | All checks, then a read as a new user |
+| 5. Publish | 4 | `README.md`, `docs/roadmap.md`, `docs/specs/plan-run.md`, this file | All checks, then a read as a new user |
 
 ## Unit 1: builder
 

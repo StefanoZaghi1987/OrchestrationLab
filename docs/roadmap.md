@@ -4,7 +4,7 @@ The research and the first version of the method are written. The method has not
 
 ## Next steps
 
-1. **The skill `plan-run`,** built from its approved [specification](SPEC-plan-run.md). It prepares the choice before a run and presents the results after it.
+1. **The skill `plan-run`,** built from its approved [specification](specs/plan-run.md). It prepares the choice before a run and presents the results after it.
 2. **Trials on three to five real jobs,** with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
 3. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
 

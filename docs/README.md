@@ -1,0 +1,53 @@
+# Documentation
+
+Start here if you do not know which page you need. Each fact has one home, so the pages are short and link to each other.
+
+## Choose your path
+
+**You have a plan to run now**
+
+1. [Choosing how to run a plan](method/choosing.md): from the facts to a choice.
+2. [Templates](../templates/README.md): the files for the run.
+3. [Claude Code](harnesses/claude-code.md), or [what to look for in another harness](harnesses/README.md): the exact commands.
+
+**You want to know why**
+
+1. [The method](method/README.md): principles, choices and the course of a run.
+2. [Research notes](research/README.md): the evidence, its limits and where it disagrees.
+
+**You want to contribute**
+
+1. [Vision](vision.md): the goal, the priorities and what stays outside.
+2. [Roadmap](roadmap.md): next steps and open hypotheses.
+3. [Contributing](../CONTRIBUTING.md): rules for pages and research notes.
+
+## How the parts depend on each other
+
+```mermaid
+flowchart LR
+    R["Research notes<br/>what is known"] --> M["Method<br/>what to do, and why"]
+    M --> H["Harness pages<br/>exact commands"]
+    M --> T["Templates<br/>files for a run"]
+    M --> S["Skill plan-run<br/>not built yet"]
+    H --> S
+    T --> S
+    S -.-> U["Trials on real work"]
+    U -. new evidence .-> R
+```
+
+An arrow means "is the base of". When a fact changes, correct the note first, then follow the arrows. The dotted steps are planned.
+
+## All folders
+
+| Folder or file | Content | Changes when |
+|---|---|---|
+| [method/](method/README.md) | The method, one topic per page. It names no product | A reason changes |
+| [harnesses/](harnesses/README.md) | Commands, limits and versions of one harness | The product changes |
+| [research/](research/README.md) | Evidence, one question per note | A better source appears |
+| [specs/](specs/plan-run.md) | What a tool or skill of this repository must do | The user approves a change |
+| [plans/](plans/plan-run.md) | Work in progress. Deleted at the end | The work goes on |
+| [decisions/](decisions/ADR-001-separate-repository.md) | Decisions that are hard to reverse, and their reasons | A new decision is taken |
+| [vision.md](vision.md) | Goal, priorities and limits of the project | The goal changes |
+| [roadmap.md](roadmap.md) | Next steps, hypotheses, ideas | A step is finished |
+
+Words with a special meaning are in the [glossary](../GLOSSARY.md).

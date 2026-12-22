@@ -50,7 +50,13 @@ class CheckDocsTest(unittest.TestCase):
     def test_note_must_be_in_the_index(self):
         self.write("docs/research/README.md", "# Index\n")
         self.write("docs/research/n.md", "Fact [S1].\n\n## Sources\n\n| S1 | a |\n")
-        self.assertEqual(self.problems(), ["note missing from the research index"])
+        self.assertEqual(self.problems(), ["page missing from the research index"])
+
+    def test_method_page_must_be_in_the_index(self):
+        self.write("docs/method/README.md", "[a](a.md#part) `[b](b.md)`\n")
+        self.write("docs/method/a.md", "## Part\n")
+        self.write("docs/method/b.md", "# B\n")
+        self.assertEqual(self.problems(), ["page missing from the method index"])
 
     def test_local_paths(self):
         self.write("a.md", "See C:" + "\\Users\\someone\\file")

@@ -8,12 +8,15 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 
 | Content | Place |
 |---|---|
+| List of all documents, by reader | `docs/README.md` |
 | Goal, scope and limits of the project | `docs/vision.md` |
 | Evidence, one question per note | `docs/research/` |
 | The method, one topic per page | `docs/method/` |
 | Commands, limits and versions of one harness | `docs/harnesses/` |
 | Decisions that are hard to reverse | `docs/decisions/` |
 | Files to copy into a project | `templates/` |
+| Specifications of the tools and skills built here | `docs/specs/` |
+| Scripts, and their tests | `tools/`, `tests/` |
 | Terms | `GLOSSARY.md` |
 | Next steps | `docs/roadmap.md` |
 | Plans of work in progress, deleted at the end | `docs/plans/` |
