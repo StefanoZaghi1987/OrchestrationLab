@@ -1,6 +1,6 @@
 # Rule for the instruction file
 
-Copy the text in the block into the instruction file of your project, such as `AGENTS.md` or `CLAUDE.md`. Then every session knows when to choose a run shape and how. Replace the path. Keep the rule short, because the agent reads it in every session.
+Copy the text in the block into the instruction file of your project, such as `AGENTS.md` or `CLAUDE.md`. Then every session knows when to choose a run shape and how. Replace the path. If the two repositories are next to each other, use the relative path `../OrchestrationLab`: it is the same on Windows, Linux and WSL. Keep the rule short, because the agent reads it in every session.
 
 ```markdown
 ## Running an approved plan

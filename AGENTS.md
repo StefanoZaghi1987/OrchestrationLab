@@ -18,7 +18,7 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | Decisions that are hard to reverse | `docs/decisions/` |
 | Files to copy into a project | `templates/` |
 | Specifications of the tools and skills built here | `docs/specs/` |
-| Scripts, and their tests | `tools/`, `tests/` |
+| Scripts, and their tests. How to use them is on the harness page | `tools/`, `tests/` |
 | Terms | `GLOSSARY.md` |
 | Next steps | `docs/roadmap.md` |
 | Plans of work in progress, deleted at the end | `docs/plans/` |
@@ -42,7 +42,7 @@ Each fact has one home. Link to it instead of copying it.
 
 ## Before you finish
 
-Run both commands. They need Python 3.9 or later and no packages.
+Run both commands. They need Python 3.9 or later and no packages. The scripts must work on Windows and Linux: CI tests both.
 
 ```shell
 python tools/check_docs.py

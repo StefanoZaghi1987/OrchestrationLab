@@ -61,13 +61,14 @@ All statements are **documented behaviour** unless marked otherwise.
 
 ### Can an automatic handoff be built?
 
-Three routes use documented parts. None was tested.
+Four routes use documented parts. Only the hook of route 4 and a small case of route 3 were tested ([own tests](#own-tests)).
 
 1. **Same session, summarized.** Set a smaller window. A PreCompact hook prints summary instructions (10,000 characters at most). After compaction, a SessionStart hook with matcher `compact` adds the plan position back [S12][S24]. The result is a summary, not a clean context.
 2. **Clean context through a mod.** `session.measure` reports the fill, `$.session.load({ messages: [] })` clears, and `$.prompt.submit` starts the next turn [S21][S22]. Clearing works only between turns and only in the terminal [S21]. Mods run with the user's full permissions [S25].
 3. **Clean context through an outer script.** Start one new `claude -p` per phase and read the state from files [S6].
+4. **An alarm, then a person.** The status line writes the size to a file, and a `PostToolBatch` hook reads it and adds a message for Claude [S12][S20]. Claude finishes the unit and saves the state; the person clears.
 
-**What is missing:** no ordinary hook can clear a conversation, or receives the current fill while work goes on. `/loop` cannot run `/clear`; it arrives as plain text [S5]. A SessionStart hook's `initialUserMessage` does not cover interactive terminal sessions [S12]. A status line script could write its number to a file for a hook to read (inference, not a documented pattern).
+**What is missing:** no ordinary hook can clear a conversation, or receives the current fill while work goes on. `/loop` cannot run `/clear`; it arrives as plain text [S5]. A SessionStart hook's `initialUserMessage` does not cover interactive terminal sessions [S12].
 
 ### Continuing the work
 
@@ -114,6 +115,14 @@ Facts for a script that calls `claude -p`:
 New worktrees start from the **remote default branch** (`worktree.baseRef: "fresh"`). They do not contain commits from your feature branch, even pushed ones (inference from the definition). Set `"head"` to start from local `HEAD`. A branch name is not accepted [S15]. Commit first in any case (inference).
 
 Isolation has gaps: scripts can still write to the main checkout, and for PowerShell only the working directory is checked [S15].
+
+### Own tests
+
+Made on 2026-12-22 with version 2.1.355 on Windows, with a Haiku model.
+
+- **Hook message.** In a `claude -p` session, a `PostToolBatch` hook read a size written before the start and returned `additionalContext`. Claude quoted the message word for word. The status line itself was not part of the test.
+- **Chain of sessions.** A script built a plan of two tiny units in two `claude -p` sessions. The second one continued from the files alone.
+- **Form of the JSON.** With `"verbose": true` in the user settings, `--output-format json` returned a list of events instead of one object. The pages S6 and S27 do not mention this.
 
 ## What this means for choosing a run shape
 

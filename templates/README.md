@@ -1,6 +1,6 @@
 # Templates
 
-Copy the files you need into the project where the run happens. Keep the files of one run together, for example in `docs/runs/<name>/`. Do not write secrets in them: everyone who can read the repository can read them. Remove the parts that do not apply: a short file that is true is better than a complete one that nobody reads.
+Copy the files you need into the project where the run happens. Keep the files of one run together, for example in `docs/runs/<name>/`. Do not write secrets in them: everyone who can read the repository can read them. Write paths relative to the root of the project, with `/`: then the files also work [on another system](../docs/method/several-systems.md). Remove the parts that do not apply: a short file that is true is better than a complete one that nobody reads.
 
 | Template | Written by | When |
 |---|---|---|

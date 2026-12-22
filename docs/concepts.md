@@ -65,7 +65,9 @@ When a context is large, there are three options:
 - **Compact:** the harness replaces the old conversation with a summary. The task usually survives. Many rules and details do not.
 - **Restart:** open an empty context, and let the agent read the files that it needs. Each later request is cheaper, but the new session must first read the project again. Only what is on disk survives.
 
-The best moment for a restart is after a finished and verified piece of work. [Context](method/context.md) explains the choice.
+The best moment for a restart is after a finished and verified piece of work. Passing the work to the new context is a **hand-over**.
+
+Most harnesses can compact automatically. That is a safety net, not a hand-over: the same session goes on with a summary. A hand-over can be automatic too, but it needs an extra part, for example a script that starts a new session for each piece of work. [Context](method/context.md#compaction-and-hand-over-are-different) compares the two and explains the choice.
 
 ## 5. State on disk
 
@@ -161,4 +163,17 @@ A **run** is the execution of a plan, or of a part of it. A **run shape** puts t
 | `session-chain` | One for each unit or group, in sequence | Files and commits |
 | `coordinated-workers` | One for the coordinator, one for each worker | Briefs, reports, files and commits |
 
-No shape is the best one for every job. The [method](method/README.md) helps you choose, and the [complete example](example.md) shows one choice from the plan to the final report.
+A shape does not say who starts the next unit. That is the last idea.
+
+## 11. Loops and patterns
+
+After a unit is verified, something must start the next one: you, a coordinator, a condition or a script. A mechanism that starts the agent again without a message from you is a **loop**. There are two kinds:
+
+- a loop **in the same context**, such as "go on until all tests pass". It is simple, but the context grows;
+- a loop **with fresh contexts**, such as a script that opens a new session for each unit. It needs state on disk.
+
+Both need a check that decides if the work is good, and a limit outside the model, so that the loop cannot go on forever.
+
+A run shape, a way to start the next unit and a way to check it make a **pattern**. For example, `session-chain` started by a script is a *script chain*. [Patterns](method/patterns.md) describes the common ones.
+
+No shape or pattern is the best one for every job. The [method](method/README.md) helps you choose, and the [complete example](example.md) shows one choice from the plan to the final report.

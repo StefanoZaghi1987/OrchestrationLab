@@ -16,6 +16,12 @@ Start here if you do not know which page you need. Each fact has one home, so th
 2. [Templates](../templates/README.md): the files for the run.
 3. [Claude Code](harnesses/claude-code.md), or [what to look for in another harness](harnesses/README.md): the exact commands.
 
+**You know the basics and want to compare ways of working**
+
+1. [Run shapes](method/run-shapes.md): how contexts and roles are organised.
+2. [Patterns](method/patterns.md): loops, script chains, layered coordinators, and how to combine them.
+3. [Context and hand-over](method/context.md): when to end a context, and what can be automatic.
+
 **You want to know why**
 
 1. [The method](method/README.md): principles, choices and the course of a run.
@@ -36,6 +42,7 @@ flowchart LR
     M --> T["Templates<br/>files for a run"]
     M --> S["Skill plan-run<br/>not built yet"]
     H --> S
+    H --> K["Tools<br/>run_units, context_alarm,<br/>measure_runs"]
     T --> S
     S -.-> U["Trials on real work"]
     U -. new evidence .-> R
@@ -55,6 +62,7 @@ An arrow means "is the base of". When a fact changes, correct the note first, th
 | [specs/](specs/plan-run.md) | What a tool or skill of this repository must do | The user approves a change |
 | [plans/](plans/plan-run.md) | Work in progress. Deleted at the end | The work goes on |
 | [decisions/](decisions/ADR-001-separate-repository.md) | Decisions that are hard to reverse, and their reasons | A new decision is taken |
+| [tools/](harnesses/claude-code.md) | Scripts for Claude Code. How to use them is on the harness page | The product changes, or use shows a problem |
 | [vision.md](vision.md) | Goal, priorities and limits of the project | The goal changes |
 | [roadmap.md](roadmap.md) | Next steps, hypotheses, ideas | A step is finished |
 

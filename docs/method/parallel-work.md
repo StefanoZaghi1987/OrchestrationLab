@@ -17,7 +17,7 @@ Offer them only if **all** of these are true:
 2. **Units are large** compared with the time to brief, set up, merge and test them.
 3. **Each file has one owner,** including shared lists, lock files and migrations.
 4. **Interfaces are fixed,** committed and tested before the split. Every writer starts from that commit.
-5. **Isolation is real.** Each writer has its own worktree, and its own temporary folder, port and test data where needed.
+5. **Isolation is real.** Each writer has its own worktree, and its own temporary folder, port and test data where needed. All worktrees belong to [one system](several-systems.md).
 6. **A strong common test suite** covers the places where units meet.
 7. **One integrator**, a person or one agent named in the run brief, merges the units one at a time, in dependency order, and tests after each merge.
 8. **A person has time** to review the results when they arrive.

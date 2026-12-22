@@ -21,7 +21,7 @@ Every run is a combination of four choices. They are independent, so one can cha
 | Verification | Who checks the work, and how deeply? | [verification.md](verification.md) |
 | Parallel work | What runs at the same time? | [parallel-work.md](parallel-work.md) |
 
-The useful combinations are three [run shapes](run-shapes.md): `single-session`, `session-chain` and `coordinated-workers`.
+The first choice gives three [run shapes](run-shapes.md): `single-session`, `session-chain` and `coordinated-workers`. A shape together with the other choices is a [pattern](patterns.md), such as a goal loop or a script chain.
 
 ## The course of a run
 
@@ -53,12 +53,14 @@ flowchart LR
 | [choosing.md](choosing.md) | choose how to run a plan |
 | [plan-readiness.md](plan-readiness.md) | check that a plan can be run, and review it at a reasonable cost |
 | [run-shapes.md](run-shapes.md) | understand the three shapes and what starts the next unit |
-| [context.md](context.md) | decide when to continue, compact or restart |
+| [patterns.md](patterns.md) | see complete ways of working: loops, script chains, layered coordinators, and how to combine them |
+| [context.md](context.md) | decide when to continue, compact or restart, and how to hand over by hand or automatically |
 | [state-and-recovery.md](state-and-recovery.md) | know where each fact lives, and recover from an interruption |
 | [verification.md](verification.md) | decide who checks what, and when to stop |
 | [parallel-work.md](parallel-work.md) | decide if several agents may write at once |
 | [time-and-tokens.md](time-and-tokens.md) | make a run faster or cheaper without losing quality |
 | [unattended-runs.md](unattended-runs.md) | prepare a run without a person watching |
+| [several-systems.md](several-systems.md) | use Windows, Linux and WSL for the same project |
 | [decisions-and-questions.md](decisions-and-questions.md) | handle choices and doubts before, during and after a run |
 | [models.md](models.md) | give roles different models, or use another provider |
 | [measuring.md](measuring.md) | measure runs and compare two ways of working |

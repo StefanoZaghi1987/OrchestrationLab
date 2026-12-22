@@ -2,7 +2,7 @@
 
 **Last checked:** 2026-12-22, version 2.1.355.
 
-This page gives the commands, settings and limits for each part of [the method](../method/README.md). The facts come from the official documentation and were not tested here. Sources are in the research notes linked in each section. Defaults change often: compare your version with `claude --version`.
+This page gives the commands, settings and limits for each part of [the method](../method/README.md). The facts come from the official documentation. Most were not tested here; where a part was tested, the page says so. Sources are in the research notes linked in each section. Defaults change often: compare your version with `claude --version`.
 
 ## Basics
 
@@ -52,19 +52,78 @@ More: [portability](../research/portability.md), [built-in mechanisms](../resear
 
 Change the path to that of your state file, and keep the output under 10,000 characters. Above that, Claude receives only a file path and a short preview.
 
-**An automatic hand-over has limits.** Ordinary hooks cannot clear a conversation, and they do not receive its current size while work goes on. The status line and mods (plugin code) can read the size, and a mod can also clear. One new `claude -p` for each unit gives a clean context with fewer parts.
-
 More: [built-in mechanisms](../research/claude-code-mechanisms.md#ending-a-context), [context boundary](../research/context-boundary.md).
+
+## Hand-over
+
+The four levels of [automatic hand-over](../method/context.md#automatic-hand-over) in Claude Code. Automatic compaction is built in. **An automatic hand-over is not:** you add it with one of these setups.
+
+| Level | Setup |
+|---|---|
+| Manual | Ask Claude to update the state file, then `/clear`, then "Read the plan, the run brief and the state file, and continue" |
+| With an alarm | [`context_alarm.py`](#the-context-alarm): the status line saves the size of the context, a hook warns Claude |
+| By structure | [`run_units.py`](#a-chain-of-sessions-with-run_unitspy): one new `claude -p` for each unit |
+| By threshold | Only a mod (plugin code) can read the size **and** clear the conversation, and only in the terminal. Not built or tested here |
+
+### Why the alarm has two parts
+
+Only two places see how full the context is during work: the status line and mods. A hook receives the **maximum** size, not the used one. A hook can speak to Claude, and the status line cannot. So a small file connects them:
+
+```mermaid
+sequenceDiagram
+    participant S as Status line
+    participant F as Small file
+    participant H as Hook
+    participant C as Claude
+    participant U as You
+    S->>F: Size after each answer
+    H->>F: Reads it after each group of tool calls
+    H->>C: Once above the limit: finish the unit, save the state
+    C->>U: The state is saved, a new session can start
+    U->>C: /clear, then "continue from the files"
+```
+
+### The context alarm
+
+[`context_alarm.py`](../../tools/context_alarm.py) contains both parts. Add this to `~/.claude/settings.json`, with the path of your clone and forward slashes also on Windows. On Linux, write `python3`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python \"<path to OrchestrationLab>/tools/context_alarm.py\" status"
+  },
+  "hooks": {
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<path to OrchestrationLab>/tools/context_alarm.py\" hook --limit 200000"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- **You already have a status line?** Keep it. Put its command after `--`: `… context_alarm.py" status -- bash ~/.claude/statusline.sh`. The script saves the size and shows your line. On Windows this needs Git Bash, where `bash` is the one of Git and not the one of WSL.
+- **The limit is your choice.** 200,000 tokens is an example, not a proven value.
+- It warns once, and again only after the size was below the limit. It ignores subagents, because their own size is unknown.
+- It works in interactive sessions in the terminal. `claude -p` has no status line.
+- It stores one number for each session in `~/.cache/orchestrationlab-context`, and no text.
+- **Tested:** the message reached Claude in a real session, version 2.1.355 on Windows, with a size written by the script from sample data. The two parts together in a long session are not tested yet.
 
 ## Continuation
 
 | Starter of the next unit | Use | Watch out for |
 |---|---|---|
-| A person | `/clear`, then "Read the plan, the run brief and the state file, and continue" | |
+| A person | [Manual hand-over](#hand-over) | |
 | Coordinator with workers | Subagents. The completion notice starts the next turn | Forks, see below |
 | Goal condition | `/goal <condition>`, up to 4,000 characters | The judge sees only the conversation. Ask Claude to show the check result, and add "or stop after 20 turns". While a subagent works, the judge waits, with a first check-in after 30 minutes |
 | Timer | `/loop`, at least 1 minute | Works only while the session is open and idle |
-| Outer script | One `claude -p` for each unit | See below |
+| Outer script | [`run_units.py`](#a-chain-of-sessions-with-run_unitspy), or your own | It cannot judge a wrong plan |
 | Scripted workflow | Dynamic workflows, up to 16 agents at once | No questions to the user during a run |
 
 ### Workers
@@ -74,9 +133,38 @@ More: [built-in mechanisms](../research/claude-code-mechanisms.md#ending-a-conte
 - By default, Claude cannot wait for a subagent in an interactive session. `CLAUDE_CODE_FORK_SUBAGENT=0` turns off fork mode and makes waiting possible.
 - Subagents can start others, up to three layers below the main conversation. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` allows one layer only.
 
-### A script with `claude -p`
+### A chain of sessions with `run_units.py`
 
-Example in Bash, for one unit of a run with the name `reports`:
+[`run_units.py`](../../tools/run_units.py) is a small driver for the pattern [script chain](../method/patterns.md#script-chain). It works on Windows, Linux and WSL, and needs only Python 3.9 and Git. Start it from the root of your project, on the branch of the run:
+
+```shell
+python <path to OrchestrationLab>/tools/run_units.py docs/runs/reports --check "npm test" --units 5 --minutes 180
+```
+
+The folder must hold a `run-brief.md` and a `state.md` from the [templates](../../templates/README.md). For each unit, the script:
+
+1. starts a new `claude -p` that builds the next ready unit, commits, and updates the state file;
+2. verifies the facts: the same branch, no earlier commit removed, a new commit, no uncommitted change, and your check command passes;
+3. goes on, or stops with a reason.
+
+| It stops when | Exit code |
+|---|---|
+| No unit is left and the check passes | 0 |
+| The session failed, left changes, made no commit, left the branch or removed commits; or the check fails or changes files | 1 |
+| It cannot start: a missing file, uncommitted changes, or the branch `main` or `master` | 2 |
+| Every unit that is left waits for your answer | 3 |
+| The limit of sessions or time is reached | 4 |
+
+- `--dry-run` shows the command and the prompt, and starts nothing. Begin with it.
+- `--budget` and `--turns` limit each session. `--units` and `--minutes` limit the whole run. The defaults are 10 USD, 100 turns, 3 sessions and 120 minutes.
+- If you stop it with Ctrl+C or close a Linux terminal, it also ends the running session. After a hard kill, look for a `claude` process that is still running.
+- It never skips the permission checks and never retries. After a stop, look at the state file and Git, then start it again.
+- It is not a [boundary](../../GLOSSARY.md). Stay near, or complete the [checklist](../method/unattended-runs.md#checklist-before-the-start) first.
+- **Tested:** a plan with two tiny units on Windows, version 2.1.355, with a Haiku model. It was not tested on real work.
+
+### Your own script with `claude -p`
+
+This is the central command, in Bash, for one unit of a run with the name `reports`. In PowerShell, write it on one line and replace `< /dev/null` with `$null |` at the start:
 
 ```shell
 claude -p "Read docs/plan.md, docs/runs/reports/run-brief.md and docs/runs/reports/state.md. Build the next ready unit, run its check, commit. Update the state file and commit it, then stop. If a question blocks the unit, record it in the state file and stop." \
@@ -87,6 +175,7 @@ claude -p "Read docs/plan.md, docs/runs/reports/run-brief.md and docs/runs/repor
 
 - The limits are examples. Choose your own.
 - **The script runs the check again** and reads the state file before it starts the next unit. Exit code 0 is not proof of finished work.
+- **The JSON has two forms.** Usually it is one object. With the setting `"verbose": true` it is a list of events, and the result is the last one. We saw this in version 2.1.355.
 - Read `is_error` in the result, not `subtype`, which can say `success` after a rate limit.
 - `< /dev/null` gives an empty input. Without it, `claude -p` can swallow the list that a shell loop is reading.
 - Background agents are stopped after 10 idle minutes. `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` removes this limit.
@@ -123,6 +212,18 @@ More: [verification](../research/verification.md), [built-in mechanisms](../rese
 - Agent teams are experimental and cannot be restored on resume. The method does not use them.
 
 More: [parallel work](../research/parallel-work.md), [built-in mechanisms](../research/claude-code-mechanisms.md#parallel-work).
+
+## Windows, Linux and WSL
+
+The general rules are in [several systems on one computer](../method/several-systems.md). For Claude Code:
+
+- Windows and WSL have two installations, each with its own `~/.claude`: settings, skills, login, transcripts and version.
+- Put what a project needs in the project: `CLAUDE.md` or `AGENTS.md`, `.claude/skills/`, `.claude/agents/` and `.claude/settings.json`. Then both systems have it after a `git pull`.
+- `claude --resume` does not find a session of the other system. Continue from the files.
+- Do not use a worktree of `claude --worktree` from the other system.
+- A hook or status line in shared settings must run on both systems. If it cannot, put it in the `~/.claude/settings.json` of each one.
+
+More: [Windows and WSL](../research/windows-and-wsl.md).
 
 ## Unattended runs
 
@@ -198,6 +299,8 @@ More: [model choice and gateways](../research/model-choice-and-gateways.md).
   ```shell
   python tools/measure_runs.py ~/.claude/projects/<project folder> --since 2026-01-31T09:00 --until 2026-01-31T18:00
   ```
+
+  If you used the project from Windows and from WSL, give both folders. From WSL, the Windows one is under `/mnt/c/Users/<name>/.claude/projects/`.
 
 - Amounts are estimates at list price, not the bill of a subscription.
 - The transcript format is internal and can change in each version. One answer can fill several lines with the same message ID, so count each ID once.

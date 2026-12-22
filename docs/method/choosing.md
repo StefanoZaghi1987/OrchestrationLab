@@ -21,6 +21,7 @@ Read what the project can tell you. Ask the user only about facts that would cha
 | Decisions still open | The plan, the user | Questions to settle first |
 | Damage a mistake could do | Data, security, public interfaces | Depth of review |
 | Will the user be present? For how long? | The user | Attended or unattended |
+| On which systems will the run work? | The user, the build | Paths, worktrees and checks: see [several systems](several-systems.md) |
 | Limits on time, tokens or quota | The user | Which options are affordable |
 | What the harness can do | [Harness pages](../harnesses/README.md) | Some options may be missing |
 
@@ -49,6 +50,8 @@ flowchart TD
     D --> O
     O --> R["Present the alternatives"]
 ```
+
+A shape still needs somebody or something that starts the next unit. [Patterns](patterns.md) shows the complete combinations, from a goal loop to a script chain.
 
 To see if the work fits in one context, look at earlier runs of the project. Without a measure, count what the agent must read and change, and treat the answer as uncertain. If you are not sure, `session-chain` is safer: it does not depend on the guess.
 

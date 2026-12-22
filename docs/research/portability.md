@@ -118,7 +118,7 @@ For distribution, keep one source and copy it to `.claude/skills/` and `.agents/
 4. Using `allowed-tools`, or the sentence "do not edit", as a safety barrier.
 5. Assuming subagents start by themselves, nest, or see the project rules.
 6. Reusing hooks without testing event names, trust and failure behaviour.
-7. Shipping only Bash scripts for Windows users.
+7. Shipping only Bash scripts for Windows users. [Windows and WSL](windows-and-wsl.md) shows what else breaks between the two.
 
 **MCP** (Model Context Protocol, a standard way to connect tools) does not solve this: it carries tools, not permissions or delegation. The core should not require an MCP server.
 

@@ -12,13 +12,13 @@ OrchestrationLab helps you, or your agent, to make that choice. It contains:
 - **research** on what is known, with sources and limits;
 - **a method** in short pages, which does not depend on one product;
 - **exact commands** for [Claude Code](docs/harnesses/claude-code.md), the first harness covered in detail;
-- **templates** and a small tool that you can use today.
+- **templates** and [three small tools](#tools) that you can use today, on Windows, Linux and WSL.
 
 The priorities are always the same: quality first, then time, then tokens.
 
-> **Status: early.** The research and the first version of the method are ready. The method has not been tested in trials yet, and the skill that will apply it does not exist yet. See the [roadmap](docs/roadmap.md).
+> **Status: early.** The research and the first version of the method are ready. The method has not been tested in trials yet, the tools were tried only on small examples, and the skill that will apply it does not exist yet. See the [roadmap](docs/roadmap.md).
 
-**Contents:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
+**Contents:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [Patterns](#patterns-loops-scripts-and-coordinators) · [Hand-over](#when-the-context-is-full) · [Tools](#tools) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
 
 ## Quick start
 
@@ -84,6 +84,47 @@ flowchart LR
 
 Independent review, parallel writers and unattended work are options that you can add to each shape. [Read more about run shapes](docs/method/run-shapes.md).
 
+## Patterns: loops, scripts and coordinators
+
+A run shape becomes a complete way of working when you add who starts the next unit:
+
+| Pattern | In one line |
+|---|---|
+| Steered session | You and one agent, in one conversation |
+| Goal loop | The agent goes on until a condition is true |
+| Clean start for each unit | You open a new session after each verified unit |
+| Script chain | A script starts one session for each unit, and checks the result |
+| One coordinator | An agent gives each unit to a fresh worker |
+| Layered coordinators | A coordinator for each group of units, under a main session |
+| Script with short coordinators | A script for order and limits, short coordinators for decisions |
+| Scripted fan-out | Many similar, independent units at once |
+
+[Patterns](docs/method/patterns.md) explains each one with a diagram, helps you choose, and shows how to combine them.
+
+## When the context is full
+
+Automatic **compaction** and automatic **hand-over** are not the same. Compaction puts a summary in the place of the conversation, and rules can get lost. A hand-over ends the session and starts a new one from the files.
+
+```mermaid
+flowchart LR
+    A["Unit verified,<br/>state on disk"] --> B{"Who starts the<br/>next session?"}
+    B -- you --> C["Manual hand-over"]
+    B -- "you, after a warning<br/>on the size" --> D["Hand-over with an alarm"]
+    B -- a script --> E["Automatic hand-over,<br/>one session per unit"]
+```
+
+[Context](docs/method/context.md#automatic-hand-over) explains the choice, and the [Claude Code page](docs/harnesses/claude-code.md#hand-over) has the setup.
+
+## Tools
+
+Python scripts for Claude Code, without packages. They never push, and they never change your settings.
+
+| Tool | Use it to | Start |
+|---|---|---|
+| [`run_units.py`](docs/harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy) | build the units of a plan one after the other, each in a new session, with a check after each | In your project: `python <path to OrchestrationLab>/tools/run_units.py docs/runs/NAME --check "COMMAND"` |
+| [`context_alarm.py`](docs/harnesses/claude-code.md#the-context-alarm) | tell Claude to finish its unit and save the state when the context becomes large | Status line and hook |
+| [`measure_runs.py`](docs/harnesses/claude-code.md#measuring) | count tokens and time of past sessions | `python tools/measure_runs.py FOLDER` |
+
 ## What the research says
 
 - **Verify each step before you build on it.** In one large study, agents completed 95% of requests given alone, but only 66–84% of requests inside a chain. A request built on broken code failed about twice as often.
@@ -103,11 +144,13 @@ Sources, limits and disagreements are in the [research notes](docs/research/READ
 | choose how to run a plan | [Choosing](docs/method/choosing.md) |
 | see the whole method | [The method](docs/method/README.md) |
 | check that a plan is ready | [Plan readiness](docs/method/plan-readiness.md) |
+| compare loops, script chains and nested coordinators | [Patterns](docs/method/patterns.md) |
+| hand over by hand or automatically | [Context and hand-over](docs/method/context.md#automatic-hand-over) |
+| work from Windows and WSL on one computer | [Several systems](docs/method/several-systems.md) |
 | save time and tokens | [Saving time and tokens](docs/method/time-and-tokens.md) |
 | leave a run alone overnight | [Unattended runs](docs/method/unattended-runs.md) |
 | know if parallel agents will help | [Parallel work](docs/method/parallel-work.md) |
 | use Claude Code features well | [Claude Code](docs/harnesses/claude-code.md) |
-| count the tokens and time of past Claude Code sessions | [`measure_runs.py`](docs/harnesses/claude-code.md#measuring) |
 | see the evidence | [Research notes](docs/research/README.md) |
 | understand a term | [Glossary](GLOSSARY.md) |
 | know the aim and limits of the project | [Vision](docs/vision.md) |
@@ -121,6 +164,10 @@ The [documentation index](docs/README.md) lists every part and shows how they de
 **Do I need Claude Code?** No. The method names no product. Only the exact commands are specific, and [this page](docs/harnesses/README.md) says what to look for in another harness.
 
 **Do I need to install something?** No. The pages and templates are Markdown files. The scripts in `tools/` need Python 3.9 or later and no packages.
+
+**Does it work on Windows and Linux?** Yes. The tests run on both, and we tried them in WSL too. If you use Windows and WSL on one computer, read [several systems](docs/method/several-systems.md): one clone for each system avoids most problems.
+
+**Can it run alone during the night?** The parts exist: [a checklist](docs/method/unattended-runs.md) and a script that starts one session for each unit. The script is new, so use it with you nearby first. It is not a security boundary.
 
 **Which way is the best?** None is the best for every job. The usual starting point is one writer, a check after every unit and state on disk.
 

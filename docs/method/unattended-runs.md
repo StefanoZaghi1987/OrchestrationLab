@@ -17,6 +17,7 @@ Units with an exact target, an automatic check, and effects that are local and r
 **Protection**
 
 - [ ] The whole process runs inside a boundary: container, virtual machine or cloud. A worktree is not a boundary.
+- [ ] The agent reads only content that you trust, or the network is limited. Web pages, issues and packages can contain hidden instructions (*prompt injection*).
 - [ ] Production credentials are absent. Tokens are short-lived and limited.
 - [ ] The run has its own clone and branch. A copy exists that the run cannot change.
 - [ ] Pushes to shared branches, releases and deployments are blocked by a rule, not by a sentence.

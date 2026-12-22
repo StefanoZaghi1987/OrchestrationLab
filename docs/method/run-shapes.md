@@ -75,9 +75,7 @@ sequenceDiagram
 - **Main risk:** details lost in short reports, and a coordinator that slowly fills up. A task started by a user message, such as an investigation, should also go to a worker.
 - **Default:** one worker at a time. This keeps contexts clean and avoids merge conflicts.
 
-### A coordinator for each group of units
-
-For a very long plan, the main session can start a coordinator for each group of units, and each coordinator starts its own workers. Every context stays small. In exchange, there are more parts that can fail, and an interruption is harder to repair. Use it only when one coordinator would fill its context, and read [state and recovery](state-and-recovery.md) first.
+For a very long plan, each group of units can have its own coordinator: see [layered coordinators](patterns.md#layered-coordinators).
 
 ## Who starts the next unit
 
@@ -93,7 +91,7 @@ For a very long plan, the main session can start a coordinator for each group of
 
 Whatever starts the next unit, **a command decides that the last one is finished**. Set the limits outside the model: a maximum number of attempts, a budget and a time.
 
-These starters can be combined. For example, an outer script starts one session per group of units, and inside each session a coordinator uses fresh workers.
+A shape and a starter together make a [pattern](patterns.md). That page shows the common ones, for example a goal loop, a script chain or layered coordinators, and how to combine them.
 
 ## Combinations to avoid
 

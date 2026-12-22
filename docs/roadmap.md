@@ -6,7 +6,7 @@ The research and the first version of the method are written. The method has not
 
 1. **The skill `plan-run`,** built from its approved [specification](specs/plan-run.md). It prepares the choice before a run and presents the results after it.
 2. **The link from ClaudeHarness.** Its documentation does not name this project yet. The link is added when the skill can be imported there.
-3. **Trials on three to five real jobs,** with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
+3. **Trials on three to five real jobs,** with one attended use of `run_units.py` among them, and with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
 4. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
 
 If the trials show that only one small skill is worth keeping, the project moves into ClaudeHarness ([ADR-001](decisions/ADR-001-separate-repository.md)).
@@ -24,16 +24,17 @@ These ideas are plausible, not proved. No page of the method may present them as
 | In a second review, reading only the changes is enough | Errors found later in parts that did not change |
 | Fewer units, matched to what a person can review, finish sooner | Time from start to **reviewed**, not to written |
 | A reviewer from another model family finds more real errors | Proven findings and false alarms on the same changes |
-| An automatic hand-over at a context limit is better than ending at a unit | Lost decisions, repairs, cost |
+| An automatic restart at a context limit is better than ending at a unit | Lost decisions, repairs, cost |
 | Failures caused on purpose before a run prevent failures during it | Runs that stopped without a usable state |
 
 ## Tool ideas
 
-A tool is built only when a trial shows the problem that it solves. For now these are ideas:
+A tool is built only when real use shows the problem that it solves. Two tools came before the trials: [`run_units.py`](harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy), because a chain without a person cannot exist without it, and [`context_alarm.py`](harnesses/claude-code.md#the-context-alarm), because no built-in function warns the agent. Both are small, and the trials decide if they stay.
+
+These are still ideas:
 
 - a check that a project is ready for a run: tests, permissions, isolation;
 - a script check of a plan: IDs, dependencies, missing checks, shared files;
-- a driver that starts one session for each unit and stops at limits;
 - a morning report built from Git, exit codes and logs;
 - a warning when a harness page or a research note is old.
 
@@ -45,4 +46,5 @@ A tool is built only when a trial shows the problem that it solves. For now thes
 | Data files and schemas for methods and claims | Pages and research notes are enough for the present size |
 | Graphical interface, database, hosted service | Outside the aim of the [vision](vision.md) |
 | Pages for many harnesses | Each one needs regular checks. Contributions are welcome |
+| A driver with parallel writers, its own database or automatic repair | `run_units.py` stops at the first problem on purpose. More would need proof from real use |
 | Our own task tracker or scheduler | Existing tools cover it: see [external tools](research/external-tools.md) |

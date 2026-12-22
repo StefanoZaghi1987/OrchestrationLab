@@ -20,6 +20,7 @@ Researched: 2026-12-22. Reference version for Claude Code facts: 2.1.355. Tool l
 | Where does each fact live, and how does work recover? | [state-and-recovery.md](state-and-recovery.md) | One home on disk for each fact. Recover from files, Git and a repeated check. Layers of coordinators recover worst. |
 | How much review do a specification and a plan need? | [reviewing-specs-and-plans.md](reviewing-specs-and-plans.md) | Ask before coding, let scripts check the form, then one fresh review. Later rounds are mostly noise. |
 | What changes with other models or providers? | [model-choice-and-gateways.md](model-choice-and-gateways.md) | The method stays; safety functions, limits and costs change. Cheap explorers have the best evidence, cheap implementers are uncertain. |
+| What breaks between Windows and WSL? | [windows-and-wsl.md](windows-and-wsl.md) | Absolute paths, worktrees and everything in the home folder. Use one clone for each system and pass the work as commits. |
 | How can runs be measured and compared? | [measuring-runs.md](measuring-runs.md) | Cost per verified unit, human time and later defects. Three to five jobs show only large differences. |
 
 ## What several notes support together
@@ -53,7 +54,7 @@ No study was found on **long, approved plans in a large existing code base**, wh
 
 - Most papers are preprints from 2026. Several test their authors' own tool, with one to three runs per setup.
 - "Raw text" in a source table means that the original text was searched and the relevant parts were read. It does not mean that the whole document was read.
-- Claude Code facts come from the vendor's documentation. They were not tested here. Each note lists what to test under "To test ourselves".
+- Claude Code facts come from the vendor's documentation. Most were not tested here. Each note lists what to test under "To test ourselves".
 - One Anthropic engineering post ("Effective harnesses for long-running agents") and two Claude articles on multi-agent systems were refused by the fetch policy. They are not used as sources.
 
 ## Updating a note

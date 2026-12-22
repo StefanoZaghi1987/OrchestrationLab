@@ -13,6 +13,7 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **Compaction** | Replacing the earlier conversation with a summary to free space in the context. |
 | **Context** | Everything the model can see when it answers: instructions, conversation, files read, results of tools. |
 | **Context window** | The largest context that a model accepts, measured in tokens. |
+| **Context alarm** | A warning that the context has passed a chosen size. It asks the agent to finish its unit and save the state. |
 | **Coordinator** | An agent that holds the plan and gives units to workers. It does not write the code. |
 | **Debrief** | The report at the end of a run: results with proof, decisions, questions, measures, next step. |
 | **Effort** | A setting that says how much a model may think before it answers. More effort uses more time and tokens. |
@@ -23,24 +24,28 @@ The words used in this repository, each with one meaning. Terms are in alphabeti
 | **Gateway** | A service between the harness and the model, which may offer models from another provider. |
 | **Goal condition** | A sentence that describes the end of the work. The harness keeps the agent working until a model judges that it is true. |
 | **Growth limit** | The number of units that an agent may add to a run without asking. |
-| **Hand-over** | Passing the work from one context to another, usually with a short note on disk. |
+| **Hand-over** | Passing the work from one context to another, usually with a short note on disk. It can be manual or automatic. Not the same as compaction. |
 | **Harness** | The program that runs the model, its tools and its permissions, such as Claude Code or Codex CLI. |
 | **Headless run** | A run started from a script, without an interactive window. |
 | **Hook** | A command that the harness runs at a fixed event, such as the end of a turn. |
 | **Independent review** | A review by an agent with a fresh context that did not write the code. |
 | **Integrator** | The one person or agent that merges the units of parallel writers and tests the result. |
+| **Loop** | A mechanism that starts the agent again without a new message from the user: a condition, a timer or a script. |
 | **Middle coordinator** | A coordinator started by another coordinator, for one group of units. |
 | **Milestone** | A part of a project with a result that can be used or judged alone. It contains one or more units, and it is a good size for one run. |
 | **Orchestration** | How agents are organised: how many work, what each one knows, who starts the next step and who checks the result. |
 | **Parallel limit** | The number of units divided by the longest chain of dependent units: the best possible gain from parallel work. |
+| **Pattern** | A complete way of working: a run shape, plus who starts the next unit, plus who checks the result. |
 | **Plan** | The approved document that lists the units, their order, the files they touch and their checks. |
 | **Preflight** | The step before a run: read the plan, collect doubts and limits, present the alternatives. |
 | **Prompt cache** | A store that makes repeated reading of the same start of a context cheaper, for a limited time. |
+| **Prompt injection** | Hostile instructions hidden in content that an agent reads, such as a web page or an issue. |
 | **Reviewer** | An agent or person that looks for errors in the work of another and does not change it. |
 | **Run** | The execution of one plan, or of a part of it, from the preflight to the debrief. |
 | **Run brief** | The file that records the chosen run shape, the scope, the limits and the checks. |
 | **Run shape** | The way a run organises contexts and roles: `single-session`, `session-chain` or `coordinated-workers`. |
 | **Sandbox** | A boundary, enforced by the system, that limits what a process can read, write or reach on the network. |
+| **Script chain** | The pattern in which a script starts one new session for each unit and checks the result. |
 | **Semantic conflict** | Two changes that merge without an error but do not work together. |
 | **Session** | One conversation with the harness. It can be resumed, and it can contain several contexts after a compaction. |
 | **Skill** | A folder with a `SKILL.md` file that teaches an agent one job. |

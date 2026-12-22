@@ -33,7 +33,7 @@ These options are for a planned end. After a crash or a stop in the middle of a 
 
 The price also depends on the **prompt cache**, which makes repeated reading cheap for a limited time. After a long pause the cache has expired, and continuing costs much more. So write the state **before** a pause, not after it. A worked example with prices is in the [research note](../research/context-boundary.md).
 
-## Make a restart cheap
+## A good hand-over
 
 A hand-over should be a pointer, not a story. If it must summarise hours of conversation, the state was not on disk.
 
@@ -52,9 +52,45 @@ A summary keeps the task but drops many rules, such as "do not touch this file".
 - **Reviewer:** gets the request, the diff and the right to run checks. More material does not make a better review.
 - **Coordinator:** keeps only the plan, short reports and decisions. It has the longest life, so protect it from detailed work.
 
+## Compaction and hand-over are different
+
+Both make room in a full context, and both can happen without you. They do not give the same result:
+
+| | Compaction | Hand-over |
+|---|---|---|
+| What happens | The harness replaces the conversation with a summary, and the same session goes on | The session ends, and a new one starts from the files |
+| What survives | What the summary keeps. The task usually, many rules not | What is on disk |
+| When | When the context is full, even in the middle of a unit | At the end of a unit |
+| Automatic form | Usually built into the harness | Needs an extra part, see below |
+
+So automatic compaction is a **safety net**, not a hand-over. Keep it on, and try not to need it.
+
 ## Automatic hand-over
 
-The idea is attractive: the agent notices a full context, writes its state and starts again. It saves little if the state is already on disk, and it does not repair a missing one. A structural end, such as one session per unit, is simpler and has fewer parts. This is a judgement: no direct comparison was found. If you want an automatic guard, see what your [harness](../harnesses/README.md) allows.
+A hand-over has three steps: notice that it is time, save the state, start again. Each step can be done by you or by a mechanism. There are four levels:
+
+| Level | Who notices | Who saves | Who starts again | Fits |
+|---|---|---|---|---|
+| **Manual** | You | The agent, when you ask | You | Work with you nearby |
+| **With an alarm** | A script that reads the size of the context | The agent, when the alarm tells it | You | Long interactive sessions |
+| **By structure** | Nobody: each session builds one unit | The agent, after each unit | A script | Exact units in sequence, also without you |
+| **By threshold** | A script that reads the size | The agent | The harness or a script, by itself | Not advised as a starting point |
+
+```mermaid
+flowchart TD
+    A{"Do you talk with the agent<br/>during the units?"} -- yes --> B{"Do sessions often become<br/>longer than you want?"}
+    B -- no --> M["Manual"]
+    B -- yes --> L["With an alarm"]
+    A -- no --> S["By structure:<br/>one session per unit"]
+```
+
+**By structure is the best automatic form.** It needs no measure of the context, because a new session starts after every unit anyway. The [script chain](patterns.md#script-chain) works like this.
+
+**The alarm is for interactive sessions.** It does not end anything. It says: finish this unit, save the state, start nothing new. A person then starts the next session. An alarm in the middle of a unit must not stop the unit.
+
+**A full restart by threshold** is attractive, but it adds parts that can fail: it must not cut a unit in two, lose a message or restart forever. It also saves little if the state is already on disk, and it does not repair a missing one. No comparison with the end of a unit was found, so it stays a [hypothesis](../roadmap.md#hypotheses-to-test).
+
+What your harness offers for each level is on its [page](../harnesses/README.md). For Claude Code, see [hand-over](../harnesses/claude-code.md#hand-over).
 
 ## Evidence
 
