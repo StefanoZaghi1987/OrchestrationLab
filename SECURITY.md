@@ -10,6 +10,7 @@ This repository contains pages, templates and a few Python scripts. It runs no s
 | `context_alarm.py` | The data that Claude Code gives to a status line and to a hook | One number for each session, in `~/.cache` | Your own status line command, if you give one |
 | `measure_runs.py` | Transcripts of Claude Code | Nothing | Nothing |
 | `check_docs.py` | The Markdown files of this repository | Nothing | Git, to list the files |
+| `build_skill.py` | The pages, templates, scripts and licence of this repository | The copies in `skills/plan-run/`. It deletes a copy that has no source any more | Nothing |
 
 ## What you must know before you use them
 
