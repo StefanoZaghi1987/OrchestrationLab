@@ -32,7 +32,7 @@ A file is easy to forget. So every session that starts with the user present **b
 
 At the end of a run, or at each planned stop, the user receives a [debrief](../../templates/debrief.md):
 
-1. the state of each unit: done, failed, blocked, not started;
+1. the state of each unit: done, in progress, failed, blocked, not started. A unit marked done without a commit or a passing check is shown as "not proved";
 2. proof for each finished unit: check, result, commit;
 3. decisions to confirm or reverse, with the effect of a change;
 4. open questions, with options and a recommendation;

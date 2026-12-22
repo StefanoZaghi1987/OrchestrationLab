@@ -28,7 +28,7 @@ Three rules follow:
 ## When to write
 
 1. **Before a unit starts:** mark it "in progress", with its starting commit. With workers, add who has it: agent ID, branch and folder.
-2. **When a decision or a question appears:** at once, not at the end.
+2. **When a decision or a question appears, or an action is refused:** at once, not at the end.
 3. **After the check passes:** commit the unit. If the run brief asks for an independent review, the unit stays "in progress" until the review and its repairs are finished. Then mark it "done" with the check result and the commit, and commit the state file in a small commit of its own.
 4. **Before a pause or a planned stop:** failed attempts, warnings and the exact next step.
 

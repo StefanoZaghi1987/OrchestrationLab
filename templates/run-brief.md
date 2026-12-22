@@ -1,6 +1,6 @@
 # Run brief: <name>
 
-Date: <date> · Plan: <path> · Branch: <branch> · Harness and version: <name, version>
+Date: <date> · Plan: <path> · Branch: <branch> · Start commit: <hash> · Harness and version: <name, version>
 
 ## Choice
 

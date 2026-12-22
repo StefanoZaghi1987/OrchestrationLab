@@ -4,11 +4,10 @@ The research and the first version of the method are written. The method has not
 
 ## Next steps
 
-1. **`tools/measure_runs.py`.** A read-only tool that counts time and tokens of past runs, without reading out any text of the conversations. It gives trials a starting point. The transcript format of Claude Code is internal, so the tool must stop with a clear message when the format is unknown.
-2. **Specification of the skill `plan-run`** (working name). It has two modes. *Preflight* reads a plan, collects doubts, shows alternatives and writes the run brief. *Debrief* presents results, decisions and questions. **The work stops here for the approval of the maintainer.**
-3. **The skill,** built from the approved specification.
-4. **Trials on three to five real jobs,** with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
-5. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
+1. **Approval of the [specification](SPEC-plan-run.md) of the skill `plan-run`** by the maintainer. The skill prepares the choice before a run and presents the results after it.
+2. **The skill,** built from the approved specification.
+3. **Trials on three to five real jobs,** with the decision rule written first ([how to measure](method/measuring.md)). So few jobs can show only large differences.
+4. **A second module:** the review of specifications and plans. A first version is [plan readiness](method/plan-readiness.md).
 
 If the trials show that only one small skill is worth keeping, the project moves into ClaudeHarness ([ADR-001](decisions/ADR-001-separate-repository.md)).
 

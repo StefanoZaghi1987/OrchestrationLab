@@ -10,7 +10,7 @@ Date: <date> · Run brief: <path> · Last verified commit: <hash>
 
 | Unit | State | Proof |
 |---|---|---|
-| <id and name> | <done, failed, blocked or not started> | <check, result, commit> |
+| <id and name> | <done, not proved, in progress, failed, blocked or not started> | <check, result, commit> |
 
 ## Decisions to confirm or reverse
 

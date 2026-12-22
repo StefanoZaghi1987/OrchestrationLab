@@ -26,6 +26,10 @@ States: not started, in progress, blocked, failed, done. "Done" needs a check re
 |---|---|---|
 | <question> | <options> | <units> |
 
+## Checks not run and refused actions
+
+- <check or action, unit, reason; write "none so far" if there are none>
+
 ## New work found
 
 - <work, reason, and what happened: added, noted, or waiting for the user>
