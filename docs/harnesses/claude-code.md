@@ -193,6 +193,12 @@ More: [model choice and gateways](../research/model-choice-and-gateways.md).
 | Cost by model and agent, active time | OpenTelemetry export | `total_tokens` of a subagent event covers only its last request |
 | Live cost, time and share of limits | Status line | Token fields show the current context, not a sum. `/clear` resets the cost |
 
+- [`measure_runs.py`](../../tools/measure_runs.py) counts tokens by role and model, active time and compactions of past sessions. It reads transcripts, so it stops if their format has changed:
+
+  ```shell
+  python tools/measure_runs.py ~/.claude/projects/<project folder> --since 2026-01-31T09:00 --until 2026-01-31T18:00
+  ```
+
 - Amounts are estimates at list price, not the bill of a subscription.
 - The transcript format is internal and can change in each version. One answer can fill several lines with the same message ID, so count each ID once.
 - Usage counts half on eligible plans from 21 December 2026 to 3 January 2027. Do not compare shares of a limit across those dates.
