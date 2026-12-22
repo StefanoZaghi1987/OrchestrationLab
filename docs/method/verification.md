@@ -47,11 +47,9 @@ flowchart TD
     B -- yes --> C["One independent review"]
     C --> D{"Proven errors?"}
     D -- no --> Z
-    D -- yes --> E["One repair with all<br/>accepted findings"]
-    E --> F{"Scripts pass?"}
-    F -- "no, first or<br/>second attempt" --> E
-    F -- "no, two repairs<br/>have failed" --> S["Stop: new approach,<br/>or ask the user"]
-    F -- yes --> G{"Large repair, or a failure<br/>that can be reproduced?"}
+    D -- yes --> E["One repair with all accepted<br/>findings, then the scripts"]
+    E -- "failed twice" --> S["Stop: new approach,<br/>or ask the user"]
+    E -- "scripts pass" --> G{"Large repair, or a failure<br/>that can be reproduced?"}
     G -- no --> Z
     G -- yes --> H["Second review: changes, and<br/>the parts that refer to them"]
     H --> D

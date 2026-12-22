@@ -38,7 +38,8 @@ Read what the project can tell you. Ask the user only about facts that would cha
 flowchart TD
     P{"Is the plan ready?"} -- no --> Q["Repair the plan<br/>or ask the user"]
     Q --> P
-    P -- yes --> A{"Does the work fit<br/>in one context?"}
+    P -- yes --> X["Remove the options<br/>that are not possible"]
+    X --> A{"Does the work fit<br/>in one context?"}
     A -- yes --> S["single-session"]
     A -- no --> B{"Are decisions between<br/>units frequent?"}
     B -- no --> C["session-chain"]

@@ -1,0 +1,21 @@
+name: Better source
+description: A study, document or post that supports, corrects or contradicts a research note
+title: "Source: "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the source
+    validations:
+      required: true
+  - type: input
+    id: note
+    attributes:
+      label: Research note or question it belongs to
+  - type: textarea
+    id: finding
+    attributes:
+      label: What it shows, and its limits
+      description: Models, tasks, size and who made it. Say if you read the whole text or a part of it.
+    validations:
+      required: true

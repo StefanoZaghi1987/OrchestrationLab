@@ -1,6 +1,6 @@
 # Contributing
 
-Corrections, better sources and reports from real use are welcome. Open an issue first for a large change.
+Corrections, better sources and reports from real use are welcome. Open an issue first for a large change. There is an [issue form](https://github.com/StefanoZaghi1987/OrchestrationLab/issues/new/choose) for corrections, sources and reports.
 
 ## Useful contributions
 
