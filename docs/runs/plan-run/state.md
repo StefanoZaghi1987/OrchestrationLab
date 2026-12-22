@@ -6,15 +6,15 @@ Updated: 2026-12-22 · Plan: [docs/plans/plan-run.md](../../plans/plan-run.md) �
 
 This file says where the run is **now**. Overwrite it. Git keeps the history. If it disagrees with the code or the checks, trust them and correct this file.
 
-**Last verified commit:** `889155a` · **Next step:** push the branch after the word of the user, read CI on macOS, then build unit 2
+**Last verified commit:** `134cc2d` · **Next step:** build unit 3
 
 ## Units
 
 | Unit | State | Check result, commit, and review if asked | Worker: ID, branch, folder |
 |---|---|---|---|
 | 1. Builder | done | `python -m unittest tests.test_build_skill`: 12 tests pass. Full check on Windows: 54 tests pass, 1 skipped. Commit `889155a`. CI on macOS: not run yet | |
-| 2. Skill text | not started | | |
-| 3. Trial kit | not started | | |
+| 2. Skill text | done | `python tools/build_skill.py --check`: equal. Full check on Windows: 63 tests pass, 1 skipped. Commit `134cc2d`. Review: due together with unit 3 | |
+| 3. Trial kit | in progress | | |
 | 4. Trials and corrections | not started | | |
 | 5. Publish | not started | | |
 
@@ -32,7 +32,7 @@ None so far.
 
 ## New work found
 
-- The page of the harness does not say two facts from the test of the trial method: `--max-budget-usd` counts one call and not the whole session, and personal rules are loaded in a project inside the home folder even with `--setting-sources project`. Noted, waiting for the user.
+- Two facts from the test of the trial method are now on the page of the harness, after a yes of the user: the cost limit counts one call, and some personal rules are loaded in a project inside the home folder. Added in unit 2.
 
 ## For the next session
 
