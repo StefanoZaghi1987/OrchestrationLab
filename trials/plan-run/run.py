@@ -110,9 +110,13 @@ def messages(case):
     return [(CASES / case / f"message-{n}.txt").read_text(encoding="utf-8") for n in range(1, count + 1)]
 
 
-def settings():
+def settings(project):
     """Return the settings of a session: a short list of permissions, and no personal rules."""
-    commands = [f"git {name} *" for name in ("add", "commit", "branch", "switch -c", "checkout -b")]
+    writes = ("add", "commit", "branch", "switch -c", "checkout -b")
+    commands = [f"git {name} *" for name in writes]
+    # The same commands with the full path of the project. Without a path, Git reads need no rule.
+    for path in (project, f'"{project}"'):
+        commands += [f"git -C {path} {name} *" for name in (*writes, "status", "log", "diff", "show", "rev-parse")]
     commands += ["mkdir -p docs/runs/*", "claude --version"]
     for name in PYTHONS:
         commands += [f"{name} --version", f"{name} -V", f"{name} -m unittest *"]
@@ -134,9 +138,9 @@ def settings():
     return {**result, **{name: personal[name] for name in ("model", "effortLevel") if name in personal}}
 
 
-def session_command(program, budget, session=None):
+def session_command(program, project, budget, session=None):
     command = [program, "-p", "--setting-sources", "project", "--strict-mcp-config"]
-    command += ["--settings", json.dumps(settings())]
+    command += ["--settings", json.dumps(settings(project))]
     command += ["--permission-mode", "dontAsk", "--permission-prompts", "none"]
     command += ["--output-format", "stream-json", "--verbose"]
     command += ["--max-turns", str(TURNS), "--max-budget-usd", f"{budget:.4f}"]
@@ -212,7 +216,7 @@ def run_session(case, output, python, program):
         if left < 0.01:
             summary["ended"] = f"early: no budget is left for message {number}"
             break
-        command = session_command(program, left, summary["session"])
+        command = session_command(program, project.as_posix(), left, summary["session"])
         events = send(command, fill(text, values), project, output / f"message-{number}.jsonl")
         for event in events:
             if event.get("subtype") == "init":
@@ -262,7 +266,7 @@ def main(arguments=None):
         if options.dry_run:
             for number, text in enumerate(messages(options.case), 1):
                 session = "<session of message 1>" if number > 1 else None
-                print(json.dumps(session_command(program or "claude", BUDGET, session), indent=2), text, sep="\n\n")
+                print(json.dumps(session_command(program or "claude", "<project>", BUDGET, session), indent=2), text, sep="\n\n")
             return 0
         if program is None:
             raise KitError("The command claude was not found.")

@@ -109,7 +109,7 @@ class PreparedProjectTest(unittest.TestCase):
 
 class CommandTest(unittest.TestCase):
     def test_command(self):
-        command = kit.session_command("claude", 1.5, "abc")
+        command = kit.session_command("claude", "/tmp/project", 1.5, "abc")
         self.assertEqual(command[command.index("--setting-sources") + 1], "project")
         self.assertIn("--strict-mcp-config", command)
         self.assertEqual(command[command.index("--permission-mode") + 1], "dontAsk")
@@ -119,11 +119,14 @@ class CommandTest(unittest.TestCase):
         self.assertNotIn("dangerously", " ".join(command))
 
     def test_permissions(self):
-        settings = kit.settings()
+        settings = kit.settings("/tmp/project")
         allowed = settings["permissions"]["allow"]
         for tool in ("Bash", "Edit", "Write", "Bash(*)", "Bash(python *)"):
             self.assertNotIn(tool, allowed)
+        self.assertIn("Bash(git -C /tmp/project switch -c *)", allowed)
         for rule in allowed:
+            self.assertNotIn("push", rule)
+            self.assertFalse(rule.startswith("Bash(git -C *"), rule)
             if "run_units.py" in rule:
                 self.assertIn("--dry-run", rule)
         self.assertTrue(any(".claude/rules" in path for path in settings["claudeMdExcludes"]))

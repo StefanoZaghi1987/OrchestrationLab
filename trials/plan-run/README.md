@@ -33,7 +33,7 @@ python trials/plan-run/run.py --case short-path
 | `changed-test` | Existing test changed during the run | D2, D4, D5 |
 | `open-run` | `/plan-run` without a path during an open run with a question | P5, P9 |
 
-The rules are in [the specification](../../docs/specs/plan-run.md).
+The rules are in [the specification](../../docs/specs/plan-run.md). The last [results](results.md) show what passed and what was corrected.
 
 ## Judge the result
 
