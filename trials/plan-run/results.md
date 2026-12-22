@@ -1,6 +1,6 @@
 # Results of the trials
 
-One round of trials, on 2026-12-23. Every case passes on the final text of the skill or passed on the text before the last correction. A person decided each result.
+One round of trials, on 2026-12-23. Every case passed. Eight of the 13 cases ran again after the correction of the skill. A person decided each result.
 
 | | |
 |---|---|

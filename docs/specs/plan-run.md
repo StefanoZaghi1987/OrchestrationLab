@@ -1,6 +1,6 @@
 # Specification: the skill `plan-run`
 
-**Status:** approved. The skill is not built yet.
+**Status:** built, waiting for the first real use.
 
 ## Objective
 

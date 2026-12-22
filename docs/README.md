@@ -12,9 +12,10 @@ Start here if you do not know which page you need. Each fact has one home, so th
 
 **You have a plan to run now**
 
-1. [Choosing how to run a plan](method/choosing.md): from the facts to a choice.
-2. [Templates](../templates/README.md): the files for the run.
-3. [Claude Code](harnesses/claude-code.md), or [what to look for in another harness](harnesses/README.md): the exact commands.
+1. [Install the skill](../README.md#install-the-skill): `/plan-run` applies the method for you. Or read the pages below.
+2. [Choosing how to run a plan](method/choosing.md): from the facts to a choice.
+3. [Templates](../templates/README.md): the files for the run.
+4. [Claude Code](harnesses/claude-code.md), or [what to look for in another harness](harnesses/README.md): the exact commands.
 
 **You know the basics and want to compare ways of working**
 
@@ -40,7 +41,7 @@ flowchart LR
     R["Research notes<br/>what is known"] --> M["Method<br/>what to do, and why"]
     M --> H["Harness pages<br/>exact commands"]
     M --> T["Templates<br/>files for a run"]
-    M --> S["Skill plan-run<br/>not built yet"]
+    M --> S["Skill plan-run<br/>choose and report"]
     H --> S
     H --> K["Tools<br/>run_units, context_alarm,<br/>measure_runs"]
     T --> S
@@ -65,7 +66,8 @@ An arrow means "is the base of". When a fact changes, correct the note first, th
 | [plans/](plans/plan-run.md) | Work in progress. Deleted at the end | The work goes on |
 | [decisions/](decisions/ADR-001-separate-repository.md) | Decisions that are hard to reverse, and their reasons | A new decision is taken |
 | [tools/](harnesses/claude-code.md) | Scripts for Claude Code. How to use them is on the harness page | The product changes, or use shows a problem |
-| [trials/](../trials/plan-run/README.md) | Trial cases of the skill, and the script that runs them | The skill gets a new rule, or a case is not clear |
+| [skills/](../README.md#install-the-skill) | The skill `plan-run`, to copy into a project | The method, a template or a script changes |
+| [trials/](../trials/plan-run/README.md) | Trial cases of the skill, the script that runs them, and the [results](../trials/plan-run/results.md) | The skill gets a new rule, or a case is not clear |
 | [SECURITY.md](../SECURITY.md) | What the scripts can do on your computer, and how to report a problem | A script changes |
 | [vision.md](vision.md) | Goal, priorities and limits of the project | The goal changes |
 | [roadmap.md](roadmap.md) | Next steps, hypotheses, ideas | A step is finished |

@@ -12,11 +12,12 @@ OrchestrationLab helps you, or your agent, to make that choice. It contains:
 - **research** on what is known, with sources and limits;
 - **a method** in short pages, which does not depend on one product;
 - **exact commands** for [Claude Code](docs/harnesses/claude-code.md), the first harness covered in detail;
+- **a skill**, [`plan-run`](#install-the-skill), that applies the method in your project with one command;
 - **templates** and [three small tools](#tools) that you can use today, on Windows, Linux and WSL.
 
 The priorities are always the same: quality first, then time, then tokens.
 
-> **Status: early.** You can use the method, the templates and the tools today, with you nearby. They were tried only on small examples, not on real work.
+> **Status: early.** You can use the skill, the method, the templates and the tools today, with you nearby. They were tried only on small examples, not on real work.
 
 **Contents:** [Today and next](#what-works-today-and-what-comes-next) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [Patterns](#patterns-loops-scripts-and-coordinators) · [Hand-over](#when-the-context-is-full) · [Tools](#tools) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
 
@@ -24,10 +25,10 @@ The priorities are always the same: quality first, then time, then tokens.
 
 | You want to… | Today | Next |
 |---|---|---|
-| choose how to run a plan | Your agent reads [one page](docs/method/choosing.md) and shows you alternatives | One command, `/plan-run`: the [skill](docs/specs/plan-run.md) is specified, not built |
-| build the units one after the other, without starting each one | [`run_units.py`](#tools), with you nearby | The same script inside the skill |
+| choose how to run a plan | One command, [`/plan-run`](#install-the-skill). Without the skill, your agent reads [one page](docs/method/choosing.md) | The first use of the skill on a real plan |
+| build the units one after the other, without starting each one | [`run_units.py`](#tools), with you nearby. The skill contains it | More real jobs |
 | know when a session is too long | [`context_alarm.py`](#tools) | A trial in a long session |
-| get a report that you can check | [Debrief template](templates/debrief.md) | `/plan-run debrief`, which runs the checks again |
+| get a report that you can check | `/plan-run debrief`, which runs the checks again, or the [debrief template](templates/debrief.md) | The first use of the skill on a real plan |
 | leave a run alone at night | [A checklist](docs/method/unattended-runs.md). You must supply the isolated environment | A tested environment, after the first real jobs |
 | know that all this saves time and tokens | No proof yet, only [evidence from others](docs/research/README.md) | More real jobs, with measures |
 
@@ -35,13 +36,47 @@ The [roadmap](docs/roadmap.md) has the order and the open questions.
 
 ## Quick start
 
-**With your agent.** Clone this repository next to your project:
+Clone this repository next to your project:
 
 ```shell
 git clone https://github.com/StefanoZaghi1987/OrchestrationLab.git
 ```
 
-Then open your agent in your project and ask:
+Then choose one of three ways.
+
+### Install the skill
+
+Copy the folder `skills/plan-run` into the folder for skills of your project. In Claude Code, this is `.claude/skills/`. In your project, on Linux, WSL, macOS or Git Bash:
+
+```shell
+mkdir -p .claude/skills
+cp -r "<path to OrchestrationLab>/skills/plan-run" .claude/skills/
+```
+
+In PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force .claude/skills
+Copy-Item -Recurse "<path to OrchestrationLab>/skills/plan-run" .claude/skills/
+```
+
+Commit the folder, so that every clone of the project has it. Then start a new session in the project:
+
+| You write | You get |
+|---|---|
+| `/plan-run docs/plan.md` | **Before the run:** a check of the plan, the open questions, two or three ways to work, and a record of your choice |
+| `/plan-run` | The state of an open run and how to continue it, or a search for a plan |
+| `/plan-run debrief` | **After the run:** each check again, what is proved and what is not, and the decisions for you |
+
+The skill does not build the units and does not push. It works without this repository.
+
+**To update,** delete the folder of the skill and copy the new one.
+
+**What was tried:** [13 small cases](trials/plan-run/results.md) in Claude Code, on Windows, and two of them also in WSL. No trial ran on macOS: there, only the automatic tests of the scripts run. The skill was not used on a real plan yet.
+
+### Ask your agent, without the skill
+
+Open your agent in your project and ask:
 
 ```text
 Read docs/method/choosing.md in <path to OrchestrationLab>.
@@ -53,7 +88,9 @@ After your choice, the agent writes the run brief and the state file, and you [s
 
 To make this a habit, copy the [rule for the instruction file](templates/agent-rule.md) into your project.
 
-**On your own.** Read [how to choose](docs/method/choosing.md), then copy the [run brief](templates/run-brief.md) and the other [templates](templates/README.md) you need.
+### On your own
+
+Read [how to choose](docs/method/choosing.md), then copy the [run brief](templates/run-brief.md) and the other [templates](templates/README.md) you need.
 
 **New to agents, context and tokens?** Start with the [concepts](docs/concepts.md), then follow the [complete example](docs/example.md).
 
@@ -156,6 +193,7 @@ Sources, limits and disagreements are in the [research notes](docs/research/READ
 |---|---|
 | learn the basic ideas | [Concepts](docs/concepts.md) |
 | see one run from start to end | [A complete example](docs/example.md) |
+| install and use the skill | [Install the skill](#install-the-skill) |
 | choose how to run a plan | [Choosing](docs/method/choosing.md) |
 | see the whole method | [The method](docs/method/README.md) |
 | check that a plan is ready | [Plan readiness](docs/method/plan-readiness.md) |
@@ -178,9 +216,9 @@ The [documentation index](docs/README.md) lists every part and shows how they de
 
 **Do I need Claude Code?** No. The method names no product. Only the exact commands are specific, and [this page](docs/harnesses/README.md) says what to look for in another harness.
 
-**Do I need to install something?** No. The pages and templates are Markdown files. The scripts in `tools/` need Python 3.9 or later and no packages.
+**Do I need to install something?** Only if you want the command `/plan-run`: then you [copy one folder](#install-the-skill). The pages and templates are Markdown files. The scripts need Python 3.9 or later and no packages.
 
-**Does it work on Windows and Linux?** Yes. The tests run on both, and we tried them in WSL too. Real sessions with `run_units.py` were tried only on Windows. If you use Windows and WSL on one computer, read [several systems](docs/method/several-systems.md): one clone for each system avoids most problems.
+**Does it work on Windows, Linux and macOS?** The tests run on all three, and we tried them in WSL too. The skill was tried on Windows and in WSL, not on macOS. Real sessions with `run_units.py` were tried only on Windows. If you use Windows and WSL on one computer, read [several systems](docs/method/several-systems.md): one clone for each system avoids most problems.
 
 **Can it run alone during the night?** The parts exist: [a checklist](docs/method/unattended-runs.md) and a script that starts one session for each unit. The script is new, so use it with you nearby first. It is not a security boundary: you need a container, a virtual machine or a cloud session around it, also on Windows. See [security](SECURITY.md).
 
