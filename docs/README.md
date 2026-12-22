@@ -8,6 +8,7 @@ Start here if you do not know which page you need. Each fact has one home, so th
 
 1. [Concepts](concepts.md): agents, context, tokens, subagents and checks, one idea at a time.
 2. [The method](method/README.md): how these ideas become a way of working.
+3. [A complete example](example.md): one run from the plan to the final report.
 
 **You have a plan to run now**
 
@@ -47,6 +48,7 @@ An arrow means "is the base of". When a fact changes, correct the note first, th
 | Folder or file | Content | Changes when |
 |---|---|---|
 | [concepts.md](concepts.md) | The basic ideas, explained in order | An explanation is not clear |
+| [example.md](example.md) | One invented run, step by step | The method or a template changes |
 | [method/](method/README.md) | The method, one topic per page. It names no product | A reason changes |
 | [harnesses/](harnesses/README.md) | Commands, limits and versions of one harness | The product changes |
 | [research/](research/README.md) | Evidence, one question per note | A better source appears |

@@ -11,6 +11,7 @@ OrchestrationLab is a public collection of research, method and tools for runnin
 | List of all documents, by reader | `docs/README.md` |
 | Goal, scope and limits of the project | `docs/vision.md` |
 | Basic ideas, explained for new readers | `docs/concepts.md` |
+| One invented run, from plan to debrief | `docs/example.md` |
 | Evidence, one question per note | `docs/research/` |
 | The method, one topic per page | `docs/method/` |
 | Commands, limits and versions of one harness | `docs/harnesses/` |

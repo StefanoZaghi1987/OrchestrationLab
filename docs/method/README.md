@@ -63,4 +63,4 @@ flowchart LR
 | [models.md](models.md) | give roles different models, or use another provider |
 | [measuring.md](measuring.md) | measure runs and compare two ways of working |
 
-Commands and limits of a product are in [docs/harnesses](../harnesses/README.md).
+A [complete example](../example.md) follows one run through all the steps. Commands and limits of a product are in [docs/harnesses](../harnesses/README.md).

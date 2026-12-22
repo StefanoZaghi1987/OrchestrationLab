@@ -161,4 +161,4 @@ A **run** is the execution of a plan, or of a part of it. A **run shape** puts t
 | `session-chain` | One for each unit or group, in sequence | Files and commits |
 | `coordinated-workers` | One for the coordinator, one for each worker | Briefs, reports, files and commits |
 
-No shape is the best one for every job. The [method](method/README.md) helps you choose.
+No shape is the best one for every job. The [method](method/README.md) helps you choose, and the [complete example](example.md) shows one choice from the plan to the final report.
