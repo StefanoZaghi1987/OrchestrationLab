@@ -6,13 +6,13 @@ Updated: 2026-12-22 · Plan: [docs/plans/plan-run.md](../../plans/plan-run.md) �
 
 This file says where the run is **now**. Overwrite it. Git keeps the history. If it disagrees with the code or the checks, trust them and correct this file.
 
-**Last verified commit:** `92b681f` · **Next step:** build unit 1
+**Last verified commit:** `889155a` · **Next step:** push the branch after the word of the user, read CI on macOS, then build unit 2
 
 ## Units
 
 | Unit | State | Check result, commit, and review if asked | Worker: ID, branch, folder |
 |---|---|---|---|
-| 1. Builder | in progress | | |
+| 1. Builder | done | `python -m unittest tests.test_build_skill`: 12 tests pass. Full check on Windows: 54 tests pass, 1 skipped. Commit `889155a`. CI on macOS: not run yet | |
 | 2. Skill text | not started | | |
 | 3. Trial kit | not started | | |
 | 4. Trials and corrections | not started | | |
@@ -28,7 +28,7 @@ None so far.
 
 ## Checks not run and refused actions
 
-- None so far.
+- CI on macOS, unit 1: it needs a push. Waiting for the user.
 
 ## New work found
 
