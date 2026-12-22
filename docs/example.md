@@ -100,7 +100,7 @@ At that moment, the [state file](../templates/state.md) contains:
 
 > **Last verified commit:** `4d1e` · **Next step:** answer question 1, then start unit 5
 >
-> | Unit | State | Check result and commit |
+> | Unit | State | Check result, commit, and review if asked |
 > |---|---|---|
 > | 1. Rules | done | `pytest tests/test_rules.py`, 9 passed, `a13c` |
 > | 2. Storage | done | `pytest tests/test_storage.py`, 6 passed, `b7f0` |

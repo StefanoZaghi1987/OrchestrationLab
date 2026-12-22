@@ -186,7 +186,7 @@ The [documentation index](docs/README.md) lists every part and shows how they de
 
 **Which way is the best?** None is the best for every job. The usual starting point is one writer, a check after every unit and state on disk.
 
-**Can the agent choose alone?** Yes, if you ask it. Two choices always need your yes: several agents that write at once, and work without you.
+**Can the agent choose alone?** Yes, if you ask it. Three things always need your yes: several agents that write at once, work without you, and the start of a script that opens sessions.
 
 **Does it help me write the plan?** Only in part: [plan readiness](docs/method/plan-readiness.md) says what a plan needs and how much review is enough. For a full workflow in Claude Code, from idea to approved plan and final review, see [ClaudeHarness](https://github.com/StefanoZaghi1987/ClaudeHarness).
 

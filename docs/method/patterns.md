@@ -98,7 +98,7 @@ flowchart TD
 - **It can carry out a wrong plan very well.** So the plan must be [ready](plan-readiness.md), and the first run attended.
 - **It answers no question.** An open question stops its unit. The other ready units continue.
 
-This repository has a small script of this kind for [Claude Code](../harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy).
+OrchestrationLab has a small script of this kind for [Claude Code](../harnesses/claude-code.md#a-chain-of-sessions-with-run_unitspy).
 
 ### One coordinator
 

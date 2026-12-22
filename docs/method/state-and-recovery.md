@@ -45,6 +45,7 @@ stateDiagram-v2
     blocked --> P: answer received, or the other unit is done
     P --> failed: repair attempts are used up
     failed --> P: new approach agreed
+    done --> P: check, commit or review missing or failed in the debrief
     done --> [*]
 ```
 

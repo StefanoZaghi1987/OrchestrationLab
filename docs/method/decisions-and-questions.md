@@ -41,15 +41,15 @@ A file is easy to forget. So every session that starts with the user present **b
 
 At the end of a run, or at each planned stop, the user receives a [debrief](../../templates/debrief.md):
 
-1. the state of each unit: done, in progress, failed, blocked, not started. A unit marked done without a commit or a passing check is shown as "not proved";
-2. proof for each finished unit: check, result, commit;
+1. the state of each unit: done, in progress, failed, blocked, not started. A unit marked done without a commit, a passing check or a review that the run brief asks for is shown as "not proved";
+2. proof for each finished unit: check, result, commit, and the review if one was asked for;
 3. decisions to confirm or reverse, with the effect of a change;
 4. open questions, with options and a recommendation;
 5. what was not done or not checked, and changes to existing tests;
 6. time, tokens and attempts;
 7. the exact next step.
 
-The user can confirm, correct, ask for changes or add details. Corrections become units with their own checks. It is best to reverse a recorded decision early, before more work depends on it.
+The user can confirm, correct, ask for changes or add details. Corrections become units with their own checks. A unit whose check, commit or review is missing or fails goes back to "in progress". The run stays open until the user closes it, and the state file records this. It is best to reverse a recorded decision early, before more work depends on it.
 
 ## Evidence
 

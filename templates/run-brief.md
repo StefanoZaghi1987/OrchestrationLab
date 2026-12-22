@@ -11,6 +11,7 @@ Date: <date> · Plan: <path> · Branch: <branch> · Start commit: <hash> · Harn
 - **Hand-over:** <manual | with a context alarm | by structure, one session per unit>
 - **Presence of the user:** <attended | unattended, from ... to ...>
 - **Integrator:** <only with parallel writers: person or agent>
+- **Execution skill:** <none | name, and which rule wins where it differs from this file>
 - **Models by role:** <default, or role: model>
 
 ## Alternatives considered

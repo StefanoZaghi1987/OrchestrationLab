@@ -2,6 +2,8 @@
 
 Updated: <date and time> · Plan: <path> · Run brief: <path> · Branch: <branch>
 
+**Run:** <open | closed by the user, date and reason>
+
 This file says where the run is **now**. Overwrite it. Git keeps the history. If it disagrees with the code or the checks, trust them and correct this file.
 
 **Last verified commit:** <hash> · **Next step:** <the exact action>
@@ -10,9 +12,9 @@ This file says where the run is **now**. Overwrite it. Git keeps the history. If
 
 States: not started, in progress, blocked, failed, done. "Done" needs a check result.
 
-| Unit | State | Check result and commit | Worker: ID, branch, folder |
+| Unit | State | Check result, commit, and review if asked | Worker: ID, branch, folder |
 |---|---|---|---|
-| <id and name> | <state> | <command, result, commit> | <only while it runs> |
+| <id and name> | <state> | <command, result, commit, review result> | <only while it runs> |
 
 ## Decisions to confirm
 

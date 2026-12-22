@@ -10,7 +10,7 @@ Date: <date> · Run brief: <path> · Last verified commit: <hash>
 
 | Unit | State | Proof |
 |---|---|---|
-| <id and name> | <done, not proved, in progress, failed, blocked or not started> | <check, result, commit> |
+| <id and name> | <done, not proved, in progress, failed, blocked or not started> | <check, result, commit, and review if the run brief asks for it> |
 
 ## Decisions to confirm or reverse
 
@@ -26,7 +26,12 @@ Date: <date> · Run brief: <path> · Last verified commit: <hash>
 
 ## Not done, not checked, or changed
 
-- <checks not run, refused actions, changes to existing tests, new work found>
+Write a list, "none" or "no record" in each line.
+
+- **Checks not run:** <...>
+- **Refused actions:** <...>
+- **Changes to existing tests:** <...>
+- **New work found:** <...>
 
 ## Measures
 

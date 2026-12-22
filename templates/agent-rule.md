@@ -12,10 +12,11 @@ Before you carry out an approved plan with more than two units, or a new milesto
 3. Show two or three ways to run the plan, the recommended one first, with time,
    tokens, my presence and the main risk. Write "no data" where you have no measure.
 4. Wait for my choice. If I asked you to choose, choose, and write the reason.
-5. Record the choice in a run brief, and create the state file. Commit both on a
-   branch for the run before the first unit starts.
+5. Record the choice in a run brief, and create the state file. Commit the
+   plan and both files on a branch for the run before the first unit starts.
 
-Always ask me before you use several writers at the same time, or work while I am away.
+Always ask me before you use several writers at the same time, work while I am away, or start
+a script that opens sessions.
 A unit is done only when its check has passed on a commit.
 ```
 

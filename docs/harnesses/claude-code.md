@@ -89,7 +89,7 @@ sequenceDiagram
 
 ### The context alarm
 
-[`context_alarm.py`](../../tools/context_alarm.py) contains both parts. Add this to `~/.claude/settings.json`, with the path of your clone and forward slashes also on Windows. On Linux, write `python3`:
+[`context_alarm.py`](../../tools/context_alarm.py) contains both parts. Add this to `~/.claude/settings.json`, with the path of a copy that stays in place, because these settings apply to all your projects, and forward slashes also on Windows. On Linux, write `python3`:
 
 ```json
 {

@@ -6,7 +6,7 @@ This page is for a developer or an agent with an approved plan. It ends with a c
 
 - **By default, the user.** The agent presents two or three alternatives and recommends one.
 - **The agent, when the user delegates the choice** in the request. The agent then writes its choice and reason in the run brief and starts.
-- **Always the user,** even after a delegation, for two options: several agents writing at once, and work without a person watching.
+- **Always the user,** even after a delegation, for three things: several agents writing at once, work without a person watching, and the start of a script that opens sessions.
 
 ## 1. Collect the facts
 
@@ -124,7 +124,7 @@ Fill in the [template](../../templates/run-brief.md): shape, options, limits, ch
 ```mermaid
 flowchart LR
     A["Run brief<br/>and state file"] --> B["Branch<br/>for the run"]
-    B --> C["Commit<br/>both files"]
+    B --> C["Commit the plan<br/>and both files"]
     C --> D["Run the check:<br/>it passes now"]
     D --> E["Start<br/>the first unit"]
 ```
