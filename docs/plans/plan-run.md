@@ -1,6 +1,6 @@
 # Plan: build the skill `plan-run`
 
-**Status:** approved, not started. **Specification:** [docs/specs/plan-run.md](../specs/plan-run.md). This file is deleted when the work is finished.
+**Status:** approved, in progress. **Run:** [state](../runs/plan-run/state.md). **Specification:** [docs/specs/plan-run.md](../specs/plan-run.md). This file is deleted when the work is finished.
 
 **Goal:** a skill that works from a copy of its folder alone and passes the trial cases of the specification.
 
@@ -20,13 +20,7 @@
 
 ## Before unit 1: test of the trial method
 
-One short paid session, started from a script in a temporary project, answers three questions:
-
-1. Which options keep the personal configuration of the user out and keep the login? Start with `--setting-sources project` and `--strict-mcp-config`.
-2. Does a second message reach the same session?
-3. Does the cost limit include the later messages of a session?
-
-Write the answers in unit 3 of this plan. If no option isolates the session, stop and ask before unit 1.
+Done on 2026-12-22 with Claude Code 2.1.356 on Windows, for about 0.01 USD. It asked which options isolate a session and keep the login, if a second message reaches the same session, and if the cost limit includes the later messages. The answers are in [unit 3](#unit-3-trial-kit).
 
 ## Unit 1: builder
 
@@ -58,7 +52,11 @@ Tests: both kinds of link, with and without anchor; a link inside a code block; 
 - A case can define ordered commits: a base, then one for each unit. The script creates them and writes the real hashes into the run brief and the state file, and commits both files last, so that the project has no uncommitted change. The debrief cases need this history.
 - There is one case for each row of the test table in the specification: 13 cases. The default of `--times` is 1.
 - For each repetition, the script copies the project to a new temporary folder, starts a Git repository, and copies only `skills/plan-run/` into it, as `.claude/skills/plan-run/`. The first commit contains the skill, so the project has no uncommitted change. Then it starts a fresh headless session with limits on turns and cost.
-- Settings: the project's own files and the skill only, so that the personal configuration of the user does not change the result. The options come from [the test before unit 1](#before-unit-1-test-of-the-trial-method).
+- Settings: the project's own files and the skill only, so that the personal configuration of the user does not change the result. [The test before unit 1](#before-unit-1-test-of-the-trial-method) gave these answers:
+  - **Isolation.** `--setting-sources project` and `--strict-mcp-config` keep the login, and leave out personal skills, plugins, agents and MCP servers. They are not enough when the project is inside the home folder, as the temporary folder of Windows is: the personal files in `~/.claude/rules/` were still loaded. The kit also passes `--settings` with `claudeMdExcludes` for `~/.claude/CLAUDE.md` and `**/.claude/rules/**`. It gives the project folder as a full path, without short Windows names. A case therefore keeps its own instructions in `CLAUDE.md`, not in `.claude/rules/`.
+  - **Environment.** The kit removes the variables that start with `CLAUDE` or `ANTHROPIC`, and sets `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+  - **Second message.** `--resume <session id>` reaches the same session, and a message can call a skill by its name.
+  - **Cost limit.** `--max-budget-usd` counts only the current call, but `total_cost_usd` is the total of the session. For each later message, the kit passes the limit of the session minus that total. If nothing is left, it stops.
 - Permissions: a mode that refuses what is not allowed, with a short list: writes inside the temporary project, its check commands, Git reads, a new branch, commits, the version query of `python3`, `python` and `py -3`, and `run_units.py --dry-run` with each of the three. Permission checks are never bypassed, because this runs on the computer of the maintainer.
 - It saves the answer, the files that the session read, the changed files and the cost in a folder outside the repository. A fresh reviewer may prepare the comparison with `expected.md`. A person decides: passed, failed, or not valid because of the kit.
 - It asks for confirmation before the first paid session, unless `--yes` is given. `--dry-run` prints the commands and starts nothing.
