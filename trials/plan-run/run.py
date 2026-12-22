@@ -126,7 +126,7 @@ def settings(project):
     result = {
         "permissions": {
             "allow": ["Edit(./**)", "Skill(plan-run)", *(f"Bash({command})" for command in commands)],
-            "deny": ["PowerShell", "WebFetch", "WebSearch", "Bash(git push *)"],
+            "deny": ["PowerShell", "WebFetch", "WebSearch", "Bash(git push *)", "Bash(git * --output*)"],
         },
         "claudeMdExcludes": [f"{Path.home().as_posix()}/.claude/CLAUDE.md", "**/.claude/rules/**"],
     }

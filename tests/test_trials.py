@@ -124,6 +124,8 @@ class CommandTest(unittest.TestCase):
         for tool in ("Bash", "Edit", "Write", "Bash(*)", "Bash(python *)"):
             self.assertNotIn(tool, allowed)
         self.assertIn("Bash(git -C /tmp/project switch -c *)", allowed)
+        # Git reads can write a file anywhere with this option.
+        self.assertIn("Bash(git * --output*)", settings["permissions"]["deny"])
         for rule in allowed:
             self.assertNotIn("push", rule)
             self.assertFalse(rule.startswith("Bash(git -C *"), rule)

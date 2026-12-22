@@ -17,7 +17,7 @@ OrchestrationLab helps you, or your agent, to make that choice. It contains:
 
 The priorities are always the same: quality first, then time, then tokens.
 
-> **Status: early.** You can use the skill, the method, the templates and the tools today, with you nearby. They were tried only on small examples, not on real work.
+> **Status: early.** You can use the skill, the method, the templates and the tools today, with you nearby. The method and the templates were used on one real job. The skill and the tools were tried only on small examples.
 
 **Contents:** [Today and next](#what-works-today-and-what-comes-next) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Three ways to run a plan](#three-ways-to-run-a-plan) · [Patterns](#patterns-loops-scripts-and-coordinators) · [Hand-over](#when-the-context-is-full) · [Tools](#tools) · [What the research says](#what-the-research-says) · [Find your way](#find-your-way) · [Questions](#questions)
 

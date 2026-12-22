@@ -6,7 +6,7 @@ Updated: 2026-12-23 · Plan: [docs/plans/plan-run.md](../../plans/plan-run.md) �
 
 This file says where the run is **now**. Overwrite it. Git keeps the history. If it disagrees with the code or the checks, trust them and correct this file.
 
-**Last verified commit:** `f27e7eb` · **Next step:** finish the pages of unit 5, then the last independent review
+**Last verified commit:** `dfa666c` · **Next step:** CI on the pull request, then the user merges it and uses both modes on one real plan
 
 ## Units
 
@@ -16,7 +16,7 @@ This file says where the run is **now**. Overwrite it. Git keeps the history. If
 | 2. Skill text | done | `python tools/build_skill.py --check`: equal. Full check on Windows: 63 tests pass, 1 skipped. Commit `134cc2d`. Review: done together with unit 3 | |
 | 3. Trial kit | done | `python -m unittest tests.test_trials`: 12 tests pass. Full check on Windows: 75 tests pass, 1 skipped. Commit `892dcdc`. Review: 11 findings, all accepted, repaired in `9aedb02`. After it, the full check passes: 75 tests, 1 skipped | |
 | 4. Trials and corrections | done | Every case passes, decided by the user: [results](../../../trials/plan-run/results.md). 28 of 30 sessions, 14.75 USD. Corrections of the skill: `f27e7eb`. After the correction of the kit, the full check on Windows passes: 75 tests, 1 skipped | |
-| 5. Publish | in progress | | |
+| 5. Publish | in progress | The pages are written, and both install commands were tried. Full check on Windows at `dfa666c`: 75 tests pass, 1 skipped. Last independent review: nothing blocks, 6 findings, all accepted and repaired after `dfa666c`. Open: merge, first real use, second pull request | |
 
 ## Decisions to confirm
 
@@ -25,6 +25,7 @@ None so far.
 ## Decisions of the user during the run
 
 - The specification has two new rules, from the review: a failed full check leads to a repair first, and the commits of the skill can contain the files of the task tracker.
+- P1, P3 and D4 of the specification have the precise wording that the trials proved necessary.
 
 ## Open questions
 

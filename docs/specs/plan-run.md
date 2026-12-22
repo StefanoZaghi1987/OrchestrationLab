@@ -62,9 +62,9 @@ An **open run** has a run brief, and its state file does not say that the user c
 
 Rules:
 
-- **P1.** Estimates come from earlier debriefs or measures of the same project. Without them, the skill writes "no data" and gives only the direction.
+- **P1.** Estimates come from earlier debriefs or measures of the same project. Without them, the skill writes "no data" and gives only the direction. A guess of the agent is not a measure, also when it is marked as one.
 - **P2.** Parallel writers, unattended work and the start of a script that opens sessions need an explicit yes from the user, also after a delegation.
-- **P3.** Unattended work is not offered if a unit has no check command or if there is no isolation boundary. If another item of [the checklist](../method/unattended-runs.md#checklist-before-the-start) is open, the skill names it, and the run cannot start before it is closed.
+- **P3.** Unattended work is not offered if a unit has no check command or if there is no isolation boundary. An accepted risk is not an exception. If another item of [the checklist](../method/unattended-runs.md#checklist-before-the-start) is open, the skill names it, and the run cannot start before it is closed.
 - **P4.** The skill ends with the run brief and the state file. If the user delegated the choice in the request, the agent can then start the run, within P2. If not, it waits for the word of the user.
 - **P5.** If this plan has an open run, the skill offers to continue it. It does not overwrite it. If another plan has an open run in the same folder, the skill names it. It asks the user to finish it first or to use a separate worktree.
 - **P6.** If an execution skill will be used, the run brief names it and says which rule wins where they differ, for example on review depth. The state file, together with the task tracker if the project uses one, stays the only record of the units. A progress file of that skill is only a working note.
@@ -89,7 +89,7 @@ Rules:
 - **D1.** A unit without a check result, a commit or a review that the run brief asks for, or whose check fails now, is reported as "not proved", whatever the state file says. While there are uncommitted changes outside the folder of the run and the files of the task tracker, the debrief lists them and proves no unit.
 - **D2.** Changes to existing tests, checks that did not run and refused actions are always listed. The debrief separates "none" from "no record".
 - **D3.** Measures come from a tool or from the user. An unknown value is "no data", never an estimate of the model.
-- **D4.** The debrief repairs no code. It corrects the state file and proposes the rest.
+- **D4.** The debrief repairs no code, and does not ask to repair it now. The repair starts when the user asks for it, after the commit of the debrief. It corrects the state file and proposes the rest.
 - **D5.** The debrief does not approve the work. It ends with the next step and who does it.
 
 ## Structure
