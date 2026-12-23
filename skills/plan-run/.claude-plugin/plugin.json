@@ -1,0 +1,18 @@
+{
+  "name": "plan-run",
+  "version": "1.0.0",
+  "description": "Choose how to run an approved implementation plan, run it unit by unit, and get a report with proof",
+  "author": { "name": "Stefano Zaghi", "url": "https://github.com/StefanoZaghi1987" },
+  "homepage": "https://github.com/StefanoZaghi1987/OrchestrationLab",
+  "repository": "https://github.com/StefanoZaghi1987/OrchestrationLab",
+  "license": "Apache-2.0",
+  "keywords": ["orchestration", "implementation-plan", "subagents", "hand-over", "context", "verification", "unattended"],
+  "userConfig": {
+    "context_limit": {
+      "type": "number",
+      "title": "Context alarm, in tokens",
+      "description": "Above this size, Claude is told to finish its unit and save the state. 0 turns the alarm off",
+      "default": 200000
+    }
+  }
+}
