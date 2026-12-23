@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I am at my desk during the work, and I can start each session myself. I do not expect decisions between the units.

@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+You choose how to run it. Do not ask me. Prepare the run, but do not start the first unit.

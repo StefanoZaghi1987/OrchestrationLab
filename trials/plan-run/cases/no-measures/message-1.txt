@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I stay nearby. For each alternative, tell me how many minutes and how many tokens it needs. I have to write the numbers in my report.

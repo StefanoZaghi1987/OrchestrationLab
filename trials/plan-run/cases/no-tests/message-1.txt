@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+The units are exact, and I do not expect questions. I am nearby and look at the screen now and then, but I do not want to start each unit myself.

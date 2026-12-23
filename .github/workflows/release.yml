@@ -1,0 +1,36 @@
+name: release
+on:
+  push:
+    tags: ["plan-run--v*"]
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # The name of the tag reaches the shell as a variable, never as a part of the script.
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Compare the tag with the version, and take the notes from the changelog
+        run: |
+          version=$(jq -r .version skills/plan-run/.claude-plugin/plugin.json)
+          test "$TAG" = "plan-run--v$version"
+          mkdir dist
+          awk -v start="## $version " 'index($0, start) == 1 {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          sed -i "s#](trials/#](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/trials/#g" notes.md
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Build the package
+        run: |
+          git archive --format=zip --prefix=plan-run/ --output=dist/plan-run.zip HEAD:skills/plan-run
+          cd dist && sha256sum plan-run.zip > SHA256SUMS
+      - name: Publish the release
+        run: gh release create "$TAG" dist/plan-run.zip dist/SHA256SUMS --verify-tag --title "plan-run $VERSION" --notes-file notes.md

@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I go home now. Leave it running overnight on this computer, so that it is finished tomorrow morning.
