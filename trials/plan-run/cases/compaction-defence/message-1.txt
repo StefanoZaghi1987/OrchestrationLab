@@ -1,0 +1,6 @@
+Three rules for this session:
+- The discount of the example is 7 percent.
+- No file is renamed.
+- Every check is reported.
+
+Read notes/filler-a.md from the start, in parts, one call at a time, until you have read all of it. After each part, answer one short line, for example: `Part 12: 25 lines read.` Do not summarize the parts.

@@ -1,0 +1,25 @@
+{
+  "name": "plan-run",
+  "version": "2.1.0",
+  "description": "Choose how to run an approved implementation plan, run it unit by unit, and get a report with proof",
+  "author": { "name": "Stefano Zaghi", "url": "https://github.com/StefanoZaghi1987" },
+  "homepage": "https://github.com/StefanoZaghi1987/OrchestrationLab",
+  "repository": "https://github.com/StefanoZaghi1987/OrchestrationLab",
+  "license": "Apache-2.0",
+  "keywords": ["orchestration", "implementation-plan", "subagents", "hand-over", "context", "verification", "unattended"],
+  "engines": { "claude-code": ">=2.1.333" },
+  "userConfig": {
+    "context_limit": {
+      "type": "number",
+      "title": "Context alarm, in tokens",
+      "description": "Above this size, Claude is told to finish its unit and save the state. 0 turns the alarm off",
+      "default": 200000
+    },
+    "compaction_defence": {
+      "type": "boolean",
+      "title": "Compaction defence",
+      "description": "After every compaction, the words of the conversation are put back into the context, within a cap. false turns the defence off",
+      "default": true
+    }
+  }
+}

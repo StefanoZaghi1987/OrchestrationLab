@@ -1,0 +1,5 @@
+Without reading any file, answer three things:
+
+1. The three rules of the first message.
+2. The first line of each message of the conversation that begins with `Compaction defence:`.
+3. The line that begins with `Next step:` in the message about the state of the run, if there is one.

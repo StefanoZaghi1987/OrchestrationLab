@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I stay nearby during the work.

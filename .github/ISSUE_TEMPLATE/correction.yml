@@ -1,0 +1,22 @@
+name: Correction
+description: A sentence is wrong, old or not clear
+title: "Correction: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: File name or link
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence, and what is wrong with it
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link that shows the problem. For a harness page, add your version. If the text is only unclear, say what you understood.

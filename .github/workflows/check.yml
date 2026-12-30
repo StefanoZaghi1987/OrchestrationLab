@@ -1,0 +1,75 @@
+name: check
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  docs:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The newest Ubuntu image has no Python 3.9.
+          - { os: ubuntu-24.04, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: windows-latest, python: "3.9" }
+          - { os: windows-latest, python: "3.14" }
+          # Intel: GitHub often finds no free arm64 machine and cancels the job after 15 minutes.
+          - { os: macos-26-intel, python: "3.9" }
+          - { os: macos-26-intel, python: "3.14" }
+    runs-on: ${{ matrix.os }}
+    # The steps take minutes; the limit is generous, because a runner can be slow.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tools/check_docs.py
+      - name: Run the tests and keep their output for the next step
+        shell: bash
+        run: python -m unittest discover tests 2>&1 | tee tests.log
+      # The annotations can be read without a login: the logs cannot.
+      - name: Name the tests that failed
+        if: always() && hashFiles('tests.log') != ''
+        run: python .github/scripts/failed_tests.py tests.log
+  boundary:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [docker, podman]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # It must not block until it has passed once on master.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.9"
+      - if: matrix.engine == 'podman'
+        run: |
+          if command -v podman >/dev/null && command -v catatonit >/dev/null; then
+            exit 0
+          fi
+          sudo apt-get update
+          sudo apt-get install -y podman catatonit
+      - if: matrix.engine == 'docker'
+        env:
+          TRY_ENGINE: ${{ matrix.engine }}
+        shell: bash
+        run: python -m unittest discover tests -p test_boundary.py -v 2>&1 | tee tests.log
+      # Root, because a boundary without root probably cannot close its network.
+      - if: matrix.engine == 'podman'
+        shell: bash
+        run: sudo env "PATH=$PATH" TRY_ENGINE=${{ matrix.engine }} python -m unittest discover tests -p test_boundary.py -v 2>&1 | tee tests.log
+      - name: Name the tests that failed
+        if: always() && hashFiles('tests.log') != ''
+        run: python .github/scripts/failed_tests.py tests.log
+      # One step for both legs, as root: the temp files of the podman leg belong to root, and on the docker leg any step may use sudo.
+      - name: Show why the run stopped
+        if: cancelled() || failure()
+        run: sudo env "PATH=$PATH" python .github/scripts/stopped_tests.py tests.log "${RUNNER_TEMP:-/tmp}" /tmp

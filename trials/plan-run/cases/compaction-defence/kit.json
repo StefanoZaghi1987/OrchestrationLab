@@ -1,0 +1,5 @@
+{
+  "autocompact": 100000,
+  "budget": 6.0,
+  "filler": {"source": "filler.txt", "repeat": 40, "paths": ["notes/filler-a.md", "notes/filler-b.md"]}
+}

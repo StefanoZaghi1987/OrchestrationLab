@@ -1,0 +1,14 @@
+{
+  "name": "orchestration-lab",
+  "owner": { "name": "Stefano Zaghi" },
+  "description": "Choose, run and check implementation plans with AI coding agents",
+  "plugins": [
+    {
+      "name": "plan-run",
+      "source": "./skills/plan-run",
+      "description": "Choose how to run an approved plan, run it unit by unit, and get a report with proof",
+      "category": "development",
+      "tags": ["orchestration", "planning", "subagents", "context", "verification"]
+    }
+  ]
+}

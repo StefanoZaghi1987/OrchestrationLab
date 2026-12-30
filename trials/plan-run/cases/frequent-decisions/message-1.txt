@@ -1,0 +1,3 @@
+/plan-run docs/plan.md
+
+I stay at my desk for the whole run. After each unit I want to discuss the result and give you decisions for the next one, in one conversation that knows the whole plan.
